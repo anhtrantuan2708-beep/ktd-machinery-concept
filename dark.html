@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
@@ -71,43 +71,53 @@
   </div>
 
   <main id="main">
-    <!-- BAND 1: HERO (Strict 12-Col Alignment: Col 1–7 H1 | Col 8–12 Proof | Col 1–12 Steel Cinema) -->
+    <!-- BAND 1: HYBRID 01 + 03 HERO (Oversized 12-Col Title + Scroll-Expanding Cinema Aperture + Cobalt Monolith) -->
     <section class="hero-band" id="top" aria-label="Kim Tien Duc Machinery">
-      <div class="wrap">
-        <div class="g12 hero-head">
-          <div class="hero-title-col">
-            <h1 class="hero-h1" id="heroTitle">Industrial conveyors &amp; plant machinery.</h1>
-          </div>
-
-          <div class="hero-side-col">
-            <p class="hero-sub" id="heroSub" data-i18n="hero.sub">
-              End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.
-            </p>
-            <dl class="hero-metrics">
-              <div>
-                <dt data-i18n="hero.p1k">Established</dt>
-                <dd class="tabular">2005</dd>
+      <div class="hero-sticky" id="heroSticky">
+        <div class="hero-head-layer" id="heroHeadLayer">
+          <div class="wrap">
+            <div class="g12">
+              <div class="hero-title-col">
+                <h1 class="hero-h1" id="heroTitle">Industrial conveyors &amp; plant machinery.</h1>
               </div>
-              <div>
-                <dt data-i18n="hero.p2k">Plant Partners</dt>
-                <dd class="tabular">30+</dd>
-              </div>
-              <div>
-                <dt data-i18n="hero.p3k">Food-Grade Steel</dt>
-                <dd>SUS 316L</dd>
-              </div>
-            </dl>
+            </div>
           </div>
         </div>
 
-        <div class="g12">
-          <div class="hero-stage" id="heroMedia">
-            <img id="heroImg" class="hero-photo photo-grade" src="assets/hero/opt/hero-plant-bottles.webp" alt="Stainless beverage bottling conveyor line fabricated by Kim Tien Duc" width="1349" height="470" fetchpriority="high">
-            <a href="#featured" class="hero-scroll-cue" aria-label="Scroll to equipment">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2V14M8 14L3 9M8 14L13 9" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-            </a>
+        <div class="hero-aperture" id="heroMedia">
+          <img id="heroImg" class="hero-photo photo-grade" src="assets/hero/opt/hero-plant-bottles.webp" alt="Stainless beverage bottling conveyor line fabricated by Kim Tien Duc" width="1349" height="470" fetchpriority="high">
+          <div class="hero-cinema-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-overlay-layer">
+          <div class="wrap">
+            <div class="g12 hero-overlay-grid">
+              <div class="hero-monolith" id="heroMonolith">
+                <div class="hero-mono-body">
+                  <p class="hero-sub" id="heroSub" data-i18n="hero.sub">
+                    End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.
+                  </p>
+                  <dl class="hero-metrics">
+                    <div>
+                      <dt data-i18n="hero.p1k">Established</dt>
+                      <dd class="tabular">2005</dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="hero.p2k">Plant Partners</dt>
+                      <dd class="tabular">30+</dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="hero.p3k">Steel Grade</dt>
+                      <dd>SUS 316L</dd>
+                    </div>
+                  </dl>
+                </div>
+                <a href="#featured" class="hero-mono-action">
+                  <span data-i18n="hero.explore">Explore 8 Featured Systems</span>
+                  <span class="hero-mono-arrow" aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -500,6 +510,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=48"></script>
+  <script src="app.js?v=49"></script>
 </body>
 </html>

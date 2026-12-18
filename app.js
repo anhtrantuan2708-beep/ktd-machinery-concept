@@ -22,6 +22,7 @@
       "hero.p1k": "Thành lập",
       "hero.p2k": "Đối tác nhà máy",
       "hero.p3k": "Vật liệu chuẩn",
+      "hero.explore": "Khám phá 8 thiết bị tiêu biểu",
       "feat.video": "Video vận hành ↗",
       "ledger.k1": "Thép không gỉ",
       "ledger.k2": "Thép hợp kim & nhựa kỹ thuật",
@@ -106,7 +107,8 @@
       "hero.sub": "End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.",
       "hero.p1k": "Established",
       "hero.p2k": "Plant Partners",
-      "hero.p3k": "Food-Grade Steel",
+      "hero.p3k": "Steel Grade",
+      "hero.explore": "Explore 8 Featured Systems",
       "feat.video": "Operation Video ↗",
       "ledger.k1": "Stainless steel",
       "ledger.k2": "Alloy steels & technical plastics",
@@ -1235,13 +1237,35 @@
       });
     }
 
-    // 2. Instant Swiss Architectural Hero Entrance (Zero preloader wait, zero property conflict)
+    // Compute pixel-exact initial aperture inset locked to Col 1–12 bounds
+    const computeHeroInset = () => {
+      const sticky = document.getElementById("heroSticky");
+      const head = document.getElementById("heroHeadLayer");
+      const wrap = head ? head.querySelector(".wrap") : null;
+      if (!sticky || !head || !wrap) return "inset(250px 32px 28px 32px)";
+      const cs = getComputedStyle(wrap);
+      const side = Math.max(0, Math.round(wrap.getBoundingClientRect().left + parseFloat(cs.paddingLeft)));
+      const top = Math.round(head.offsetHeight + 22);
+      const bot = 28;
+      sticky.style.setProperty("--ap-top", `${top}px`);
+      sticky.style.setProperty("--ap-side", `${side}px`);
+      sticky.style.setProperty("--ap-bot", `${bot}px`);
+      return `inset(${top}px ${side}px ${bot}px ${side}px)`;
+    };
+    computeHeroInset();
+    window.addEventListener("resize", computeHeroInset);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        computeHeroInset();
+        ScrollTrigger.refresh();
+      });
+    }
+
+    // 2. Instant Swiss Architectural Hero Entrance (Single-owner properties — ZERO ScrollTrigger conflict!)
     if (!state.reducedMotion) {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.fromTo("#heroTitle .line-inner", { yPercent: 108 }, { yPercent: 0, duration: 0.96, stagger: 0.09 }, 0.02)
-        .fromTo("#heroSub", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.78 }, 0.16)
-        .fromTo(".hero-metrics > div", { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07 }, 0.24)
-        .fromTo("#heroMedia", { clipPath: "inset(7% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15 }, 0.06);
+        .fromTo("#heroMonolith .hero-mono-body", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.88 }, 0.16);
     }
 
     initInnerParallax();
@@ -1251,24 +1275,48 @@
     mm.add(
       {
         motionOk: "(prefers-reduced-motion: no-preference)",
-        desktop: "(min-width: 900px)"
+        desktop: "(min-width: 901px)"
       },
       (ctx) => {
         const { motionOk, desktop } = ctx.conditions;
         if (!motionOk) return;
 
-        // Hero steel cinema depth parallax (exclusive owner of #heroImg transform)
+        // Hybrid 01 + 03 Scroll-Expanding Cinema Aperture (inset Col 1–12 -> full 100vw x 100svh)
         if (desktop) {
-          gsap.fromTo(
-            "#heroImg",
-            { scale: 1.0, yPercent: 0 },
-            {
-              scale: 1.09,
-              yPercent: 5,
-              ease: "none",
-              scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true }
+          const heroTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: "#top",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.4,
+              invalidateOnRefresh: true
             }
-          );
+          });
+          heroTl
+            .fromTo(
+              "#heroMedia",
+              { clipPath: () => computeHeroInset() },
+              { clipPath: "inset(0px 0px 0px 0px)", ease: "none", duration: 0.88 },
+              0
+            )
+            .fromTo(
+              "#heroImg",
+              { scale: 1.07 },
+              { scale: 1.0, ease: "none", duration: 1 },
+              0
+            )
+            .fromTo(
+              "#heroHeadLayer",
+              { y: 0, autoAlpha: 1 },
+              { y: -56, autoAlpha: 0, ease: "none", duration: 0.52 },
+              0
+            )
+            .fromTo(
+              "#heroMonolith",
+              { y: 0 },
+              { y: -26, ease: "none", duration: 0.85 },
+              0.15
+            );
         }
 
         // Featured Stage shutter reveal
