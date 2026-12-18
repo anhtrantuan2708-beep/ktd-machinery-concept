@@ -597,15 +597,14 @@
   }
 
   /* ==========================================================================
-     BAND 3: SCROLL-SCRUBBED STATEMENT (Theme-Aware Light / Dark Ink)
+     BAND 3: SCROLL-SCRUBBED STATEMENT ON PRIMARY BRAND COBALT BAND
      ========================================================================== */
   function renderGiantStatement() {
     const el = document.getElementById("giantStatement");
     if (!el) return;
 
-    const dark = isDarkTheme();
-    const baseColor = dark ? "#f2f4f7" : "#111317";
-    const accentColor = dark ? "#7cb6e6" : "#18376b";
+    const baseColor = "#ffffff";
+    const accentColor = "#92c5fb";
 
     const words = t("statement").split(" ");
     const accentTargets = state.lang === "en"

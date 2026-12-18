@@ -16,94 +16,111 @@
   --gutter: clamp(20px, 3vw, 48px);
   --col-gap: 24px;
 
-  --brand-cobalt: #18376b;
-  --brand-cobalt-hover: #21498a;
-  --brand-sky: #7cb6e6;
+  --brand-cobalt: #163a76;
+  --brand-cobalt-deep: #0f2854;
+  --brand-cobalt-hover: #1e4b96;
+  --brand-sky: #92c5fb;
   --brand-red: #c42b2b;
 
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Direction A — Swiss Industrial Light (Warm Limestone / Mineral Stone / Deep Graphite) */
-  --surf-base: #f7f7f5;
-  --surf-alt: #ecece7;
+  /* Direction A — Swiss Industrial Light (Warm Limestone / Blueprint Tint / Monumental KTD Cobalt) */
+  --surf-base: #f7f8fa;
+  --surf-alt: #edf1f7;
   --surf-card: #ffffff;
-  --surf-card-muted: rgba(255, 255, 255, 0.56);
-  --surf-well: #e6e7e3;
-  --surf-well-steel: #d7d9dd;
-  --surf-header: rgba(247, 247, 245, 0.94);
-  --surf-header-scrolled: rgba(247, 247, 245, 0.98);
-  --surf-lang: #e4e4de;
+  --surf-card-muted: rgba(255, 255, 255, 0.72);
+  --surf-well: #e4e9f2;
+  --surf-well-steel: #d5dce8;
+  --surf-header: rgba(247, 248, 250, 0.94);
+  --surf-header-scrolled: rgba(247, 248, 250, 0.98);
+  --surf-lang: #e1e7f0;
   --surf-lang-active: #ffffff;
-  --surf-dark: #111317;
-  --surf-dark-card: #191c22;
-  --surf-dark-elev: #20242c;
-  --surf-closing: #111317;
-  --surf-footer: #e4e4de;
-  --surf-footer-chip: #d8d8d0;
-  --surf-disclosure: #dadad2;
-  --surf-partner-card: #f7f7f5;
+  --surf-statement: #163a76;
+  --surf-statement-cell: rgba(9, 25, 56, 0.38);
+  --surf-dark: #0d1626;
+  --surf-dark-card: #152238;
+  --surf-dark-elev: #1c2e4c;
+  --surf-workshop-card: #14346a;
+  --surf-closing: #0f2854;
+  --surf-closing-panel: #16366d;
+  --surf-footer: #e6ebf3;
+  --surf-footer-chip: #d6dfec;
+  --surf-disclosure: #dce3ee;
+  --surf-partner-card: #eef2f7;
   --surf-partner-hover: #ffffff;
-  --surf-cat-box: #ecece7;
-  --surf-cat-stage: #14171d;
-  --surf-cat-thumb: rgba(255, 255, 255, 0.65);
+  --surf-cat-band: #e7edf6;
+  --surf-cat-box: #ffffff;
+  --surf-cat-stage: #0f2140;
+  --surf-cat-thumb: #eef2f8;
 
-  --ink-primary: #111317;
-  --ink-body: #32363f;
-  --ink-muted: #686d77;
-  --ink-scrub-idle: #b6b8be;
-  --ink-on-dark: #f4f5f7;
-  --ink-on-dark-muted: rgba(244, 245, 247, 0.72);
-  --ink-accent: #18376b;
+  --ink-primary: #0f1726;
+  --ink-body: #323c4e;
+  --ink-muted: #616d82;
+  --ink-scrub-idle: rgba(220, 234, 255, 0.34);
+  --ink-on-dark: #f4f7fc;
+  --ink-on-dark-muted: rgba(235, 243, 255, 0.78);
+  --ink-accent: #163a76;
+  --ink-hero-accent: #163a76;
+  --ink-section-blue: #163a76;
 
-  --cta-bg: #111317;
+  --cta-bg: #163a76;
   --cta-ink: #ffffff;
-  --cta-hover-bg: #18376b;
+  --cta-hover-bg: #0f2854;
 
   --photo-filter: saturate(0.24) contrast(1.08) brightness(0.99);
   --photo-filter-hover: saturate(0.68) contrast(1.05) brightness(1);
 }
 
-/* Direction B — Precision Dark Engineering (Obsidian / Carbon / High-Contrast Titanium Steel) */
+/* Direction B — Precision Dark Engineering (Midnight Obsidian / Deep KTD Cobalt / Titanium Steel) */
 [data-theme="dark"] {
-  --brand-cobalt: #224d96;
-  --brand-cobalt-hover: #2c5eb3;
+  --brand-cobalt: #1f4f9e;
+  --brand-cobalt-deep: #143366;
+  --brand-cobalt-hover: #2961bd;
+  --brand-sky: #88c0fa;
 
-  --surf-base: #090b0f;
-  --surf-alt: #11151d;
-  --surf-card: #161b26;
+  --surf-base: #080c14;
+  --surf-alt: #0e1523;
+  --surf-card: #141e31;
   --surf-card-muted: rgba(255, 255, 255, 0.045);
-  --surf-well: #cfd4dc;
-  --surf-well-steel: #c0c6d0;
-  --surf-header: rgba(9, 11, 15, 0.9);
-  --surf-header-scrolled: rgba(9, 11, 15, 0.97);
-  --surf-lang: #161b26;
-  --surf-lang-active: #232a3a;
-  --surf-dark: #11151d;
-  --surf-dark-card: #181e2b;
-  --surf-dark-elev: #202838;
-  --surf-closing: #0f1624;
-  --surf-footer: #06080b;
-  --surf-footer-chip: #141923;
-  --surf-disclosure: #10141c;
-  --surf-partner-card: #dfe3e9;
-  --surf-partner-hover: #f4f6f9;
-  --surf-cat-box: #161b26;
-  --surf-cat-stage: #090b0f;
+  --surf-well: #cfd5df;
+  --surf-well-steel: #c0c8d4;
+  --surf-header: rgba(8, 12, 20, 0.9);
+  --surf-header-scrolled: rgba(8, 12, 20, 0.97);
+  --surf-lang: #141e31;
+  --surf-lang-active: #1f4f9e;
+  --surf-statement: #143366;
+  --surf-statement-cell: rgba(7, 19, 42, 0.44);
+  --surf-dark: #090e18;
+  --surf-dark-card: #111c30;
+  --surf-dark-elev: #1a2a47;
+  --surf-workshop-card: #143366;
+  --surf-closing: #143366;
+  --surf-closing-panel: #0c2147;
+  --surf-footer: #060a12;
+  --surf-footer-chip: #121d31;
+  --surf-disclosure: #0d1524;
+  --surf-partner-card: #dfe5ee;
+  --surf-partner-hover: #f4f7fc;
+  --surf-cat-band: #101a2d;
+  --surf-cat-box: #152238;
+  --surf-cat-stage: #080d17;
   --surf-cat-thumb: rgba(255, 255, 255, 0.06);
 
-  --ink-primary: #f2f4f7;
-  --ink-body: #b8c0ce;
-  --ink-muted: #7c8596;
-  --ink-scrub-idle: #2f3644;
-  --ink-on-dark: #f2f4f7;
-  --ink-on-dark-muted: rgba(242, 244, 247, 0.72);
-  --ink-accent: #7cb6e6;
+  --ink-primary: #f4f7fc;
+  --ink-body: #bac5d8;
+  --ink-muted: #7f8fa9;
+  --ink-scrub-idle: rgba(214, 232, 255, 0.3);
+  --ink-on-dark: #f4f7fc;
+  --ink-on-dark-muted: rgba(235, 243, 255, 0.78);
+  --ink-accent: #7cb8f7;
+  --ink-hero-accent: #73b3f7;
+  --ink-section-blue: #86bffa;
 
-  --cta-bg: #f2f4f7;
-  --cta-ink: #090b0f;
-  --cta-hover-bg: #224d96;
+  --cta-bg: #1f4f9e;
+  --cta-ink: #ffffff;
+  --cta-hover-bg: #2a63c2;
 
   --photo-filter: grayscale(0.84) contrast(1.16) brightness(0.88);
   --photo-filter-hover: grayscale(0.24) contrast(1.08) brightness(0.96);
@@ -280,8 +297,12 @@ a {
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--ink-primary);
+  color: var(--ink-section-blue);
   white-space: nowrap;
+}
+
+[data-theme="dark"] .brand-wordmark {
+  color: var(--ink-primary);
 }
 
 .header-nav {
@@ -306,15 +327,15 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1.5px;
-  background: var(--ink-primary);
+  height: 2px;
+  background: var(--ink-accent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.36s var(--ease);
 }
 
 .nav-link:hover {
-  color: var(--ink-primary);
+  color: var(--ink-accent);
 }
 
 .nav-link:hover::after {
@@ -350,7 +371,11 @@ a {
 
 .lang-btn[aria-pressed="true"] {
   background: var(--surf-lang-active);
-  color: var(--ink-primary);
+  color: var(--ink-accent);
+}
+
+[data-theme="dark"] .lang-btn[aria-pressed="true"] {
+  color: #ffffff;
 }
 
 .header-cta {
@@ -426,7 +451,7 @@ a {
   grid-column: 1 / 8;
 }
 
-/* Refined SemiBold 600 + safe Vietnamese line-height 1.12 — ZERO colliding accents! */
+/* Clean dual-line Swiss hierarchy: Line 1 primary ink, Line 2 Brand Cobalt */
 .hero-h1 {
   margin: 0;
   font-size: clamp(38px, 4.7vw, 70px);
@@ -434,6 +459,10 @@ a {
   line-height: 1.12;
   letter-spacing: -0.032em;
   color: var(--ink-primary);
+}
+
+.hero-h1 .line-mask:nth-child(2) {
+  color: var(--ink-hero-accent);
 }
 
 .line-mask {
@@ -484,7 +513,7 @@ a {
   font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--ink-primary);
+  color: var(--ink-hero-accent);
 }
 
 /* Full 12-column unified architectural cinema photograph — NO garish PowerPoint cutout box! */
@@ -514,8 +543,8 @@ a {
   bottom: 0;
   width: 54px;
   height: 54px;
-  background: var(--surf-base);
-  color: var(--ink-primary);
+  background: var(--brand-cobalt);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -523,7 +552,7 @@ a {
 }
 
 .hero-scroll-cue:hover {
-  background: var(--brand-cobalt);
+  background: var(--brand-cobalt-hover);
   color: #ffffff;
 }
 
@@ -583,7 +612,7 @@ a {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 4px;
   background: var(--brand-cobalt);
   transform: scaleY(0);
   transition: transform 0.36s var(--ease);
@@ -593,6 +622,11 @@ a {
 .feat-row.is-active {
   background: var(--surf-card);
   transform: translateX(4px);
+}
+
+.feat-row:hover .feat-row-name,
+.feat-row.is-active .feat-row-name {
+  color: var(--ink-accent);
 }
 
 .feat-row:hover::before,
@@ -734,7 +768,7 @@ a {
   font-size: clamp(20px, 1.9vw, 26px);
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--ink-section-blue);
 }
 
 .stage-video-link {
@@ -788,11 +822,12 @@ a {
 }
 
 /* ==========================================================================
-   BAND 3: SCROLL-SCRUBBED STATEMENT (Left-aligned Col 1–10 + 4 x 3-col Specs)
+   BAND 3: FULL-BLEED PRIMARY BRAND COBALT STATEMENT BAND
    ========================================================================== */
 .statement-band {
-  background: var(--surf-base);
-  padding: clamp(84px, 9.5vw, 144px) 0;
+  background: var(--surf-statement);
+  color: #ffffff;
+  padding: clamp(88px, 9.5vw, 148px) 0;
 }
 
 .statement-copy {
@@ -802,7 +837,7 @@ a {
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.03em;
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 .scrub-word {
@@ -818,7 +853,7 @@ a {
 
 .stmt-cell {
   grid-column: span 3;
-  background: var(--surf-alt);
+  background: var(--surf-statement-cell);
   padding: 24px;
 }
 
@@ -826,14 +861,14 @@ a {
   margin: 0 0 8px;
   font-size: 11.5px;
   font-weight: 500;
-  color: var(--ink-muted);
+  color: var(--brand-sky);
 }
 
 .stmt-cell dd {
   margin: 0;
   font-size: clamp(14px, 1.25vw, 16.5px);
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #ffffff;
 }
 
 /* ==========================================================================
@@ -984,12 +1019,12 @@ a {
    BAND 5: WORKSHOP & FACTORY — STRICT 12-COL EDITORIAL SPREAD (Col 1–7 | 8–12)
    ========================================================================== */
 .workshop-band {
-  background: var(--surf-alt);
+  background: var(--surf-base);
   padding: clamp(72px, 8vw, 120px) 0;
 }
 
 [data-theme="dark"] .workshop-band {
-  background: var(--surf-base);
+  background: var(--surf-alt);
 }
 
 .workshop-split {
@@ -1017,7 +1052,7 @@ a {
 
 .workshop-story {
   grid-column: 8 / 13;
-  background: var(--surf-dark);
+  background: var(--surf-workshop-card);
   color: var(--ink-on-dark);
   padding: clamp(32px, 4vw, 52px);
   display: flex;
@@ -1027,7 +1062,7 @@ a {
 }
 
 [data-theme="dark"] .workshop-story {
-  background: var(--surf-card);
+  background: var(--surf-workshop-card);
 }
 
 .workshop-title {
@@ -1054,7 +1089,7 @@ a {
 
 .workshop-steps span {
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.1);
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-on-dark);
@@ -1139,12 +1174,12 @@ a {
    BAND 6: HOVER-TO-FLIP CATALOGUE 2026 (Locked to 12 Cols, Single-Viewport Fit)
    ========================================================================== */
 .catalogue-band {
-  background: var(--surf-base);
+  background: var(--surf-cat-band);
   padding: clamp(64px, 7vw, 100px) 0;
 }
 
 [data-theme="dark"] .catalogue-band {
-  background: var(--surf-alt);
+  background: var(--surf-cat-band);
 }
 
 .catalogue-box {
@@ -1161,7 +1196,7 @@ a {
   font-size: clamp(20px, 2.2vw, 28px);
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--ink-section-blue);
 }
 
 .cat-stage {
@@ -1252,12 +1287,16 @@ a {
    BAND 7: PARTNERS — STRICT 12-COLUMN 4x3 ARCHITECTURAL MATRIX (12 x span 3)
    ========================================================================== */
 .partners-band {
-  background: var(--surf-alt);
+  background: var(--surf-base);
   padding: clamp(72px, 8vw, 120px) 0;
 }
 
 [data-theme="dark"] .partners-band {
   background: var(--surf-base);
+}
+
+.partners-band .sec-h2 {
+  color: var(--ink-section-blue);
 }
 
 .partners-grid {
@@ -1314,7 +1353,7 @@ a {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #111317;
+  color: #143162;
 }
 
 .partner-scope {
@@ -1374,14 +1413,14 @@ a {
   grid-column: 8 / 13;
   display: flex;
   flex-direction: column;
-  background: var(--surf-dark-card);
+  background: var(--surf-closing-panel);
 }
 
 .closing-visual {
   flex: 1;
   min-height: 230px;
   overflow: hidden;
-  background: var(--surf-dark-card);
+  background: var(--surf-closing-panel);
 }
 
 .closing-visual img {
@@ -1415,21 +1454,22 @@ a {
 }
 
 .closing-btn-primary {
-  background: var(--brand-cobalt);
-  color: #ffffff;
+  background: #ffffff;
+  color: #0f2854;
 }
 
 .closing-btn-primary:hover {
-  background: var(--brand-cobalt-hover);
+  background: #e4eefc;
+  color: #0f2854;
 }
 
 .closing-btn-secondary {
-  background: #f4f5f7;
-  color: #111317;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
 .closing-btn-secondary:hover {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .closing-arrow {
@@ -1532,7 +1572,7 @@ a {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.07em;
-  color: var(--ink-primary);
+  color: var(--ink-section-blue);
 }
 
 .footer-col ul {
@@ -1927,7 +1967,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scrub-word { color: var(--ink-primary); }
+  .scrub-word { color: #ffffff; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
