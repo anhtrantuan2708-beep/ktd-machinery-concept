@@ -412,7 +412,7 @@
   };
 
   const state = {
-    lang: "vi",
+    lang: "en",
     featuredIdx: 0,
     prevStageKind: "cutout",
     expandedCap: CAPABILITIES[0].key,
