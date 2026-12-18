@@ -186,11 +186,11 @@
     /* ========================================================================
        SHARED HERO STAGE CONTROLLER
        ======================================================================== */
-    .hero-variant { display: none; }
-    [data-hero="1"] #heroV1 { display: block; }
-    [data-hero="2"] #heroV2 { display: block; }
-    [data-hero="3"] #heroV3 { display: block; }
-    [data-hero="4"] #heroV4 { display: block; }
+    .hero-variant { display: none !important; }
+    [data-hero="1"] #heroV1 { display: flex !important; }
+    [data-hero="2"] #heroV2 { display: block !important; }
+    [data-hero="3"] #heroV3 { display: block !important; }
+    [data-hero="4"] #heroV4 { display: block !important; }
 
     .line-mask {
       display: block;
@@ -207,12 +207,11 @@
     .v1-hero {
       position: relative;
       min-height: 100svh;
-      display: flex;
       align-items: flex-end;
       overflow: hidden;
       background: #0a1426;
       padding-top: 96px;
-      padding-bottom: clamp(44px, 5.5vw, 72px);
+      padding-bottom: clamp(88px, 8vw, 116px);
     }
 
     .v1-bg {
@@ -298,7 +297,7 @@
     }
 
     .v1-metrics dt { font-size: 10.5px; color: #92c5fb; margin: 0 0 4px; }
-    .v1-metrics dd { margin: 0; font-size: 18px; font-weight: 600; color: #ffffff; }
+    .v1-metrics dd { margin: 0; font-size: clamp(14px, 1.3vw, 17px); font-weight: 600; color: #ffffff; white-space: nowrap; }
 
     .v1-action {
       height: 54px;
@@ -329,7 +328,7 @@
 
     .v2-left {
       padding-top: calc(72px + clamp(44px, 6vw, 88px));
-      padding-bottom: clamp(44px, 5vw, 72px);
+      padding-bottom: clamp(88px, 8vw, 116px);
       padding-inline: clamp(28px, 5vw, 84px);
       display: flex;
       flex-direction: column;
@@ -376,7 +375,7 @@
     }
 
     .v2-metrics dt { font-size: 11px; color: #92c5fb; margin: 0 0 6px; }
-    .v2-metrics dd { margin: 0; font-size: 21px; font-weight: 600; color: #ffffff; }
+    .v2-metrics dd { margin: 0; font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; color: #ffffff; white-space: nowrap; }
 
     .v2-right {
       display: grid;
@@ -493,7 +492,7 @@
       min-height: 100svh;
       background: var(--surf-base);
       padding-top: calc(72px + clamp(24px, 3vw, 44px));
-      padding-bottom: clamp(32px, 4vw, 56px);
+      padding-bottom: clamp(86px, 8vw, 108px);
       display: flex;
       align-items: stretch;
     }
@@ -593,7 +592,7 @@
     }
 
     .v4-tower-metrics dt { font-size: 11px; color: #92c5fb; margin: 0 0 4px; }
-    .v4-tower-metrics dd { margin: 0; font-size: 20px; font-weight: 600; color: #ffffff; }
+    .v4-tower-metrics dd { margin: 0; font-size: clamp(15px, 1.4vw, 19px); font-weight: 600; color: #ffffff; white-space: nowrap; }
 
     /* ========================================================================
        FOLLOWING BAND 2 PREVIEW (So user can scroll down & test transitions!)
