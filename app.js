@@ -70,6 +70,7 @@
       "form.copyFail": "Không thể truy cập bộ nhớ tạm tự động; vui lòng sao chép thủ công hoặc dùng nút Soạn email.",
       "contact.addrVal": "22A Đường Cây Keo, Tổ 7, KP1, P. Tam Phú, TP. Thủ Đức, TP.HCM",
       "footer.legal": "© Công ty TNHH Máy và Thiết bị Kim Tiến Đức",
+      "footer.meta": "MST 0303975830 · Est. 2005 · Bản đề xuất độc lập",
       "footer.c1": "THIẾT BỊ TIÊU BIỂU",
       "footer.c2": "ĐỐI TÁC TIÊU BIỂU",
       "footer.c3": "VẬT LIỆU & TIÊU CHUẨN",
@@ -154,6 +155,7 @@
       "form.copyFail": "Clipboard access blocked; please copy manually or use the Draft Email button.",
       "contact.addrVal": "22A Cay Keo St., Quarter 1, Tam Phu Ward, Thu Duc City, HCMC",
       "footer.legal": "© Kim Tien Duc Machinery and Equipment Co., Ltd.",
+      "footer.meta": "MST 0303975830 · Est. 2005 · Independent Concept",
       "footer.c1": "EQUIPMENT",
       "footer.c2": "PLANT PARTNERS",
       "footer.c3": "MATERIALS & STANDARDS",
@@ -1175,12 +1177,30 @@
 
   function initMotion() {
     const header = document.getElementById("siteHeader");
-    const syncHeader = () => {
+    let lastScrollY = window.scrollY || 0;
+    const syncHeader = (currentY) => {
       if (!header) return;
-      header.classList.toggle("is-scrolled", window.scrollY > 16);
+      const y = typeof currentY === "number" ? currentY : window.scrollY;
+      header.classList.toggle("is-scrolled", y > 16);
+
+      const overlayOpen = document.body.style.overflow === "hidden";
+      if (y <= 48 || overlayOpen) {
+        header.classList.remove("is-hidden");
+        lastScrollY = y;
+        return;
+      }
+
+      const delta = y - lastScrollY;
+      if (delta > 6 && y > 96) {
+        header.classList.add("is-hidden");
+        lastScrollY = y;
+      } else if (delta < -6) {
+        header.classList.remove("is-hidden");
+        lastScrollY = y;
+      }
     };
-    window.addEventListener("scroll", syncHeader, { passive: true });
-    window.addEventListener("resize", syncHeader);
+    window.addEventListener("scroll", () => syncHeader(), { passive: true });
+    window.addEventListener("resize", () => syncHeader());
     syncHeader();
 
     if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
@@ -1195,9 +1215,9 @@
         wheelMultiplier: 1,
         smoothWheel: true
       });
-      lenis.on("scroll", () => {
+      lenis.on("scroll", (e) => {
         ScrollTrigger.update();
-        syncHeader();
+        syncHeader(typeof e?.scroll === "number" ? e.scroll : window.scrollY);
       });
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);

@@ -251,7 +251,17 @@ a {
   background: var(--surf-header);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: transform 0.38s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  will-change: transform;
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+.site-header:focus-within {
+  transform: translateY(0);
 }
 
 .site-header.is-scrolled {
@@ -1492,7 +1502,6 @@ a {
 
 .footer-top {
   row-gap: 36px;
-  margin-bottom: 44px;
 }
 
 .footer-brand-col {
