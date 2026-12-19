@@ -5,6 +5,8 @@
     vi: {
       pageTitle: "Kim Tiến Đức Machinery — Dây chuyền băng tải & thiết bị công nghiệp từ 2005",
       "a11y.skip": "Chuyển tới nội dung chính",
+      "a11y.toDark": "Chuyển sang giao diện tối",
+      "a11y.toLight": "Chuyển sang giao diện sáng",
       "nav.featured": "Thiết bị",
       "nav.capabilities": "Năng lực",
       "nav.catalogue": "Catalogue",
@@ -24,6 +26,7 @@
       "hero.p3k": "Vật liệu chuẩn",
       "hero.explore": "Khám phá 8 thiết bị tiêu biểu",
       "feat.video": "Video vận hành ↗",
+      "feat.inspect": "Thông số & báo giá ↗",
       "ledger.k1": "Thép không gỉ",
       "ledger.k2": "Thép hợp kim & nhựa kỹ thuật",
       "ledger.k3": "Truyền động & tủ điện",
@@ -37,7 +40,12 @@
       "split.s2": "02 Thiết kế",
       "split.s3": "03 Chế tạo",
       "split.s4": "04 Lắp đặt",
+      "split.l1": "Tư vấn",
+      "split.l2": "Thiết kế",
+      "split.l3": "Chế tạo",
+      "split.l4": "Lắp đặt",
       "cat.profileBtn": "Company Profile (Heyzine) ↗",
+      "cat.fullBook": "Trọn bộ Flipbook 30 trang ↗",
       "gal.title": "Dây chuyền vận hành thực tế & đội ngũ kỹ sư.",
       "gal.c1": "Dây chuyền tải chai & két đa làn",
       "gal.c2": "Cụm băng tải cong chuyển tầng két",
@@ -91,6 +99,8 @@
     en: {
       pageTitle: "Kim Tien Duc Machinery — Industrial Conveyors & Factory Equipment Since 2005",
       "a11y.skip": "Skip to main content",
+      "a11y.toDark": "Switch to dark theme",
+      "a11y.toLight": "Switch to light theme",
       "nav.featured": "Equipment",
       "nav.capabilities": "Capabilities",
       "nav.catalogue": "Catalogue",
@@ -110,6 +120,7 @@
       "hero.p3k": "Steel Grade",
       "hero.explore": "Explore 8 Featured Systems",
       "feat.video": "Operation Video ↗",
+      "feat.inspect": "Specifications & Quote ↗",
       "ledger.k1": "Stainless steel",
       "ledger.k2": "Alloy steels & technical plastics",
       "ledger.k3": "Drives & control cabinets",
@@ -123,7 +134,12 @@
       "split.s2": "02 Design",
       "split.s3": "03 Manufacture",
       "split.s4": "04 Assemble",
+      "split.l1": "Consult",
+      "split.l2": "Design",
+      "split.l3": "Manufacture",
+      "split.l4": "Commission",
       "cat.profileBtn": "Company Profile (Heyzine) ↗",
+      "cat.fullBook": "Full 30-Page Flipbook ↗",
       "gal.title": "Live production lines & our engineering team.",
       "gal.c1": "Multi-lane bottle & crate conveyor line",
       "gal.c2": "Curved multi-level crate elevation system",
@@ -384,18 +400,18 @@
   ];
 
   const PARTNERS = [
-    { name: "VINAMILK", logo: "assets/partners/vinamilk.jpg", scope: { vi: "Thực phẩm & Sữa — Niêm yết trên website chính thức & Catalogue KTD 2026.", en: "Dairy & Food — Listed on kimtienduc.com.vn & 2026 KTD Catalogue." } },
-    { name: "SABECO", logo: "assets/partners/sabeco.jpg", scope: { vi: "Bia & Đồ uống — Hệ thống băng tải chai, két & phụ tùng chuyền chiết.", en: "Brewing & Beverage — Listed partner on kimtienduc.com.vn & 2026 Catalogue." } },
-    { name: "KRONES", logo: "assets/partners/krones.png", scope: { vi: "Công nghệ chiết rót — Đối tác niêm yết trong hồ sơ năng lực Kim Tiến Đức.", en: "Filling Technology — Listed partner in KTD official records & 2026 Catalogue." } },
-    { name: "SANOFI", logo: "assets/partners/sanofi.jpg", scope: { vi: "Dược phẩm — Niêm yết danh mục đối tác chuẩn vệ sinh inox SUS 316L.", en: "Pharmaceutical — Listed manufacturing partner in KTD 2026 Catalogue." } },
-    { name: "METTLER TOLEDO", logo: "assets/partners/mettler-toledo.png", scope: { vi: "Thiết bị kiểm tra — Tích hợp băng tải trạm dò dị vật X-Ray & cân kiểm tra.", en: "Inspection Systems — Integrated inline X-Ray and checkweigher conveyors." } },
-    { name: "YAKULT", logo: "assets/partners/yakult.png", scope: { vi: "Đồ uống lên men — Đối tác niêm yết trên website & Catalogue KTD 2026.", en: "Probiotic Beverage — Listed partner on official site & 2026 Catalogue." } },
-    { name: "THP GROUP", logo: "assets/partners/thp.jpg", scope: { vi: "Nước giải khát — Đối tác niêm yết trong hồ sơ năng lực Kim Tiến Đức.", en: "Beverage Group — Listed partner in KTD official records & 2026 Catalogue." } },
-    { name: "LA VIE", logo: "assets/partners/lavie.jpg", scope: { vi: "Nước khoáng — Đối tác niêm yết trên kimtienduc.com.vn & Catalogue 2026.", en: "Bottled Water — Listed partner on official site & 2026 Catalogue." } },
-    { name: "KIRIN", logo: "assets/partners/kirin.jpg", scope: { vi: "Đồ uống Nhật Bản — Đối tác niêm yết trên website & Catalogue KTD 2026.", en: "Beverage — Listed partner on official site & 2026 Catalogue." } },
-    { name: "KIDO FOODS", logo: "assets/partners/kido.jpg", scope: { vi: "Thực phẩm — Đối tác niêm yết trên kimtienduc.com.vn & Catalogue 2026.", en: "Food Processing — Listed partner on official site & 2026 Catalogue." } },
-    { name: "NUTIFOOD", logo: "assets/partners/nutifood.png", scope: { vi: "Dinh dưỡng & Sữa — Đối tác niêm yết trong Catalogue KTD 2026.", en: "Nutrition & Dairy — Listed partner in KTD 2026 Catalogue." } },
-    { name: "BAT", logo: "assets/partners/bat.jpg", scope: { vi: "Công nghiệp tiêu dùng — Đối tác niêm yết trên website & Catalogue 2026.", en: "FMCG Manufacturing — Listed partner on official site & 2026 Catalogue." } }
+    { name: "VINAMILK", logo: "assets/partners/vinamilk.jpg", scope: { vi: "Sữa & Đồ uống dinh dưỡng", en: "Dairy & Nutritional Beverage" } },
+    { name: "SABECO", logo: "assets/partners/sabeco.jpg", scope: { vi: "Bia · Băng tải chai & két", en: "Brewing · Bottle & Crate Conveyors" } },
+    { name: "KRONES", logo: "assets/partners/krones.png", scope: { vi: "Hệ thống dây chuyền chiết rót & đóng gói", en: "Bottling & Packaging Line Systems" } },
+    { name: "SANOFI", logo: "assets/partners/sanofi.jpg", scope: { vi: "Dược phẩm · Chuẩn inox vi sinh SUS 316L", en: "Pharmaceutical · Sanitary SUS 316L" } },
+    { name: "METTLER TOLEDO", logo: "assets/partners/mettler-toledo.png", scope: { vi: "Băng tải trạm X-Ray & cân kiểm tra", en: "Inline X-Ray & Checkweigher Conveyors" } },
+    { name: "YAKULT", logo: "assets/partners/yakult.png", scope: { vi: "Dây chuyền sữa uống lên men", en: "Fermented Dairy Bottling" } },
+    { name: "THP GROUP", logo: "assets/partners/thp.jpg", scope: { vi: "Sản xuất nước giải khát công suất lớn", en: "High-Speed Beverage Production" } },
+    { name: "LA VIE", logo: "assets/partners/lavie.jpg", scope: { vi: "Đóng chai nước khoáng thiên nhiên", en: "Mineral Water Bottling" } },
+    { name: "KIRIN", logo: "assets/partners/kirin.jpg", scope: { vi: "Đồ uống & Đóng gói vô trùng", en: "Beverage & Aseptic Packaging" } },
+    { name: "KIDO FOODS", logo: "assets/partners/kido.jpg", scope: { vi: "Thực phẩm chế biến & Đông lạnh", en: "Packaged & Frozen Food Processing" } },
+    { name: "NUTIFOOD", logo: "assets/partners/nutifood.png", scope: { vi: "Thực phẩm dinh dưỡng & Sữa", en: "Nutritional & Dairy Manufacturing" } },
+    { name: "BAT", logo: "assets/partners/bat.jpg", scope: { vi: "Sản xuất công nghiệp tiêu dùng", en: "Industrial FMCG Manufacturing" } }
   ];
 
   const CATEGORY_OPTIONS = {
@@ -472,9 +488,12 @@
 
     list.innerHTML = PRODUCTS.map((p, i) => `
       <div class="feat-row ${i === state.featuredIdx ? "is-active" : ""}" role="listitem" tabindex="0" data-fidx="${i}" data-code="${p.code}">
-        <div class="feat-row-copy">
-          <h3 class="feat-row-name">${val(p.name)}</h3>
-          <p class="feat-row-spec">${val(p.summarySpec)}</p>
+        <div class="feat-row-lead">
+          <span class="feat-row-idx mono">0${i + 1}</span>
+          <div class="feat-row-copy">
+            <h3 class="feat-row-name">${val(p.name)}</h3>
+            <p class="feat-row-spec">${val(p.summarySpec)}</p>
+          </div>
         </div>
         <span class="feat-row-arrow" aria-hidden="true">→</span>
       </div>
@@ -575,7 +594,8 @@
 
       applyStageText();
 
-      gsap.killTweensOf([img, prevImg, dock]);
+      gsap.killTweensOf([img, prevImg], "opacity,scale");
+      if (dock) gsap.killTweensOf(dock);
       gsap.fromTo(prevImg, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.975, duration: 0.92, ease: "power2.out" });
       gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.05, ease: "power2.out" });
       if (dock) {
@@ -665,10 +685,14 @@
 
       return `
         <article class="cap-pillar ${open ? "is-open" : ""}" data-cap-key="${c.key}" tabindex="0">
-          <div>
+          <div class="cap-bg-preview ${isCover ? "is-cover" : ""}" aria-hidden="true">
+            <img src="${c.preview}" alt="" loading="lazy">
+          </div>
+          <div class="cap-head">
             <span class="cap-index mono">${c.num}</span>
             <h3 class="cap-title">${val(c.title)}</h3>
           </div>
+          <span class="cap-collapsed-cue mono" aria-hidden="true">+</span>
 
           <div class="cap-body">
             <p class="cap-sub">${val(c.sub)}</p>
@@ -1082,11 +1106,29 @@
   }
 
   /* ==========================================================================
-     LANGUAGE SYNC (VI / EN)
+     THEME SWITCHER (SWISS LIGHT <-> PRECISION DARK) + LANGUAGE SYNC (EN / VI)
      ========================================================================== */
+  function syncThemeUI() {
+    const dark = isDarkTheme();
+    const csMeta = document.querySelector('meta[name="color-scheme"]');
+    if (csMeta) csMeta.setAttribute("content", dark ? "dark" : "light");
+    document.title = (dark ? "[Dark] " : "") + t("pageTitle");
+
+    const label = t(dark ? "a11y.toLight" : "a11y.toDark");
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  }
+
+  function toggleTheme() {
+    document.documentElement.dataset.theme = isDarkTheme() ? "light" : "dark";
+    syncThemeUI();
+  }
+
   function renderLanguage(isInitial = false) {
     document.documentElement.lang = state.lang;
-    document.title = (isDarkTheme() ? "[Dark] " : "") + t("pageTitle");
+    syncThemeUI();
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       if (el.id === "heroTitle") return;
@@ -1177,13 +1219,106 @@
     });
   }
 
+  function initTactileParallax() {
+    if (state.reducedMotion || typeof window.gsap === "undefined") return;
+    if (!window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches) return;
+
+    const heroBand = document.getElementById("top");
+    const heroImg = document.getElementById("heroImg");
+    if (heroBand && heroImg) {
+      const qx = gsap.quickTo(heroImg, "x", { duration: 0.85, ease: "power3.out" });
+      const qy = gsap.quickTo(heroImg, "y", { duration: 0.85, ease: "power3.out" });
+      heroBand.addEventListener("pointermove", (e) => {
+        const rect = heroBand.getBoundingClientRect();
+        if (rect.bottom < 0) return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        qx(nx * -9);
+        qy(ny * -6);
+      }, { passive: true });
+      heroBand.addEventListener("pointerleave", () => {
+        qx(0);
+        qy(0);
+      });
+    }
+
+    const stageWrap = document.getElementById("stageVisualWrap");
+    const stageImg = document.getElementById("stageImg");
+    if (stageWrap && stageImg) {
+      const sx = gsap.quickTo(stageImg, "x", { duration: 0.65, ease: "power3.out" });
+      const sy = gsap.quickTo(stageImg, "y", { duration: 0.65, ease: "power3.out" });
+      stageWrap.addEventListener("pointermove", (e) => {
+        const rect = stageWrap.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        sx(nx * 7);
+        sy(ny * 5);
+      }, { passive: true });
+      stageWrap.addEventListener("pointerleave", () => {
+        sx(0);
+        sy(0);
+      });
+    }
+  }
+
+  function preloadProductImages() {
+    const run = () => {
+      PRODUCTS.forEach((p) => {
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = p.img;
+      });
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(run, { timeout: 2000 });
+    } else {
+      setTimeout(run, 700);
+    }
+  }
+
   function initMotion() {
     const header = document.getElementById("siteHeader");
+    const gauge = document.getElementById("scrollGauge");
+    const heroEl = document.getElementById("top");
+    const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link"));
+    const navTargets = navLinks
+      .map((link) => ({ link, sec: document.querySelector(link.getAttribute("href")) }))
+      .filter((item) => item.sec);
+
     let lastScrollY = window.scrollY || 0;
     const syncHeader = (currentY) => {
-      if (!header) return;
       const y = typeof currentY === "number" ? currentY : window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (gauge) {
+        const p = Math.max(0, Math.min(1, y / maxScroll));
+        gauge.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+
+      if (heroEl) {
+        heroEl.classList.toggle("is-bloomed", y > 84);
+      }
+
+      if (!header) return;
       header.classList.toggle("is-scrolled", y > 16);
+
+      const isDesktop = window.innerWidth > 900;
+      const heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom : 0;
+      header.classList.toggle("on-cinema", isDesktop && y > 110 && heroBottom > 80);
+
+      // Highlight active navigation section cleanly
+      if (navTargets.length) {
+        const probe = window.innerHeight * 0.36;
+        let currentHref = "";
+        for (let i = 0; i < navTargets.length; i++) {
+          const r = navTargets[i].sec.getBoundingClientRect();
+          if (r.top <= probe && r.bottom > 120) {
+            currentHref = navTargets[i].link.getAttribute("href");
+          }
+        }
+        navLinks.forEach((l) => {
+          l.classList.toggle("is-current", l.getAttribute("href") === currentHref);
+        });
+      }
 
       const overlayOpen = document.body.style.overflow === "hidden";
       if (y <= 48 || overlayOpen) {
@@ -1204,6 +1339,8 @@
     window.addEventListener("scroll", () => syncHeader(), { passive: true });
     window.addEventListener("resize", () => syncHeader());
     syncHeader();
+    initTactileParallax();
+    preloadProductImages();
 
     if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
       return;
@@ -1301,8 +1438,8 @@
             )
             .fromTo(
               "#heroImg",
-              { scale: 1.07 },
-              { scale: 1.0, ease: "none", duration: 1 },
+              { scale: 1.09 },
+              { scale: 1.028, ease: "none", duration: 1 },
               0
             )
             .fromTo(
@@ -1447,7 +1584,11 @@
       });
     });
 
-    // Click Featured stage image to inspect full specs in drawer
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", toggleTheme);
+    });
+
+    // Click Featured stage image or Specifications link to inspect full specs in drawer
     const stageVisual = document.getElementById("stageVisualWrap");
     if (stageVisual) {
       stageVisual.addEventListener("click", (e) => {
@@ -1455,6 +1596,10 @@
         if (p) openSpecDrawer(p.code, e.currentTarget);
       });
     }
+    on("stageInspectBtn", "click", (e) => {
+      const p = PRODUCTS[state.featuredIdx];
+      if (p) openSpecDrawer(p.code, e.currentTarget);
+    });
 
     on("openRfqBtn", "click", (e) => openRfqDrawer(e.currentTarget));
     on("monolithRfqBtn", "click", (e) => openRfqDrawer(e.currentTarget));

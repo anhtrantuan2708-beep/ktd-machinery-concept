@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=50">
+  <link rel="stylesheet" href="styles.css?v=51">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+  <div class="scroll-gauge" id="scrollGauge" aria-hidden="true"></div>
 
   <!-- HEADER: STRICT 12-COLUMN GRID (Col 1–3 Brand | Col 4–8 Nav | Col 9–12 Controls) -->
   <header class="site-header" id="siteHeader">
@@ -38,6 +39,16 @@
             <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
           </div>
+
+          <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to dark theme">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
+            </svg>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M12.8 3.2l-1.35 1.35M4.55 11.45 3.2 12.8" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
 
           <button type="button" class="header-cta" id="openRfqBtn">
             <span data-i18n="nav.cta">Request Quote</span>
@@ -137,16 +148,21 @@
             <div class="feat-stage-sticky">
               <div class="stage-card" id="featuredStage">
                 <div class="stage-visual stage-cutout" id="stageVisualWrap">
-                  <img id="stageImgPrev" class="stage-img-prev" src="assets/products/opt/p01-curved-chain.webp" alt="" aria-hidden="true" width="1100" height="764">
-                  <img id="stageImg" class="stage-img-curr" src="assets/products/opt/p01-curved-chain.webp" alt="Curved Plastic Chain Conveyor by Kim Tien Duc" width="1100" height="764">
+                  <img id="stageImgPrev" class="stage-img-prev" src="assets/products/opt/p01-curved-chain.webp" alt="" aria-hidden="true" width="1600" height="1111">
+                  <img id="stageImg" class="stage-img-curr" src="assets/products/opt/p01-curved-chain.webp" alt="Curved Plastic Chain Conveyor by Kim Tien Duc" width="1600" height="1111">
                 </div>
 
                 <div class="stage-dock" id="stageInfoDock">
                   <div class="stage-dock-top">
                     <h3 class="stage-dock-title" id="stageTitle">Curved Plastic Chain Conveyor</h3>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="stage-video-link" id="stageVideoLink" hidden>
-                      <span data-i18n="feat.video">Operation Video ↗</span>
-                    </a>
+                    <div class="stage-dock-actions">
+                      <a href="#" target="_blank" rel="noopener noreferrer" class="stage-video-link" id="stageVideoLink" hidden>
+                        <span data-i18n="feat.video">Operation Video ↗</span>
+                      </a>
+                      <button type="button" class="stage-inspect-link" id="stageInspectBtn">
+                        <span data-i18n="feat.inspect">Specifications &amp; Quote ↗</span>
+                      </button>
+                    </div>
                   </div>
                   <p class="stage-dock-desc" id="stageDesc"></p>
                   <dl class="stage-spec-grid" id="stageSpecGrid"></dl>
@@ -215,10 +231,10 @@
               </p>
             </div>
             <div class="workshop-steps">
-              <span data-i18n="split.s1">01 Consult</span>
-              <span data-i18n="split.s2">02 Design</span>
-              <span data-i18n="split.s3">03 Manufacture</span>
-              <span data-i18n="split.s4">04 Assemble</span>
+              <div class="step-tile"><span class="step-num mono">01</span><span class="step-lbl" data-i18n="split.l1">Consult</span></div>
+              <div class="step-tile"><span class="step-num mono">02</span><span class="step-lbl" data-i18n="split.l2">Design</span></div>
+              <div class="step-tile"><span class="step-num mono">03</span><span class="step-lbl" data-i18n="split.l3">Manufacture</span></div>
+              <div class="step-tile"><span class="step-num mono">04</span><span class="step-lbl" data-i18n="split.l4">Commission</span></div>
             </div>
             <a href="https://heyzine.com/flip-book/42edcfeff8.html" target="_blank" rel="noopener noreferrer" class="workshop-link" data-i18n="cat.profileBtn">Company Profile (Heyzine) ↗</a>
           </div>
@@ -274,6 +290,7 @@
           <div class="catalogue-box" id="catalogueViewer">
             <div class="cat-head">
               <h2 class="cat-title" id="spreadTitle">Cover &amp; Brand Identity</h2>
+              <a href="https://heyzine.com/flip-book/42edcfeff8.html" target="_blank" rel="noopener noreferrer" class="cat-flipbook-link" data-i18n="cat.fullBook">Full 30-Page Flipbook ↗</a>
             </div>
 
             <div class="cat-stage">
@@ -319,7 +336,7 @@
 
           <div class="closing-panel">
             <div class="closing-visual">
-              <img class="photo-grade" src="assets/products/opt/p08-cnc-precision.webp" data-inner-parallax="0.1" alt="Precision CNC stainless component by Kim Tien Duc" width="1100" height="764">
+              <img src="assets/products/opt/p08-cnc-precision.webp" alt="Precision CNC stainless component by Kim Tien Duc" width="1600" height="1111" loading="lazy">
             </div>
             <div class="closing-actions">
               <button type="button" class="closing-btn-primary" id="monolithRfqBtn">
@@ -350,9 +367,20 @@
             <p class="footer-sub mono" data-i18n="footer.meta">MST 0303975830 · Est. 2005 · Independent Concept</p>
           </div>
 
-          <div class="lang-switch footer-lang">
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+          <div class="footer-lang-row">
+            <div class="lang-switch footer-lang">
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+            </div>
+            <button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to dark theme">
+              <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
+              </svg>
+              <svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M12.8 3.2l-1.35 1.35M4.55 11.45 3.2 12.8" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
           </div>
 
           <div class="footer-links-stack">
@@ -510,6 +538,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=50"></script>
+  <script src="app.js?v=51"></script>
 </body>
 </html>
