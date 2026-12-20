@@ -25,6 +25,7 @@
       "hero.p2k": "Đối tác",
       "hero.p3k": "Chuẩn inox",
       "hero.explore": "Khám phá 8 thiết bị tiêu biểu",
+      "hero.exploreShort": "8 Thiết bị",
       "feat.video": "Video vận hành ↗",
       "feat.inspect": "Thông số & báo giá ↗",
       "ledger.k1": "Thép không gỉ",
@@ -119,6 +120,7 @@
       "hero.p2k": "Plant Partners",
       "hero.p3k": "Steel Grade",
       "hero.explore": "Explore 8 Featured Systems",
+      "hero.exploreShort": "8 Systems",
       "feat.video": "Operation Video ↗",
       "feat.inspect": "Specifications & Quote ↗",
       "ledger.k1": "Stainless steel",
@@ -444,6 +446,7 @@
   };
 
   const isDarkTheme = () => document.documentElement.dataset.theme === "dark";
+  const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const hasGsap = () => typeof window.gsap !== "undefined" && !state.reducedMotion;
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.vi[key] || key;
   const val = (obj) => (typeof obj === "string" ? obj : obj[state.lang] || obj.vi);
@@ -501,6 +504,7 @@
 
     list.querySelectorAll("[data-fidx]").forEach((row) => {
       const scheduleActivate = () => {
+        if (!canHover()) return;
         const next = Number(row.dataset.fidx);
         clearTimeout(featHoverTimer);
         if (next === state.featuredIdx) return;
@@ -516,13 +520,18 @@
         if (next !== state.featuredIdx) {
           state.featuredIdx = next;
           renderFeaturedStage(true);
+          if (window.innerWidth <= 900) {
+            row.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
         } else {
           openSpecDrawer(row.dataset.code, row);
         }
       };
 
       row.addEventListener("pointerenter", scheduleActivate);
-      row.addEventListener("focus", scheduleActivate);
+      row.addEventListener("focus", () => {
+        if (canHover()) scheduleActivate();
+      });
       row.addEventListener("click", activateOrInspect);
       row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -725,14 +734,20 @@
       };
 
       item.addEventListener("pointerenter", () => {
+        if (!canHover() || window.innerWidth <= 1080) return;
         clearTimeout(capHoverTimer);
         capHoverTimer = setTimeout(openThis, 70);
       });
-      item.addEventListener("focus", openThis);
+      item.addEventListener("focus", () => {
+        if (canHover() && window.innerWidth > 1080) openThis();
+      });
       item.addEventListener("click", (e) => {
         if (e.target.closest("[data-open-drawer]")) return;
         clearTimeout(capHoverTimer);
         openThis();
+        if (window.ScrollTrigger && window.innerWidth <= 1080) {
+          requestAnimationFrame(() => ScrollTrigger.refresh());
+        }
       });
     });
 
@@ -791,8 +806,12 @@
           state.spread = next;
           renderCatalogue(direction);
         };
-        thumb.addEventListener("pointerenter", flipTo);
-        thumb.addEventListener("focus", flipTo);
+        thumb.addEventListener("pointerenter", () => {
+          if (canHover()) flipTo();
+        });
+        thumb.addEventListener("focus", () => {
+          if (canHover()) flipTo();
+        });
         thumb.addEventListener("click", flipTo);
         thumb.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -826,6 +845,7 @@
 
   /* ==========================================================================
      SPEC DRAWER, RFQ DRAWER, MOBILE MENU OVERLAY, LIGHTBOX
+     Symmetric enter + exit animations, interrupt-safe, zero click-trap
      ========================================================================== */
   function lockScroll() {
     document.body.style.overflow = "hidden";
@@ -835,6 +855,18 @@
   function unlockScroll() {
     document.body.style.overflow = "";
     if (lenis) lenis.start();
+  }
+
+  function isAnyOverlayActive() {
+    return ["menuOverlay", "specDrawerBackdrop", "rfqDrawerBackdrop", "lightbox"].some((id) => {
+      const el = document.getElementById(id);
+      return Boolean(el && !el.hidden && el.dataset.closing !== "1");
+    });
+  }
+
+  function syncScrollLock() {
+    if (isAnyOverlayActive()) lockScroll();
+    else unlockScroll();
   }
 
   function restoreFocus() {
@@ -898,12 +930,14 @@
     const bd = document.getElementById("specDrawerBackdrop");
     if (!bd) return;
     const panel = bd.querySelector(".drawer-panel");
+    delete bd.dataset.closing;
+    bd.style.pointerEvents = "";
     bd.hidden = false;
-    lockScroll();
+    syncScrollLock();
     if (hasGsap() && panel) {
       gsap.killTweensOf([bd, panel]);
-      gsap.fromTo(bd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24 });
-      gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: 0.46, ease: "expo.out" });
+      gsap.fromTo(bd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24, ease: "power2.out" });
+      gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: 0.44, ease: "expo.out" });
     }
     const closeBtn = document.getElementById("drawerClose");
     if (closeBtn) closeBtn.focus();
@@ -911,17 +945,25 @@
 
   function closeSpecDrawer(shouldRestoreFocus = true) {
     const bd = document.getElementById("specDrawerBackdrop");
-    if (!bd || bd.hidden) return;
+    if (!bd || bd.hidden || bd.dataset.closing === "1") return;
     const panel = bd.querySelector(".drawer-panel");
+    bd.dataset.closing = "1";
+    bd.style.pointerEvents = "none";
+    syncScrollLock();
     const done = () => {
+      if (bd.dataset.closing !== "1") return;
       bd.hidden = true;
+      delete bd.dataset.closing;
+      bd.style.pointerEvents = "";
       state.drawerCode = null;
-      unlockScroll();
+      syncScrollLock();
       if (shouldRestoreFocus) restoreFocus();
     };
     if (hasGsap() && panel) {
-      gsap.to(panel, { xPercent: 100, duration: 0.3, ease: "expo.in" });
-      gsap.to(bd, { autoAlpha: 0, duration: 0.26, onComplete: done });
+      gsap.killTweensOf([bd, panel]);
+      gsap.to(panel, { xPercent: 100, duration: 0.32, ease: "expo.inOut" });
+      gsap.to(bd, { autoAlpha: 0, duration: 0.28, delay: 0.04, ease: "power2.in", onComplete: done });
+      setTimeout(done, 460);
     } else {
       done();
     }
@@ -935,12 +977,14 @@
     const bd = document.getElementById("rfqDrawerBackdrop");
     if (!bd) return;
     const panel = bd.querySelector(".drawer-panel");
+    delete bd.dataset.closing;
+    bd.style.pointerEvents = "";
     bd.hidden = false;
-    lockScroll();
+    syncScrollLock();
     if (hasGsap() && panel) {
       gsap.killTweensOf([bd, panel]);
-      gsap.fromTo(bd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24 });
-      gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: 0.46, ease: "expo.out" });
+      gsap.fromTo(bd, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.24, ease: "power2.out" });
+      gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: 0.44, ease: "expo.out" });
     }
     const closeBtn = document.getElementById("rfqDrawerClose");
     if (closeBtn) closeBtn.focus();
@@ -948,16 +992,24 @@
 
   function closeRfqDrawer() {
     const bd = document.getElementById("rfqDrawerBackdrop");
-    if (!bd || bd.hidden) return;
+    if (!bd || bd.hidden || bd.dataset.closing === "1") return;
     const panel = bd.querySelector(".drawer-panel");
+    bd.dataset.closing = "1";
+    bd.style.pointerEvents = "none";
+    syncScrollLock();
     const done = () => {
+      if (bd.dataset.closing !== "1") return;
       bd.hidden = true;
-      unlockScroll();
+      delete bd.dataset.closing;
+      bd.style.pointerEvents = "";
+      syncScrollLock();
       restoreFocus();
     };
     if (hasGsap() && panel) {
-      gsap.to(panel, { xPercent: 100, duration: 0.3, ease: "expo.in" });
-      gsap.to(bd, { autoAlpha: 0, duration: 0.26, onComplete: done });
+      gsap.killTweensOf([bd, panel]);
+      gsap.to(panel, { xPercent: 100, duration: 0.32, ease: "expo.inOut" });
+      gsap.to(bd, { autoAlpha: 0, duration: 0.28, delay: 0.04, ease: "power2.in", onComplete: done });
+      setTimeout(done, 460);
     } else {
       done();
     }
@@ -967,16 +1019,30 @@
     state.lastFocused = document.activeElement;
     const ov = document.getElementById("menuOverlay");
     if (!ov) return;
+    const head = ov.querySelector(".menu-head");
+    const links = Array.from(ov.querySelectorAll(".menu-link"));
+    const wasClosing = ov.dataset.closing === "1";
+    delete ov.dataset.closing;
+    ov.style.pointerEvents = "";
     ov.hidden = false;
     const toggleBtn = document.getElementById("menuToggleBtn");
     if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
-    lockScroll();
+    syncScrollLock();
     if (hasGsap()) {
-      gsap.fromTo(ov, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.52, ease: "expo.inOut" });
+      gsap.killTweensOf([ov, head, ...links].filter(Boolean));
+      if (wasClosing) {
+        gsap.to(ov, { clipPath: "inset(0% 0% 0% 0%)", autoAlpha: 1, duration: 0.4, ease: "expo.out" });
+      } else {
+        gsap.set(ov, { autoAlpha: 1 });
+        gsap.fromTo(ov, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "expo.inOut" });
+      }
+      if (head) {
+        gsap.fromTo(head, { y: -8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.34, delay: 0.08, ease: "expo.out" });
+      }
       gsap.fromTo(
-        ov.querySelectorAll(".menu-link"),
+        links,
         { y: 18, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.42, stagger: 0.04, delay: 0.14, ease: "expo.out" }
+        { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.038, delay: 0.12, ease: "expo.out" }
       );
     }
     const closeBtn = document.getElementById("menuCloseBtn");
@@ -985,12 +1051,47 @@
 
   function closeMenuOverlay(shouldRestoreFocus = true) {
     const ov = document.getElementById("menuOverlay");
-    if (!ov || ov.hidden) return;
-    ov.hidden = true;
+    if (!ov || ov.hidden || ov.dataset.closing === "1") return;
+    const head = ov.querySelector(".menu-head");
+    const links = Array.from(ov.querySelectorAll(".menu-link"));
+    ov.dataset.closing = "1";
+    ov.style.pointerEvents = "none";
     const toggleBtn = document.getElementById("menuToggleBtn");
     if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
-    unlockScroll();
-    if (shouldRestoreFocus) restoreFocus();
+    syncScrollLock();
+
+    const done = () => {
+      if (ov.dataset.closing !== "1") return;
+      ov.hidden = true;
+      delete ov.dataset.closing;
+      ov.style.pointerEvents = "";
+      ov.style.clipPath = "";
+      if (typeof window.gsap !== "undefined") {
+        gsap.set([ov, head, ...links].filter(Boolean), { clearProps: "transform,opacity,visibility,clipPath" });
+      }
+      syncScrollLock();
+      if (shouldRestoreFocus) restoreFocus();
+    };
+
+    if (hasGsap()) {
+      gsap.killTweensOf([ov, head, ...links].filter(Boolean));
+      if (links.length) {
+        gsap.to(links, { y: -12, autoAlpha: 0, duration: 0.2, stagger: 0.018, ease: "power2.in" });
+      }
+      if (head) {
+        gsap.to(head, { y: -8, autoAlpha: 0, duration: 0.18, ease: "power2.in" });
+      }
+      gsap.to(ov, {
+        clipPath: "inset(0% 0% 100% 0%)",
+        duration: 0.38,
+        delay: 0.04,
+        ease: "expo.inOut",
+        onComplete: done
+      });
+      setTimeout(done, 520);
+    } else {
+      done();
+    }
   }
 
   function openLightbox() {
@@ -1000,15 +1101,18 @@
     const lb = document.getElementById("lightbox");
     const img = document.getElementById("lightboxImg");
     if (!lb || !img) return;
+    delete lb.dataset.closing;
+    lb.style.pointerEvents = "";
     img.src = sp.img;
     img.alt = val(sp.title);
     const cap = document.getElementById("lightboxCap");
     if (cap) cap.textContent = `${sp.num} / 0${SPREADS.length} — ${val(sp.title)}`;
     lb.hidden = false;
-    lockScroll();
+    syncScrollLock();
     if (hasGsap()) {
-      gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22 });
-      gsap.fromTo(img, { scale: 0.95, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.34, ease: "power3.out" });
+      gsap.killTweensOf([lb, img]);
+      gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, ease: "power2.out" });
+      gsap.fromTo(img, { scale: 0.95, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "power3.out" });
     }
     const closeBtn = document.getElementById("lightboxClose");
     if (closeBtn) closeBtn.focus();
@@ -1016,10 +1120,27 @@
 
   function closeLightbox() {
     const lb = document.getElementById("lightbox");
-    if (!lb || lb.hidden) return;
-    lb.hidden = true;
-    unlockScroll();
-    restoreFocus();
+    const img = document.getElementById("lightboxImg");
+    if (!lb || lb.hidden || lb.dataset.closing === "1") return;
+    lb.dataset.closing = "1";
+    lb.style.pointerEvents = "none";
+    syncScrollLock();
+    const done = () => {
+      if (lb.dataset.closing !== "1") return;
+      lb.hidden = true;
+      delete lb.dataset.closing;
+      lb.style.pointerEvents = "";
+      syncScrollLock();
+      restoreFocus();
+    };
+    if (hasGsap() && img) {
+      gsap.killTweensOf([lb, img]);
+      gsap.to(img, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: "power2.in" });
+      gsap.to(lb, { autoAlpha: 0, duration: 0.24, ease: "power2.in", onComplete: done });
+      setTimeout(done, 380);
+    } else {
+      done();
+    }
   }
 
   /* ==========================================================================
@@ -1486,6 +1607,7 @@
 
         // Architectural shutter reveals for photo frames
         document.querySelectorAll("[data-clip-reveal]").forEach((frame, i) => {
+          const trig = frame.closest(".spread-grid") || frame;
           gsap.fromTo(
             frame,
             { clipPath: "inset(16% 0% 0% 0%)", y: 22 },
@@ -1495,7 +1617,7 @@
               duration: 0.92,
               delay: (i % 3) * 0.06,
               ease: "expo.out",
-              scrollTrigger: { trigger: frame, start: "top 92%", once: true }
+              scrollTrigger: { trigger: trig, start: "top 92%", once: true }
             }
           );
         });
@@ -1602,6 +1724,7 @@
     });
 
     on("openRfqBtn", "click", (e) => openRfqDrawer(e.currentTarget));
+    on("heroMobileRfqBtn", "click", (e) => openRfqDrawer(e.currentTarget));
     on("monolithRfqBtn", "click", (e) => openRfqDrawer(e.currentTarget));
     on("menuRfqTrigger", "click", (e) => openRfqDrawer(e.currentTarget));
 

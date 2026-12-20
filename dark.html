@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
@@ -70,7 +70,22 @@
   <div class="menu-overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Kim Tien Duc Navigation" hidden>
     <div class="menu-head">
       <span class="menu-brand-txt">KIM TIẾN ĐỨC</span>
-      <button type="button" class="close-box" id="menuCloseBtn" aria-label="Close menu">✕</button>
+      <div class="menu-head-utils">
+        <div class="lang-switch menu-lang" role="group" aria-label="Language / Ngôn ngữ">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+        </div>
+        <button type="button" class="theme-btn menu-theme-btn" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 1.2v1.9M8 12.9v1.9M1.2 8h1.9M12.9 8h1.9M3.2 3.2l1.35 1.35M11.45 11.45l1.35 1.35M12.8 3.2l-1.35 1.35M4.55 11.45 3.2 12.8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <button type="button" class="close-box" id="menuCloseBtn" aria-label="Close menu">✕</button>
+      </div>
     </div>
     <nav class="menu-links" aria-label="Mobile navigation">
       <a href="#featured" class="menu-link" data-menu-link><span data-i18n="menu.featured">Featured Equipment</span><span class="mono">/01</span></a>
@@ -123,10 +138,17 @@
                     </div>
                   </dl>
                 </div>
-                <a href="#featured" class="hero-mono-action">
-                  <span data-i18n="hero.explore">Explore 8 Featured Systems</span>
-                  <span class="hero-mono-arrow" aria-hidden="true">↓</span>
-                </a>
+                <div class="hero-mono-actions">
+                  <button type="button" class="hero-mono-rfq" id="heroMobileRfqBtn">
+                    <span data-i18n="nav.cta">Request Quote</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <a href="#featured" class="hero-mono-action">
+                    <span class="hero-explore-full" data-i18n="hero.explore">Explore 8 Featured Systems</span>
+                    <span class="hero-explore-short" data-i18n="hero.exploreShort">8 Systems</span>
+                    <span class="hero-mono-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -245,40 +267,42 @@
             <h3 class="spread-h3" data-i18n="gal.title" data-text-reveal>Live production lines &amp; our engineering team.</h3>
           </div>
 
-          <figure class="f-fig f-span-8 f-tall" data-clip-reveal>
-            <div class="f-img-wrap">
-              <img class="photo-grade" src="assets/hero/opt/hero-plant-bottles.webp" data-inner-parallax="0.13" alt="Multi-lane bottle and crate conveyor line" width="1349" height="470">
-            </div>
-            <figcaption data-i18n="gal.c1">Multi-lane bottle &amp; crate conveyor line</figcaption>
-          </figure>
+          <div class="g12 spread-grid" id="factorySpreadGrid">
+            <figure class="f-fig f-span-8 f-tall" data-clip-reveal>
+              <div class="f-img-wrap">
+                <img class="photo-grade" src="assets/hero/opt/hero-plant-bottles.webp" data-inner-parallax="0.13" alt="Multi-lane bottle and crate conveyor line" width="1349" height="470">
+              </div>
+              <figcaption data-i18n="gal.c1">Multi-lane bottle &amp; crate conveyor line</figcaption>
+            </figure>
 
-          <figure class="f-fig f-span-4r f-tall" data-clip-reveal>
-            <div class="f-img-wrap">
-              <img class="photo-grade" src="assets/hero/opt/hero-crate-curve.webp" data-inner-parallax="0.13" alt="Curved multi-level crate elevation conveyor" width="1349" height="470">
-            </div>
-            <figcaption data-i18n="gal.c2">Curved multi-level crate elevation system</figcaption>
-          </figure>
+            <figure class="f-fig f-span-4r f-tall" data-clip-reveal>
+              <div class="f-img-wrap">
+                <img class="photo-grade" src="assets/hero/opt/hero-crate-curve.webp" data-inner-parallax="0.13" alt="Curved multi-level crate elevation conveyor" width="1349" height="470">
+              </div>
+              <figcaption data-i18n="gal.c2">Curved multi-level crate elevation system</figcaption>
+            </figure>
 
-          <figure class="f-fig f-span-4a f-mid" data-clip-reveal>
-            <div class="f-img-wrap">
-              <img class="photo-grade" src="assets/hero/opt/hero-mettler-xray.webp" data-inner-parallax="0.12" alt="Mettler Toledo inline X-Ray inspection conveyor" width="1349" height="470">
-            </div>
-            <figcaption data-i18n="gal.c3">Mettler Toledo X-Ray inspection conveyor</figcaption>
-          </figure>
+            <figure class="f-fig f-span-4a f-mid" data-clip-reveal>
+              <div class="f-img-wrap">
+                <img class="photo-grade" src="assets/hero/opt/hero-mettler-xray.webp" data-inner-parallax="0.12" alt="Mettler Toledo inline X-Ray inspection conveyor" width="1349" height="470">
+              </div>
+              <figcaption data-i18n="gal.c3">Mettler Toledo X-Ray inspection conveyor</figcaption>
+            </figure>
 
-          <figure class="f-fig f-span-4b f-mid" data-clip-reveal>
-            <div class="f-img-wrap">
-              <img class="photo-grade" src="assets/hero/opt/team-workshop.webp" data-inner-parallax="0.12" alt="Thu Duc fabrication and assembly workshop team" width="1349" height="470">
-            </div>
-            <figcaption data-i18n="gal.c4">Thu Duc fabrication &amp; assembly workshop team</figcaption>
-          </figure>
+            <figure class="f-fig f-span-4b f-mid" data-clip-reveal>
+              <div class="f-img-wrap">
+                <img class="photo-grade" src="assets/hero/opt/team-workshop.webp" data-inner-parallax="0.12" alt="Thu Duc fabrication and assembly workshop team" width="1349" height="470">
+              </div>
+              <figcaption data-i18n="gal.c4">Thu Duc fabrication &amp; assembly workshop team</figcaption>
+            </figure>
 
-          <figure class="f-fig f-span-4c f-mid" data-clip-reveal>
-            <div class="f-img-wrap">
-              <img class="photo-grade" src="assets/hero/opt/team-office.webp" data-inner-parallax="0.12" alt="CAD engineering and project coordination team" width="1349" height="470">
-            </div>
-            <figcaption data-i18n="gal.c5">CAD engineering &amp; project coordination team</figcaption>
-          </figure>
+            <figure class="f-fig f-span-4c f-mid" data-clip-reveal>
+              <div class="f-img-wrap">
+                <img class="photo-grade" src="assets/hero/opt/team-office.webp" data-inner-parallax="0.12" alt="CAD engineering and project coordination team" width="1349" height="470">
+              </div>
+              <figcaption data-i18n="gal.c5">CAD engineering &amp; project coordination team</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -538,6 +562,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=52"></script>
+  <script src="app.js?v=54"></script>
 </body>
 </html>
