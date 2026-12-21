@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=54">
+  <link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
@@ -307,23 +307,42 @@
       </div>
     </section>
 
-    <!-- BAND 6: HOVER-TO-FLIP CATALOGUE 2026 (Locked to 12 Cols) -->
+    <!-- BAND 6: 30-PAGE INTERACTIVE 3D FLIPBOOK CATALOGUE (Locked to 12 Cols) -->
     <section class="catalogue-band" id="catalogue">
       <div class="wrap">
         <div class="g12">
           <div class="catalogue-box" id="catalogueViewer">
             <div class="cat-head">
-              <h2 class="cat-title" id="spreadTitle">Cover &amp; Brand Identity</h2>
-              <a href="https://heyzine.com/flip-book/42edcfeff8.html" target="_blank" rel="noopener noreferrer" class="cat-flipbook-link" data-i18n="cat.fullBook">Full 30-Page Flipbook ↗</a>
+              <h2 class="cat-title" id="spreadTitle">Who We Are &amp; Company History</h2>
+              <div class="cat-head-actions">
+                <span class="cat-page-counter mono" id="flipPageCounter">02–03 / 30</span>
+                <button type="button" class="cat-zoom-trigger" id="spreadZoomBtn">
+                  <span data-i18n="cat.zoom">Zoom ⤢</span>
+                </button>
+              </div>
             </div>
 
-            <div class="cat-stage">
-              <button type="button" class="cat-zoom-btn" id="spreadZoomBtn" aria-label="Zoom Catalogue spread">
-                <img id="spreadImg" src="assets/catalogue/spread-01-cover.jpg" alt="Kim Tien Duc bilingual catalogue cover" loading="lazy">
+            <div class="cat-stage" id="catStage">
+              <button type="button" class="flip-nav-btn flip-prev" id="flipPrevBtn" aria-label="Previous page">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9.5 6L3.5 11.5L9.5 17V13.3C15 13.3 18.6 15.1 20.5 18.5C19.6 12.8 16.2 9.4 9.5 9.4V6Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="miter"/>
+                </svg>
+              </button>
+
+              <div class="flipbook-viewport" id="flipbookViewport">
+                <div class="flipbook-center" id="flipbookCenter">
+                  <div class="flipbook-host" id="flipbookHost"></div>
+                </div>
+              </div>
+
+              <button type="button" class="flip-nav-btn flip-next" id="flipNextBtn" aria-label="Next page">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14.5 6L20.5 11.5L14.5 17V13.3C9 13.3 5.4 15.1 3.5 18.5C4.4 12.8 7.8 9.4 14.5 9.4V6Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="miter"/>
+                </svg>
               </button>
             </div>
 
-            <div class="cat-thumbs" id="spreadThumbs" role="list" aria-label="Select Catalogue spread"></div>
+            <div class="cat-thumbs" id="spreadThumbs" role="list" aria-label="Select Catalogue page"></div>
           </div>
         </div>
       </div>
@@ -550,18 +569,24 @@
     </aside>
   </div>
 
-  <!-- CATALOGUE LIGHTBOX -->
+  <!-- CATALOGUE HIGH-RES SPREAD LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoom Catalogue spread" hidden>
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous spread">←</button>
     <div class="lightbox-inner">
-      <img id="lightboxImg" src="assets/catalogue/spread-01-cover.jpg" alt="Kim Tien Duc Catalogue spread">
+      <div class="lightbox-spread" id="lightboxSpread">
+        <img id="lightboxImg" src="assets/catalogue/pages/page-01.webp" alt="Kim Tien Duc Catalogue page">
+        <img id="lightboxImgRight" src="assets/catalogue/pages/page-02.webp" alt="" hidden>
+      </div>
       <p class="lightbox-cap mono" id="lightboxCap"></p>
     </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next spread">→</button>
   </div>
 
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=54"></script>
+  <script src="vendor/page-flip.browser.js"></script>
+  <script src="app.js?v=55"></script>
 </body>
 </html>

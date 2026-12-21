@@ -47,6 +47,7 @@
       "split.l4": "Lắp đặt",
       "cat.profileBtn": "Company Profile (Heyzine) ↗",
       "cat.fullBook": "Trọn bộ Flipbook 30 trang ↗",
+      "cat.zoom": "Phóng to ⤢",
       "gal.title": "Dây chuyền vận hành thực tế & đội ngũ kỹ sư.",
       "gal.c1": "Dây chuyền tải chai & két đa làn",
       "gal.c2": "Cụm băng tải cong chuyển tầng két",
@@ -142,6 +143,7 @@
       "split.l4": "Commission",
       "cat.profileBtn": "Company Profile (Heyzine) ↗",
       "cat.fullBook": "Full 30-Page Flipbook ↗",
+      "cat.zoom": "Zoom ⤢",
       "gal.title": "Live production lines & our engineering team.",
       "gal.c1": "Multi-lane bottle & crate conveyor line",
       "gal.c2": "Curved multi-level crate elevation system",
@@ -392,14 +394,34 @@
     }
   ];
 
-  const SPREADS = [
-    { img: "assets/catalogue/spread-01-cover.jpg", num: "01", title: { vi: "Bìa chính và nhận diện thương hiệu", en: "Cover & Brand Identity" } },
-    { img: "assets/catalogue/spread-02-capabilities.jpg", num: "02", title: { vi: "Phạm trù công việc, quy trình 4 bước & vật liệu", en: "Scope, 4-Step Process & Materials" } },
-    { img: "assets/catalogue/spread-03-conveyors.jpg", num: "03", title: { vi: "Hệ thống băng tải công nghiệp", en: "Industrial Conveyor Systems" } },
-    { img: "assets/catalogue/spread-04-machinery.jpg", num: "04", title: { vi: "Máy tự động hóa & bộ sao máy chiết", en: "Automatic Machinery & Star Wheels" } },
-    { img: "assets/catalogue/spread-05-partners.jpg", num: "05", title: { vi: "30 đối tác & nhà máy tiêu biểu", en: "30 Manufacturing Partners" } },
-    { img: "assets/catalogue/spread-06-team.jpg", num: "06", title: { vi: "Đội ngũ xưởng lắp ráp & văn phòng", en: "Workshop & Engineering Team" } }
+  const CATALOGUE_STOPS = [
+    { pages: [0], label: "01", title: { vi: "Bìa trước — Hồ sơ năng lực Kim Tiến Đức", en: "Front Cover — Company Profile" } },
+    { pages: [1, 2], label: "02–03", title: { vi: "Tổng quan & Lịch sử thành lập", en: "Who We Are & Company History" } },
+    { pages: [3, 4], label: "04–05", title: { vi: "Phạm trù công việc, quy trình 4 bước & vật liệu", en: "What We Do · 4-Step Process & Materials" } },
+    { pages: [5, 6], label: "06–07", title: { vi: "Hệ thống băng tải công nghiệp", en: "Industrial Conveyor Systems" } },
+    { pages: [7, 8], label: "08–09", title: { vi: "Máy tự động hóa — Đóng nắp, phun sương & dán màng", en: "Automatic Machinery — Capping, Spray & Sealing" } },
+    { pages: [9, 10], label: "10–11", title: { vi: "Máy tự động hóa — Chiết rót, kiểm tra rò rỉ & gầu tải Z", en: "Automatic Machinery — Filling, Leak Test & Z-Bucket" } },
+    { pages: [11, 12], label: "12–13", title: { vi: "Máy tự động hóa — Phân loại, trộn liệu & sao tự đổi size", en: "Automatic Machinery — Sorting, Mixing & Auto Star Wheel" } },
+    { pages: [13, 14], label: "14–15", title: { vi: "Máy rửa két, gấp thùng carton & linh kiện phụ tùng", en: "Crate Washer, Case Erector & Machinery Parts" } },
+    { pages: [15, 16], label: "16–17", title: { vi: "Linh kiện phụ tùng máy móc & bộ sao máy chiết", en: "Machinery Spare Parts & Star Wheels" } },
+    { pages: [17, 18], label: "18–19", title: { vi: "Các loại bộ sao nhựa CNC & sao tự động đổi cỡ chai", en: "Custom CNC Star Wheels & Auto-Size Change" } },
+    { pages: [19, 20], label: "20–21", title: { vi: "Trục vít tải định vị chai & bao bì", en: "Precision Bottle & Container Guide Screws" } },
+    { pages: [21, 22], label: "22–23", title: { vi: "Chứng nhận SEDEX 2023 & Sản phẩm đăng ký bản quyền", en: "SEDEX Certification 2023 & Copyrighted Star Wheel" } },
+    { pages: [23, 24], label: "24–25", title: { vi: "30 đối tác & nhà máy sản xuất tiêu biểu", en: "30 Manufacturing Plant Partners" } },
+    { pages: [25, 26], label: "26–27", title: { vi: "Đội ngũ kỹ sư văn phòng & xưởng lắp ráp", en: "Engineering Office & Assembly Workshop Team" } },
+    { pages: [27, 28], label: "28–29", title: { vi: "Xưởng chế tạo & xưởng lắp ráp tại Thủ Đức", en: "Manufacturing & Assembly Facilities in Thu Duc" } },
+    { pages: [29], label: "30", title: { vi: "Bìa sau — Thông tin liên hệ Kim Tiến Đức", en: "Back Cover — Contact & Plant Address" } }
   ];
+
+  const CATALOGUE_PAGES = Array.from({ length: 30 }, (_, idx) => {
+    const stopIdx = CATALOGUE_STOPS.findIndex((s) => s.pages.includes(idx));
+    return {
+      idx,
+      num: String(idx + 1).padStart(2, "0"),
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp`,
+      stopIdx: stopIdx >= 0 ? stopIdx : 0
+    };
+  });
 
   const PARTNERS = [
     { name: "VINAMILK", logo: "assets/partners/vinamilk.jpg", scope: { vi: "Sữa & Đồ uống dinh dưỡng", en: "Dairy & Nutritional Beverage" } },
@@ -438,7 +460,7 @@
     featuredIdx: 0,
     prevStageKind: "cutout",
     expandedCap: CAPABILITIES[0].key,
-    spread: 0,
+    catPage: null,
     rfqCodes: [],
     drawerCode: null,
     lastFocused: null,
@@ -460,6 +482,10 @@
   let lenis = null;
   let featHoverTimer = null;
   let capHoverTimer = null;
+  let pageFlip = null;
+  let flipBookPageW = 0;
+  let flipBookPortrait = null;
+  let flipResizeTimer = null;
 
   /* ==========================================================================
      HERO HEADLINE (Clean 2-Line Single-Color SemiBold Swiss Typography)
@@ -767,63 +793,180 @@
   }
 
   /* ==========================================================================
-     BAND 6: CATALOGUE HOVER-TO-FLIP VIEWER & BAND 7: 4x3 PARTNER MATRIX
+     BAND 6: 30-PAGE INTERACTIVE 3D FLIPBOOK & BAND 7: 4x3 PARTNER MATRIX
      ========================================================================== */
-  function renderCatalogue(dir = 0) {
-    const sp = SPREADS[state.spread];
-    if (!sp) return;
+  function getStopForPage(pageIdx) {
+    const idx = Math.max(0, Math.min(29, Number(pageIdx) || 0));
+    return CATALOGUE_STOPS.find((s) => s.pages.includes(idx)) || CATALOGUE_STOPS[0];
+  }
 
-    const img = document.getElementById("spreadImg");
-    if (img) {
-      img.src = sp.img;
-      img.alt = val(sp.title);
-      if (dir !== 0 && hasGsap()) {
-        gsap.fromTo(
-          img,
-          { x: dir * 20, autoAlpha: 0.25 },
-          { x: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out", overwrite: "auto" }
-        );
-      }
+  function syncCoverCentering(flipState = "read") {
+    const center = document.getElementById("flipbookCenter");
+    if (!center) return;
+    const activelyTurning = flipState === "flipping" || flipState === "user_fold";
+    if (flipBookPortrait || activelyTurning) {
+      center.classList.remove("is-front-cover", "is-back-cover");
+      return;
     }
+    center.classList.toggle("is-front-cover", state.catPage === 0);
+    center.classList.toggle("is-back-cover", state.catPage === 29);
+  }
+
+  function syncCatalogueChrome() {
+    const cur = Math.max(0, Math.min(29, Number(state.catPage) || 0));
+    const stop = getStopForPage(cur);
+    const stopIdx = CATALOGUE_STOPS.indexOf(stop);
 
     const titleEl = document.getElementById("spreadTitle");
-    if (titleEl) titleEl.textContent = val(sp.title);
+    if (titleEl) titleEl.textContent = val(stop.title);
+
+    const counterEl = document.getElementById("flipPageCounter");
+    if (counterEl) {
+      const label = flipBookPortrait ? CATALOGUE_PAGES[cur].num : stop.label;
+      counterEl.textContent = `${label} / 30`;
+    }
+
+    const prevBtn = document.getElementById("flipPrevBtn");
+    const nextBtn = document.getElementById("flipNextBtn");
+    if (prevBtn) prevBtn.disabled = cur <= 0;
+    if (nextBtn) nextBtn.disabled = cur >= 29;
 
     const thumbs = document.getElementById("spreadThumbs");
-    if (thumbs && !thumbs.children.length) {
-      thumbs.innerHTML = SPREADS.map((item, i) => `
-        <div class="cat-thumb ${i === state.spread ? "is-active" : ""}" role="listitem" tabindex="0" data-spread="${i}">
-          <img src="${item.img}" alt="${val(item.title)}" loading="lazy">
-          <span>${item.num}</span>
-        </div>
-      `).join("");
+    if (thumbs) {
+      thumbs.querySelectorAll("[data-stop]").forEach((el) => {
+        const active = Number(el.dataset.stop) === stopIdx;
+        el.classList.toggle("is-active", active);
+      });
+    }
 
-      thumbs.querySelectorAll("[data-spread]").forEach((thumb) => {
-        const flipTo = () => {
-          const next = Number(thumb.dataset.spread);
-          if (next === state.spread) return;
-          const direction = next >= state.spread ? 1 : -1;
-          state.spread = next;
-          renderCatalogue(direction);
-        };
-        thumb.addEventListener("pointerenter", () => {
-          if (canHover()) flipTo();
-        });
-        thumb.addEventListener("focus", () => {
-          if (canHover()) flipTo();
-        });
-        thumb.addEventListener("click", flipTo);
-        thumb.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            flipTo();
-          }
-        });
+    syncCoverCentering("read");
+  }
+
+  function renderCatalogueThumbs() {
+    const thumbs = document.getElementById("spreadThumbs");
+    if (!thumbs) return;
+    const curStopIdx = CATALOGUE_STOPS.indexOf(getStopForPage(state.catPage));
+
+    thumbs.innerHTML = CATALOGUE_STOPS.map((stop, sIdx) => {
+      const single = stop.pages.length === 1;
+      const imgsHtml = stop.pages
+        .map((pIdx) => `<img src="${CATALOGUE_PAGES[pIdx].img}" alt="" loading="lazy" decoding="async">`)
+        .join("");
+      return `
+        <div class="cat-thumb ${sIdx === curStopIdx ? "is-active" : ""}" role="listitem" tabindex="0" data-stop="${sIdx}" aria-label="${stop.label} — ${val(stop.title)}">
+          <div class="cat-thumb-pair ${single ? "is-single" : ""}">${imgsHtml}</div>
+          <span>${stop.label}</span>
+        </div>
+      `;
+    }).join("");
+
+    thumbs.querySelectorAll("[data-stop]").forEach((thumb) => {
+      const go = () => {
+        const targetStop = CATALOGUE_STOPS[Number(thumb.dataset.stop)];
+        if (!targetStop) return;
+        const targetPage = targetStop.pages[0];
+        if (pageFlip) {
+          if (state.reducedMotion) pageFlip.turnToPage(targetPage);
+          else pageFlip.flip(targetPage, "bottom");
+        } else {
+          state.catPage = targetPage;
+          syncCatalogueChrome();
+        }
+        thumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      };
+      thumb.addEventListener("click", go);
+      thumb.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          go();
+        }
       });
-    } else if (thumbs) {
-      thumbs.querySelectorAll("[data-spread]").forEach((thumb) => {
-        thumb.classList.toggle("is-active", Number(thumb.dataset.spread) === state.spread);
+    });
+  }
+
+  function initOrResizeFlipbook(force = false) {
+    const stageEl = document.getElementById("catStage");
+    const host = document.getElementById("flipbookHost");
+    if (!stageEl || !host) return;
+
+    const portrait = window.innerWidth <= 680;
+    if (state.catPage === null) {
+      state.catPage = portrait ? 0 : 1;
+    }
+
+    let pageW;
+    if (portrait) {
+      pageW = Math.min(256, Math.max(188, stageEl.clientWidth - 104));
+    } else {
+      const availW = Math.max(440, stageEl.clientWidth - 144);
+      const maxH = Math.min(536, Math.max(380, Math.round(window.innerHeight * 0.58)));
+      pageW = Math.max(220, Math.min(Math.round((maxH * 596) / 842), Math.floor(availW / 2)));
+    }
+    const pageH = Math.round((pageW * 842) / 596);
+
+    if (!force && pageFlip && Math.abs(pageW - flipBookPageW) < 4 && portrait === flipBookPortrait) {
+      syncCatalogueChrome();
+      return;
+    }
+
+    flipBookPageW = pageW;
+    flipBookPortrait = portrait;
+
+    if (pageFlip) {
+      try { pageFlip.destroy(); } catch {}
+      pageFlip = null;
+    }
+
+    const bookEl = document.createElement("div");
+    bookEl.className = "flipbook-book";
+    bookEl.innerHTML = CATALOGUE_PAGES.map((p) => {
+      const st = CATALOGUE_STOPS[p.stopIdx];
+      const prio = p.idx <= 3 ? 'loading="eager"' : 'fetchpriority="low"';
+      return `<div class="flip-page" data-density="soft"><img src="${p.img}" alt="${p.num} — ${val(st.title)}" width="1100" height="1554" ${prio} decoding="async"></div>`;
+    }).join("");
+    host.replaceChildren(bookEl);
+
+    if (typeof window.St !== "undefined" && window.St.PageFlip) {
+      pageFlip = new window.St.PageFlip(bookEl, {
+        width: pageW,
+        height: pageH,
+        size: "fixed",
+        showCover: true,
+        usePortrait: portrait,
+        startPage: state.catPage,
+        drawShadow: true,
+        maxShadowOpacity: 0.52,
+        flippingTime: state.reducedMotion ? 20 : 960,
+        showPageCorners: !state.reducedMotion,
+        mobileScrollSupport: true,
+        swipeDistance: 24
       });
+      pageFlip.loadFromHTML(host.querySelectorAll(".flip-page"));
+      pageFlip.on("flip", (e) => {
+        state.catPage = Number(e.data) || 0;
+        syncCatalogueChrome();
+        const activeThumb = document.querySelector(`#spreadThumbs .cat-thumb.is-active`);
+        if (activeThumb) {
+          activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+      pageFlip.on("changeState", (e) => {
+        syncCoverCentering(e.data);
+      });
+    }
+
+    syncCatalogueChrome();
+  }
+
+  function renderCatalogue() {
+    if (state.catPage === null) {
+      state.catPage = window.innerWidth <= 680 ? 0 : 1;
+    }
+    renderCatalogueThumbs();
+    if (!pageFlip) {
+      initOrResizeFlipbook(true);
+    } else {
+      syncCatalogueChrome();
     }
   }
 
@@ -1094,25 +1237,71 @@
     }
   }
 
+  function syncLightboxContent() {
+    const cur = Math.max(0, Math.min(29, Number(state.catPage) || 0));
+    const stop = getStopForPage(cur);
+    const spreadBox = document.getElementById("lightboxSpread");
+    const imgL = document.getElementById("lightboxImg");
+    const imgR = document.getElementById("lightboxImgRight");
+    const cap = document.getElementById("lightboxCap");
+    const prev = document.getElementById("lightboxPrev");
+    const next = document.getElementById("lightboxNext");
+    if (!imgL) return;
+
+    const showPair = !flipBookPortrait && stop.pages.length === 2;
+    if (spreadBox) spreadBox.classList.toggle("is-single", !showPair);
+
+    if (showPair && imgR) {
+      imgL.src = CATALOGUE_PAGES[stop.pages[0]].img;
+      imgL.alt = `${stop.label} — ${val(stop.title)}`;
+      imgR.src = CATALOGUE_PAGES[stop.pages[1]].img;
+      imgR.alt = "";
+      imgR.hidden = false;
+    } else {
+      imgL.src = CATALOGUE_PAGES[cur].img;
+      imgL.alt = `${CATALOGUE_PAGES[cur].num} — ${val(stop.title)}`;
+      if (imgR) imgR.hidden = true;
+    }
+
+    if (cap) {
+      const lbl = flipBookPortrait ? CATALOGUE_PAGES[cur].num : stop.label;
+      cap.textContent = `${lbl} / 30 — ${val(stop.title)}`;
+    }
+    if (prev) prev.disabled = cur <= 0;
+    if (next) next.disabled = cur >= 29;
+  }
+
+  function stepLightbox(dir) {
+    const cur = Math.max(0, Math.min(29, Number(state.catPage) || 0));
+    let nextPage = cur;
+    if (flipBookPortrait) {
+      nextPage = Math.max(0, Math.min(29, cur + dir));
+    } else {
+      const stopIdx = CATALOGUE_STOPS.indexOf(getStopForPage(cur));
+      const nextStop = CATALOGUE_STOPS[Math.max(0, Math.min(CATALOGUE_STOPS.length - 1, stopIdx + dir))];
+      nextPage = nextStop ? nextStop.pages[0] : cur;
+    }
+    if (nextPage === cur) return;
+    state.catPage = nextPage;
+    if (pageFlip) pageFlip.turnToPage(nextPage);
+    syncCatalogueChrome();
+    syncLightboxContent();
+  }
+
   function openLightbox() {
-    const sp = SPREADS[state.spread];
-    if (!sp) return;
     state.lastFocused = document.activeElement;
     const lb = document.getElementById("lightbox");
-    const img = document.getElementById("lightboxImg");
-    if (!lb || !img) return;
+    const spreadBox = document.getElementById("lightboxSpread");
+    if (!lb || !spreadBox) return;
     delete lb.dataset.closing;
     lb.style.pointerEvents = "";
-    img.src = sp.img;
-    img.alt = val(sp.title);
-    const cap = document.getElementById("lightboxCap");
-    if (cap) cap.textContent = `${sp.num} / 0${SPREADS.length} — ${val(sp.title)}`;
+    syncLightboxContent();
     lb.hidden = false;
     syncScrollLock();
     if (hasGsap()) {
-      gsap.killTweensOf([lb, img]);
+      gsap.killTweensOf([lb, spreadBox]);
       gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, ease: "power2.out" });
-      gsap.fromTo(img, { scale: 0.95, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "power3.out" });
+      gsap.fromTo(spreadBox, { scale: 0.95, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.32, ease: "power3.out" });
     }
     const closeBtn = document.getElementById("lightboxClose");
     if (closeBtn) closeBtn.focus();
@@ -1120,7 +1309,7 @@
 
   function closeLightbox() {
     const lb = document.getElementById("lightbox");
-    const img = document.getElementById("lightboxImg");
+    const spreadBox = document.getElementById("lightboxSpread");
     if (!lb || lb.hidden || lb.dataset.closing === "1") return;
     lb.dataset.closing = "1";
     lb.style.pointerEvents = "none";
@@ -1133,9 +1322,9 @@
       syncScrollLock();
       restoreFocus();
     };
-    if (hasGsap() && img) {
-      gsap.killTweensOf([lb, img]);
-      gsap.to(img, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: "power2.in" });
+    if (hasGsap() && spreadBox) {
+      gsap.killTweensOf([lb, spreadBox]);
+      gsap.to(spreadBox, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: "power2.in" });
       gsap.to(lb, { autoAlpha: 0, duration: 0.24, ease: "power2.in", onComplete: done });
       setTimeout(done, 380);
     } else {
@@ -1388,6 +1577,14 @@
         const pre = new Image();
         pre.decoding = "async";
         pre.src = p.img;
+      });
+      // Warm-cache remaining 30-page Catalogue pages gently in idle time
+      CATALOGUE_PAGES.slice(6).forEach((cp, idx) => {
+        setTimeout(() => {
+          const pre = new Image();
+          pre.decoding = "async";
+          pre.src = cp.img;
+        }, idx * 80);
       });
     };
     if ("requestIdleCallback" in window) {
@@ -1753,8 +1950,26 @@
       btn.addEventListener("click", () => openSpecDrawer(btn.dataset.openDrawer, btn));
     });
 
-    // Catalogue lightbox zoom on click
+    // 30-Page Flipbook controls & responsive resize
+    on("flipPrevBtn", "click", () => {
+      if (!pageFlip) return;
+      if (state.reducedMotion) pageFlip.turnToPage(Math.max(0, (state.catPage || 0) - 1));
+      else pageFlip.flipPrev("bottom");
+    });
+    on("flipNextBtn", "click", () => {
+      if (!pageFlip) return;
+      if (state.reducedMotion) pageFlip.turnToPage(Math.min(29, (state.catPage || 0) + 1));
+      else pageFlip.flipNext("bottom");
+    });
+    window.addEventListener("resize", () => {
+      clearTimeout(flipResizeTimer);
+      flipResizeTimer = setTimeout(() => initOrResizeFlipbook(false), 200);
+    });
+
+    // Catalogue lightbox zoom & prev/next
     on("spreadZoomBtn", "click", openLightbox);
+    on("lightboxPrev", "click", () => stepLightbox(-1));
+    on("lightboxNext", "click", () => stepLightbox(1));
     on("lightboxClose", "click", closeLightbox);
     on("lightbox", "click", (e) => {
       if (e.target === e.currentTarget) closeLightbox();
@@ -1785,13 +2000,32 @@
       }
     });
 
-    // Global Escape handler
+    // Global Escape & Lightbox Arrow handler
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeLightbox();
         closeSpecDrawer(true);
         closeRfqDrawer();
         closeMenuOverlay(true);
+        return;
+      }
+      const lb = document.getElementById("lightbox");
+      if (lb && !lb.hidden) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+        return;
+      }
+      const inCatalogue = document.activeElement && document.activeElement.closest("#catalogueViewer");
+      if (inCatalogue && pageFlip) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (state.reducedMotion) pageFlip.turnToPage(Math.max(0, (state.catPage || 0) - 1));
+          else pageFlip.flipPrev("bottom");
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (state.reducedMotion) pageFlip.turnToPage(Math.min(29, (state.catPage || 0) + 1));
+          else pageFlip.flipNext("bottom");
+        }
       }
     });
   }

@@ -1559,7 +1559,7 @@ a {
 }
 
 /* ==========================================================================
-   BAND 6: HOVER-TO-FLIP CATALOGUE 2026 (Locked to 12 Cols, Single-Viewport Fit)
+   BAND 6: 30-PAGE INTERACTIVE 3D FLIPBOOK CATALOGUE (Locked to 12 Cols)
    ========================================================================== */
 .catalogue-band {
   background: var(--surf-cat-band);
@@ -1581,9 +1581,9 @@ a {
 }
 
 .cat-head {
-  padding: 22px 28px;
+  padding: 20px 28px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 24px;
@@ -1591,65 +1591,194 @@ a {
 
 .cat-title {
   margin: 0;
-  font-size: clamp(20px, 2.2vw, 28px);
+  font-size: clamp(20px, 2.1vw, 27px);
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink-section-blue);
 }
 
-.cat-flipbook-link {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-accent);
+.cat-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.cat-flipbook-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.cat-page-counter {
+  padding: 6px 11px;
+  background: var(--surf-alt);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+[data-theme="dark"] .cat-page-counter {
+  background: var(--surf-base);
+}
+
+.cat-zoom-trigger {
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  background: var(--brand-cobalt);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.24s var(--ease);
+}
+
+.cat-zoom-trigger:hover {
+  background: var(--brand-cobalt-hover);
 }
 
 .cat-stage {
-  background: radial-gradient(ellipse 68% 76% at 50% 50%, #1c3f7a 0%, #0e2042 70%, #071124 100%);
-  padding: clamp(20px, 2.6vw, 36px);
+  position: relative;
+  background: radial-gradient(ellipse 68% 78% at 50% 50%, #1d4280 0%, #0e2042 70%, #071124 100%);
+  padding: clamp(26px, 3.2vw, 44px) 68px;
+  min-height: 460px;
   display: flex;
+  align-items: center;
   justify-content: center;
   overflow: hidden;
+  user-select: none;
 }
 
-.cat-zoom-btn {
+.flipbook-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.flipbook-center {
+  transition: transform 0.62s var(--ease);
+  will-change: transform;
+  filter: drop-shadow(0 28px 56px rgba(2, 7, 18, 0.58));
+}
+
+.flipbook-center.is-front-cover {
+  transform: translateX(-25%);
+}
+
+.flipbook-center.is-back-cover {
+  transform: translateX(25%);
+}
+
+.flipbook-host {
+  margin: 0 auto;
+}
+
+.flip-page {
+  background: #ffffff;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.flip-page:active {
+  cursor: grabbing;
+}
+
+.flip-page img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Realistic physical book spine crease & highlight down the center seam */
+.flip-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stf__item.--left::after {
+  background: linear-gradient(
+    270deg,
+    rgba(6, 14, 30, 0.19) 0%,
+    rgba(6, 14, 30, 0.05) 3.5%,
+    rgba(255, 255, 255, 0) 11%
+  );
+}
+
+.stf__item.--right::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 14, 30, 0.21) 0%,
+    rgba(255, 255, 255, 0.24) 2%,
+    rgba(6, 14, 30, 0.04) 5.2%,
+    rgba(255, 255, 255, 0) 12%
+  );
+}
+
+.stf__wrapper.--portrait .stf__item.--right::after,
+.stf__wrapper.--portrait .stf__item.--left::after {
+  opacity: 0.38;
+}
+
+/* Curved Page-Turn Buttons flanking left & right of stage (matching Heyzine look) */
+.flip-nav-btn {
+  position: absolute;
+  bottom: 22px;
+  z-index: 12;
+  width: 48px;
+  height: 48px;
   border: 0;
-  background: transparent;
-  padding: 0;
-  cursor: zoom-in;
-  box-shadow: 0 28px 68px rgba(3, 8, 18, 0.54);
-  transition: transform 0.45s var(--ease);
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
-.cat-zoom-btn:hover {
-  transform: scale(1.015);
+.flip-prev {
+  left: 16px;
 }
 
-.cat-zoom-btn img {
-  max-height: min(440px, 49svh);
-  width: auto;
+.flip-next {
+  right: 16px;
 }
 
+.flip-nav-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #0f2854;
+  transform: translateY(-2px);
+}
+
+.flip-nav-btn:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
+/* 16-Stop Horizontal Spread Navigator Rail */
 .cat-thumbs {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-  padding: 18px 24px 22px;
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 16px 22px 20px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 .cat-thumb {
   position: relative;
+  flex: 0 0 116px;
+  scroll-snap-align: start;
   background: var(--surf-cat-thumb);
   padding: 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: background 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .cat-thumb::after {
@@ -1658,16 +1787,30 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2.5px;
+  height: 3px;
   background: var(--brand-cobalt);
   transform: scaleX(0);
-  transition: transform 0.3s var(--ease);
+  transition: transform 0.28s var(--ease);
 }
 
-.cat-thumb img {
+.cat-thumb-pair {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1192 / 842;
+  background: #dfe5ef;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cat-thumb-pair img {
+  height: 100%;
+  width: 50%;
   object-fit: cover;
+}
+
+.cat-thumb-pair.is-single img {
+  width: auto;
+  object-fit: contain;
 }
 
 .cat-thumb span {
@@ -1690,6 +1833,7 @@ a {
 .cat-thumb:hover span,
 .cat-thumb.is-active span {
   color: var(--ink-primary);
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -2410,7 +2554,7 @@ a {
 }
 
 .lightbox-inner {
-  max-width: 94vw;
+  max-width: 92vw;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -2418,10 +2562,57 @@ a {
   gap: 14px;
 }
 
-.lightbox-inner img {
-  max-width: 94vw;
+.lightbox-spread {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
   max-height: 82vh;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-spread img {
+  max-width: 45vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  background: #ffffff;
+}
+
+.lightbox-spread.is-single img {
+  max-width: 88vw;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.22s var(--ease);
+}
+
+.lightbox-nav:hover:not(:disabled) {
+  background: var(--brand-cobalt);
+}
+
+.lightbox-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.lightbox-prev {
+  left: 18px;
+}
+
+.lightbox-next {
+  right: 18px;
 }
 
 .lightbox-cap {
@@ -2936,40 +3127,66 @@ a {
     font-size: 13px;
   }
 
-  /* Catalogue Fixed-Height Zero-Jump Stage */
+  /* Catalogue 30-Page Mobile Portrait Flipbook */
   .cat-head {
-    padding: 16px 18px;
-    gap: 6px 16px;
+    padding: 14px 16px;
+    gap: 8px 12px;
   }
-  .cat-flipbook-link {
-    min-height: 36px;
-    display: inline-flex;
-    align-items: center;
+  .cat-title {
+    font-size: 18px;
+  }
+  .cat-head-actions {
+    width: 100%;
+    justify-content: space-between;
   }
   .cat-stage {
-    height: 248px;
-    padding: 14px;
-    align-items: center;
+    min-height: 392px;
+    padding: 18px 46px;
   }
-  .cat-zoom-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
+  .flipbook-center.is-front-cover,
+  .flipbook-center.is-back-cover {
+    transform: none;
   }
-  .cat-zoom-btn img {
-    max-height: 220px;
-    max-width: 100%;
-    width: auto;
-    object-fit: contain;
+  .flip-nav-btn {
+    width: 38px;
+    height: 38px;
+    bottom: 14px;
+  }
+  .flip-prev {
+    left: 7px;
+  }
+  .flip-next {
+    right: 7px;
   }
   .cat-thumbs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     padding: 12px 14px 16px;
+    scrollbar-width: none;
+  }
+  .cat-thumbs::-webkit-scrollbar {
+    display: none;
   }
   .cat-thumb {
+    flex: 0 0 98px;
     min-height: 62px;
+  }
+  .lightbox-spread {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .lightbox-spread img {
+    max-width: 84vw;
+    max-height: 76vh;
+  }
+  .lightbox-prev {
+    left: 6px;
+  }
+  .lightbox-next {
+    right: 6px;
+  }
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
   }
 
   /* Partners Crisp 2-Column Matrix (cuts 2,551px wall down by 3x) */
