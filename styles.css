@@ -245,6 +245,322 @@ a {
 }
 
 /* ==========================================================================
+   SWISS ARCHITECTURAL ONBOARDING SHUTTER (4-COLUMN TONAL COBALT BLADES)
+   Zero border-radius, zero border lines, pure tonal Cobalt fills + macro steel
+   ========================================================================== */
+.ktd-intro {
+  display: none;
+}
+
+html.is-onboarding,
+html.is-onboarding body {
+  overflow: hidden;
+}
+
+html.is-onboarding .ktd-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: block;
+  pointer-events: auto;
+}
+
+.intro-blades {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.intro-blade {
+  height: 100%;
+  will-change: transform;
+}
+
+/* Pure tonal Cobalt progression across 4 architectural slabs — zero border lines */
+.intro-blade-1 {
+  background: #0a1b3b;
+}
+
+.intro-blade-2 {
+  background: #0d234a;
+}
+
+.intro-blade-3 {
+  background: #102a58;
+}
+
+.intro-blade-4 {
+  background: #143369;
+}
+
+[data-theme="dark"] .intro-blade-1 {
+  background: #061024;
+}
+
+[data-theme="dark"] .intro-blade-2 {
+  background: #091733;
+}
+
+[data-theme="dark"] .intro-blade-3 {
+  background: #0c1f42;
+}
+
+[data-theme="dark"] .intro-blade-4 {
+  background: #102752;
+}
+
+.intro-content {
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+  will-change: transform, opacity;
+}
+
+.intro-shell {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: clamp(28px, 4svh, 44px);
+}
+
+.intro-top {
+  height: 72px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.intro-brand {
+  grid-column: 1 / 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  justify-self: start;
+}
+
+.intro-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 4px 6px;
+}
+
+.intro-mark img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.intro-wordmark {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.intro-actions {
+  grid-column: 7 / 13;
+  justify-self: end;
+}
+
+.intro-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.11);
+  color: rgba(244, 247, 252, 0.94);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.24s var(--ease), color 0.24s var(--ease);
+}
+
+.intro-skip:hover {
+  background: #ffffff;
+  color: #0f2854;
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Asymmetric Col 6–12 Cobalt-graded stainless rotary steel aperture */
+.intro-visual-row {
+  margin-block: auto;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+.intro-window {
+  grid-column: 6 / 13;
+  position: relative;
+  height: clamp(210px, 34svh, 340px);
+  overflow: hidden;
+  background: #07142c;
+  clip-path: inset(0% 100% 0% 0%);
+  will-change: clip-path, transform;
+}
+
+.intro-window-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  filter: grayscale(1) contrast(1.18) brightness(0.92);
+  will-change: transform;
+}
+
+.intro-window-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 27, 59, 0.62) 0%,
+    rgba(20, 56, 118, 0.28) 55%,
+    rgba(8, 22, 48, 0.44) 100%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.intro-lower {
+  flex-shrink: 0;
+}
+
+.intro-body {
+  margin-bottom: clamp(22px, 3.2svh, 34px);
+  align-items: end;
+  row-gap: 18px;
+}
+
+.intro-headline {
+  grid-column: 1 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  color: #ffffff;
+}
+
+.intro-line-mask.intro-line-sub {
+  font-size: clamp(17px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  color: var(--brand-sky);
+}
+
+.intro-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+.intro-counter-col {
+  grid-column: 10 / 13;
+  justify-self: end;
+}
+
+.intro-counter-mask {
+  overflow: hidden;
+  padding-block: 4px;
+}
+
+.intro-counter-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  will-change: transform, opacity;
+}
+
+.intro-count {
+  font-size: clamp(44px, 5.4vw, 78px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.intro-pct {
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 600;
+  color: var(--brand-sky);
+}
+
+.intro-foot {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.intro-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.intro-bar {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.intro-spark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: var(--brand-red);
+  transform: translateX(-10px);
+  will-change: transform;
+}
+
+.hero-intro-veil {
+  display: none;
+}
+
+html.is-onboarding .hero-intro-veil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #13346b;
+  transform-origin: top center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ktd-intro,
+  .hero-intro-veil {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
    OPTICAL SCROLL PROGRESS GAUGE + HEADER — LOCKED TO 12-COLUMN GRID
    ========================================================================== */
 .scroll-gauge {
@@ -2964,6 +3280,51 @@ a {
   .site-header,
   .header-grid {
     height: 60px;
+  }
+  .intro-top {
+    height: 60px;
+  }
+  .intro-mark img {
+    height: 24px;
+  }
+  .intro-wordmark {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .intro-skip {
+    min-height: 44px;
+    padding: 0 15px;
+  }
+  .intro-blades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro-blade-3,
+  .intro-blade-4 {
+    display: none;
+  }
+  .intro-window {
+    grid-column: 1 / 13;
+    height: clamp(176px, 25svh, 224px);
+  }
+  .intro-body {
+    margin-bottom: 18px;
+    row-gap: 14px;
+  }
+  .intro-headline {
+    grid-column: 1 / 13;
+  }
+  .intro-line-mask {
+    font-size: clamp(27px, 7.4vw, 34px);
+  }
+  .intro-line-mask.intro-line-sub {
+    font-size: clamp(15.5px, 4.3vw, 19px);
+  }
+  .intro-counter-col {
+    grid-column: 1 / 13;
+    justify-self: start;
+  }
+  .intro-count {
+    font-size: 42px;
   }
   .header-brand {
     grid-column: 1 / 7;

@@ -5,6 +5,9 @@
     vi: {
       pageTitle: "Kim Tiến Đức Machinery — Dây chuyền băng tải & thiết bị công nghiệp từ 2005",
       "a11y.skip": "Chuyển tới nội dung chính",
+      "intro.skip": "Bỏ qua",
+      "intro.line1": "Kim Tiến Đức Machinery",
+      "intro.line2": "Hệ thống băng tải & máy công nghiệp",
       "a11y.toDark": "Chuyển sang giao diện tối",
       "a11y.toLight": "Chuyển sang giao diện sáng",
       "nav.featured": "Thiết bị",
@@ -101,6 +104,9 @@
     en: {
       pageTitle: "Kim Tien Duc Machinery — Industrial Conveyors & Factory Equipment Since 2005",
       "a11y.skip": "Skip to main content",
+      "intro.skip": "Skip",
+      "intro.line1": "Kim Tien Duc Machinery",
+      "intro.line2": "Stainless Conveyors & Plant Systems",
       "a11y.toDark": "Switch to dark theme",
       "a11y.toLight": "Switch to light theme",
       "nav.featured": "Equipment",
@@ -1743,12 +1749,223 @@
       });
     }
 
-    // 2. Instant Swiss Architectural Hero Entrance (Single-owner properties — ZERO ScrollTrigger conflict!)
-    if (!state.reducedMotion) {
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.fromTo("#heroTitle .line-inner", { yPercent: 108 }, { yPercent: 0, duration: 0.96, stagger: 0.09 }, 0.02)
-        .fromTo("#heroMonolith .hero-mono-body", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.88 }, 0.16);
-    }
+    // 2. Swiss Architectural Onboarding Shutter -> Synchronized Hero Match-Cut
+    //    (Strict single-owner property discipline: ZERO ScrollTrigger property conflict!)
+    const runHeroAndOnboarding = () => {
+      const root = document.documentElement;
+      const intro = document.getElementById("ktdIntro");
+      const content = document.getElementById("introContent");
+      const blades = intro ? Array.from(intro.querySelectorAll(".intro-blade")).filter((el) => getComputedStyle(el).display !== "none") : [];
+      const win = document.getElementById("introWindow");
+      const winImg = document.getElementById("introWindowImg");
+      const bar = document.getElementById("introBar");
+      const spark = document.getElementById("introSpark");
+      const track = document.getElementById("introTrack");
+      const countEl = document.getElementById("introCount");
+      const skipBtn = document.getElementById("introSkipBtn");
+      const veil = document.getElementById("heroIntroVeil");
+      const introLines = intro ? Array.from(intro.querySelectorAll(".intro-line-inner")) : [];
+      const counterWrap = intro ? intro.querySelector(".intro-counter-wrap") : null;
+      const heroLines = Array.from(document.querySelectorAll("#heroTitle .line-inner"));
+      const monoTargets = [
+        document.querySelector("#heroMonolith .hero-mono-body"),
+        document.querySelector("#heroMonolith .hero-mono-actions")
+      ].filter(Boolean);
+
+      if (state.reducedMotion || !intro || !root.classList.contains("is-onboarding")) {
+        if (window.__ktdIntroTimer) clearTimeout(window.__ktdIntroTimer);
+        root.classList.remove("is-onboarding");
+        if (intro) intro.hidden = true;
+        if (veil) veil.hidden = true;
+        return;
+      }
+
+      if (lenis) lenis.stop();
+      let settled = false;
+      let introTl = null;
+
+      const cleanupIntro = () => {
+        if (settled) return;
+        settled = true;
+        if (window.__ktdIntroTimer) clearTimeout(window.__ktdIntroTimer);
+        root.classList.remove("is-onboarding");
+        intro.hidden = true;
+        if (veil) veil.hidden = true;
+        if (header) gsap.set(header, { clearProps: "transform" });
+        if (monoTargets.length) gsap.set(monoTargets, { clearProps: "transform,opacity,visibility" });
+        if (heroLines.length) gsap.set(heroLines, { clearProps: "transform" });
+        if (lenis) lenis.start();
+        ScrollTrigger.refresh();
+      };
+
+      // Pre-stage Hero non-ScrollTrigger targets behind the Cobalt shutter
+      if (header) gsap.set(header, { yPercent: -105 });
+      if (heroLines.length) gsap.set(heroLines, { yPercent: 118 });
+      if (monoTargets.length) gsap.set(monoTargets, { y: 18, autoAlpha: 0 });
+      if (veil) gsap.set(veil, { scaleY: 1, transformOrigin: "top center" });
+
+      const prog = { v: 0 };
+      const renderProgress = () => {
+        const clamped = Math.max(0, Math.min(100, prog.v));
+        const ratio = clamped / 100;
+        if (countEl) {
+          const rounded = Math.round(clamped);
+          countEl.textContent = rounded < 10 ? `0${rounded}` : String(rounded);
+        }
+        if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        if (spark && track) {
+          const w = track.clientWidth || window.innerWidth;
+          spark.style.transform = `translateX(${(ratio * w - 10).toFixed(1)}px)`;
+        }
+      };
+      renderProgress();
+
+      introTl = gsap.timeline({
+        defaults: { ease: "expo.out" },
+        onComplete: cleanupIntro
+      });
+      window.__ktdIntroTl = introTl;
+
+      // Beat 1 (0.00s -> 1.02s): Macro rotary steel window wipe + masked wordmark + 00->100% sweep
+      if (win) {
+        introTl.fromTo(
+          win,
+          { clipPath: "inset(0% 100% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.88, ease: "expo.inOut" },
+          0
+        );
+      }
+      if (winImg) {
+        introTl.fromTo(
+          winImg,
+          { scale: 1.14 },
+          { scale: 1.0, duration: 1.08, ease: "expo.out" },
+          0
+        );
+      }
+      if (introLines.length) {
+        introTl.fromTo(
+          introLines,
+          { yPercent: 125 },
+          { yPercent: 0, duration: 0.74, stagger: 0.075 },
+          0.04
+        );
+      }
+      if (counterWrap) {
+        introTl.fromTo(
+          counterWrap,
+          { yPercent: 120 },
+          { yPercent: 0, duration: 0.7 },
+          0.06
+        );
+      }
+      introTl.to(
+        prog,
+        {
+          v: 100,
+          duration: 1.0,
+          ease: "power3.inOut",
+          onUpdate: renderProgress
+        },
+        0.02
+      );
+
+      // Beat 2 (1.08s -> 1.88s): Staggered 4-blade Cobalt steel shutter lift + Hero bloom
+      introTl.addLabel("lift", 1.08);
+      if (win) {
+        introTl.to(
+          win,
+          { clipPath: "inset(0% 0% 100% 0%)", duration: 0.36, ease: "power3.in" },
+          "lift"
+        );
+      }
+      if (introLines.length) {
+        introTl.to(
+          introLines,
+          { yPercent: -132, autoAlpha: 0, duration: 0.32, stagger: 0.025, ease: "power3.in" },
+          "lift"
+        );
+      }
+      if (counterWrap) {
+        introTl.to(
+          counterWrap,
+          { yPercent: -130, autoAlpha: 0, duration: 0.28, ease: "power3.in" },
+          "lift"
+        );
+      }
+      if (track) {
+        introTl.to(
+          track,
+          { scaleX: 0, transformOrigin: "right center", duration: 0.28, ease: "expo.in" },
+          "lift"
+        );
+      }
+      if (content) {
+        introTl.to(
+          content,
+          { autoAlpha: 0, y: -18, duration: 0.22, ease: "power2.in" },
+          "lift+=0.08"
+        );
+      }
+      if (blades.length) {
+        introTl.to(
+          blades,
+          { yPercent: -102, duration: 0.74, stagger: 0.052, ease: "expo.inOut" },
+          "lift+=0.10"
+        );
+      }
+
+      // Beat 3 (lift+0.26s): Hero aperture veil opens while Header, H1 & Monolith lock in
+      if (veil) {
+        introTl.to(veil, { scaleY: 0, duration: 0.76, ease: "expo.inOut" }, "lift+=0.24");
+      }
+      if (header) {
+        introTl.to(header, { yPercent: 0, duration: 0.64, ease: "expo.out" }, "lift+=0.32");
+      }
+      if (heroLines.length) {
+        introTl.to(
+          heroLines,
+          { yPercent: 0, duration: 0.88, stagger: 0.085, ease: "expo.out" },
+          "lift+=0.30"
+        );
+      }
+      if (monoTargets.length) {
+        introTl.to(
+          monoTargets,
+          { y: 0, autoAlpha: 1, duration: 0.76, stagger: 0.06, ease: "expo.out" },
+          "lift+=0.38"
+        );
+      }
+
+      const fastSkip = () => {
+        if (settled) return;
+        if (introTl) introTl.kill();
+        if (lenis) lenis.start();
+        const exitTl = gsap.timeline({ onComplete: cleanupIntro });
+        if (content) exitTl.to(content, { autoAlpha: 0, duration: 0.18, ease: "power2.out" }, 0);
+        if (blades.length) exitTl.to(blades, { yPercent: -102, duration: 0.36, stagger: 0.028, ease: "expo.out" }, 0);
+        if (veil) exitTl.to(veil, { scaleY: 0, duration: 0.34, ease: "expo.out" }, 0);
+        if (header) exitTl.to(header, { yPercent: 0, duration: 0.36, ease: "expo.out" }, 0.04);
+        if (heroLines.length) exitTl.to(heroLines, { yPercent: 0, duration: 0.42, stagger: 0.04, ease: "expo.out" }, 0.04);
+        if (monoTargets.length) exitTl.to(monoTargets, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.06);
+      };
+
+      if (skipBtn) {
+        skipBtn.addEventListener("click", fastSkip, { once: true });
+      }
+      const onIntroKey = (e) => {
+        if (settled) {
+          document.removeEventListener("keydown", onIntroKey);
+          return;
+        }
+        if (e.key === "Escape") {
+          document.removeEventListener("keydown", onIntroKey);
+          fastSkip();
+        }
+      };
+      document.addEventListener("keydown", onIntroKey);
+    };
+    runHeroAndOnboarding();
 
     initInnerParallax();
 

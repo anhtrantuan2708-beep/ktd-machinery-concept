@@ -10,9 +10,75 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=56">
+  <script>
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("is-onboarding");
+      window.__ktdIntroTimer = setTimeout(function () {
+        document.documentElement.classList.remove("is-onboarding");
+      }, 3400);
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=57">
 </head>
 <body>
+  <!-- ARCHITECTURAL SWISS ONBOARDING SHUTTER (4-Column Tonal Cobalt Blades + Macro Steel Preview) -->
+  <div class="ktd-intro" id="ktdIntro" aria-label="Kim Tien Duc Machinery loading sequence">
+    <div class="intro-blades" aria-hidden="true">
+      <div class="intro-blade intro-blade-1"></div>
+      <div class="intro-blade intro-blade-2"></div>
+      <div class="intro-blade intro-blade-3"></div>
+      <div class="intro-blade intro-blade-4"></div>
+    </div>
+    <div class="intro-content" id="introContent">
+      <div class="wrap intro-shell">
+        <div class="g12 intro-top">
+          <div class="intro-brand">
+            <span class="intro-mark">
+              <img src="assets/brand/logo-ktd.png" alt="" width="44" height="39">
+            </span>
+            <span class="intro-wordmark">KIM TIẾN ĐỨC</span>
+          </div>
+          <div class="intro-actions">
+            <button type="button" class="intro-skip" id="introSkipBtn">
+              <span data-i18n="intro.skip">Skip</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="g12 intro-visual-row" aria-hidden="true">
+          <div class="intro-window" id="introWindow">
+            <img class="intro-window-img" id="introWindowImg" src="assets/hero/opt/hero-rotary-filler.webp" alt="" width="2400" height="1589">
+            <div class="intro-window-tint"></div>
+          </div>
+        </div>
+
+        <div class="intro-lower">
+          <div class="g12 intro-body">
+            <div class="intro-headline" aria-hidden="true">
+              <span class="intro-line-mask"><span class="intro-line-inner" data-i18n="intro.line1">Kim Tien Duc Machinery</span></span>
+              <span class="intro-line-mask intro-line-sub"><span class="intro-line-inner" data-i18n="intro.line2">Stainless Conveyors &amp; Plant Systems</span></span>
+            </div>
+            <div class="intro-counter-col" aria-hidden="true">
+              <div class="intro-counter-mask">
+                <div class="intro-counter-wrap">
+                  <span class="intro-count tabular" id="introCount">00</span><span class="intro-pct mono">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-foot" aria-hidden="true">
+            <div class="intro-track" id="introTrack">
+              <div class="intro-bar" id="introBar"></div>
+              <span class="intro-spark" id="introSpark"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
   <div class="scroll-gauge" id="scrollGauge" aria-hidden="true"></div>
 
@@ -113,6 +179,7 @@
         <div class="hero-aperture" id="heroMedia">
           <img id="heroImg" class="hero-photo photo-grade" src="assets/hero/opt/hero-rotary-filler.webp" alt="High-precision stainless steel rotary bottling filler and star-wheel assembly" width="2400" height="1589" fetchpriority="high">
           <div class="hero-cinema-scrim" aria-hidden="true"></div>
+          <div class="hero-intro-veil" id="heroIntroVeil" aria-hidden="true"></div>
         </div>
 
         <div class="hero-overlay-layer">
@@ -587,6 +654,6 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/page-flip.browser.js"></script>
-  <script src="app.js?v=56"></script>
+  <script src="app.js?v=57"></script>
 </body>
 </html>
