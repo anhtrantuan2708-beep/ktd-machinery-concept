@@ -48,9 +48,10 @@
   --surf-footer: #e6ebf3;
   --surf-footer-chip: #d6dfec;
   --surf-disclosure: #dce3ee;
-  --surf-partner-card: #eef2f7;
+  --surf-partner-band: #eaeff7;
+  --surf-partner-card: #ffffff;
   --surf-partner-hover: #ffffff;
-  --surf-cat-band: #e7edf6;
+  --surf-cat-band: #dbe4f1;
   --surf-cat-box: #ffffff;
   --surf-cat-stage: #0f2140;
   --surf-cat-thumb: #eef2f8;
@@ -69,8 +70,10 @@
   --cta-ink: #ffffff;
   --cta-hover-bg: #0f2854;
 
-  --photo-filter: saturate(0.24) contrast(1.08) brightness(0.99);
-  --photo-filter-hover: saturate(0.68) contrast(1.05) brightness(1);
+  --photo-filter: saturate(0.72) contrast(1.04) brightness(0.99);
+  --photo-filter-hover: saturate(1) contrast(1.02) brightness(1);
+  --photo-filter-team: saturate(0.86) contrast(1.03);
+  --photo-filter-hero: saturate(0.24) contrast(1.08) brightness(0.99);
 }
 
 /* Direction B — Precision Dark Engineering (Midnight Obsidian / Deep KTD Cobalt / Titanium Steel) */
@@ -101,8 +104,9 @@
   --surf-footer: #060a12;
   --surf-footer-chip: #121d31;
   --surf-disclosure: #0d1524;
-  --surf-partner-card: #dfe5ee;
-  --surf-partner-hover: #f4f7fc;
+  --surf-partner-band: #0b1220;
+  --surf-partner-card: #eef3fa;
+  --surf-partner-hover: #ffffff;
   --surf-cat-band: #101a2d;
   --surf-cat-box: #152238;
   --surf-cat-stage: #080d17;
@@ -122,8 +126,10 @@
   --cta-ink: #ffffff;
   --cta-hover-bg: #2a63c2;
 
-  --photo-filter: grayscale(0.84) contrast(1.16) brightness(0.88);
-  --photo-filter-hover: grayscale(0.24) contrast(1.08) brightness(0.96);
+  --photo-filter: saturate(0.56) contrast(1.08) brightness(0.86);
+  --photo-filter-hover: saturate(0.92) contrast(1.04) brightness(0.96);
+  --photo-filter-team: saturate(0.76) contrast(1.04) brightness(0.9);
+  --photo-filter-hero: grayscale(0.84) contrast(1.16) brightness(0.88);
 }
 
 /* ==========================================================================
@@ -636,6 +642,7 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
+  filter: var(--photo-filter-hero);
   transition: filter 0.85s var(--ease);
   will-change: transform, filter;
 }
@@ -925,36 +932,64 @@ a {
 }
 
 .stage-visual {
+  --stage-wall: #f6f9fd;
+  --stage-wall-low: #e3ebf6;
+  --stage-floor: #cbd7e8;
+  --stage-floor-front: #dfe8f3;
   position: relative;
+  container-type: size;
   width: 100%;
   height: clamp(330px, 44svh, 450px);
   overflow: hidden;
-  background: radial-gradient(ellipse 76% 66% at 50% 44%, #fcfdff 0%, #e7eef8 64%, #d3deee 100%);
+  background: radial-gradient(ellipse 80% 80% at 50% 44%, #fcfdff 0%, #e7eef8 70%, #d3deee 100%);
   cursor: pointer;
 }
 
-.stage-visual.stage-cutout::after {
+[data-theme="dark"] .stage-visual {
+  --stage-wall: #e9eef6;
+  --stage-wall-low: #ccd6e4;
+  --stage-floor: #a9b6c9;
+  --stage-floor-front: #c0cbda;
+  background: radial-gradient(ellipse 80% 80% at 50% 44%, #eff3f9 0%, #cfd8e6 70%, #b5c1d3 100%);
+}
+
+/* Studio sweep: wall falls into a floor plane that the machine stands on */
+.stage-visual.has-floor,
+[data-theme="dark"] .stage-visual.has-floor {
+  background: linear-gradient(180deg, var(--stage-wall) 0%, var(--stage-wall-low) 58%, var(--stage-floor) 74%, var(--stage-floor-front) 100%);
+}
+
+/* Contact shadow, placed under the feet of the active machine (values set in app.js) */
+.stage-visual.has-floor::after {
   content: "";
   position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: 9%;
-  height: 24px;
-  background: radial-gradient(ellipse at center, rgba(14, 30, 62, 0.16) 0%, rgba(14, 30, 62, 0) 74%);
+  left: calc(50% + var(--floor-x));
+  top: var(--floor-y);
+  width: var(--floor-w);
+  height: 13cqh;
+  transform: translate(-50%, -50%) rotate(var(--floor-r, 0deg));
+  background: radial-gradient(ellipse closest-side, rgba(12, 24, 48, 0.5) 0%, rgba(12, 24, 48, 0.24) 48%, rgba(12, 24, 48, 0) 100%);
   pointer-events: none;
   z-index: 0;
 }
 
-.stage-visual.stage-steel {
-  background: radial-gradient(ellipse 76% 66% at 50% 44%, #f4f7fc 0%, #dce4f0 64%, #c7d3e4 100%);
-}
-
-[data-theme="dark"] .stage-visual {
-  background: radial-gradient(ellipse 74% 64% at 50% 44%, #eff3f9 0%, #cfd8e6 66%, #b5c1d3 100%);
-}
-
+/* Steel photos are opaque with a flat studio grey: the stage takes the same grey so no frame edge
+   shows, and floor plane + contact shadow are multiplied over photo and stage together */
+.stage-visual.stage-steel,
 [data-theme="dark"] .stage-visual.stage-steel {
-  background: radial-gradient(ellipse 74% 64% at 50% 44%, #e5ebf4 0%, #c6d0df 66%, #aebac9 100%);
+  background: #e3e7f0;
+}
+
+.stage-visual.stage-steel.has-floor::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: 3;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse calc(var(--floor-w) / 2) 5cqh at calc(50% + var(--floor-x)) var(--floor-y), rgba(12, 24, 48, 0.34) 0%, rgba(12, 24, 48, 0) 100%),
+    linear-gradient(180deg, #ffffff 0%, #ffffff 56%, #dde5f0 74%, #f4f7fb 100%);
 }
 
 .stage-visual.stage-cover {
@@ -976,29 +1011,25 @@ a {
   z-index: 2;
 }
 
-.stage-visual.stage-cutout img,
-.stage-visual img.is-cutout {
-  max-width: 78%;
-  max-height: 78%;
+.stage-visual img.is-cutout,
+.stage-visual img.is-steel {
+  height: var(--fit, 90%);
   width: auto;
-  height: auto;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
+}
+
+.stage-visual img.is-cutout {
+  filter: drop-shadow(0 5px 5px rgba(12, 24, 48, 0.2));
+  clip-path: none;
+}
+
+.stage-visual img.is-steel {
   filter: none;
   clip-path: none;
 }
 
-.stage-visual.stage-steel img,
-.stage-visual img.is-steel {
-  max-width: 82%;
-  max-height: 82%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: none;
-  clip-path: inset(3px);
-}
-
-.stage-visual.stage-cover img,
 .stage-visual img.is-cover {
   width: 100%;
   height: 100%;
@@ -1016,7 +1047,7 @@ a {
 
 .stage-dock-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 20px;
@@ -1040,6 +1071,9 @@ a {
 
 .stage-video-link,
 .stage-inspect-link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
   flex-shrink: 0;
   border: 0;
   background: none;
@@ -1050,10 +1084,24 @@ a {
   cursor: pointer;
 }
 
-.stage-video-link:hover,
-.stage-inspect-link:hover {
+.stage-video-link[hidden] {
+  display: none;
+}
+
+.stage-video-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.stage-inspect-link {
+  padding: 0 14px;
+  background: var(--brand-cobalt);
+  color: #ffffff;
+  transition: background 0.28s var(--ease);
+}
+
+.stage-inspect-link:hover {
+  background: var(--cta-hover-bg);
 }
 
 .stage-dock-desc {
@@ -1080,15 +1128,18 @@ a {
 }
 
 .stage-spec-chip dt {
-  margin: 0 0 4px;
-  font-size: 11px;
+  margin: 0 0 6px;
+  font-size: 10.5px;
   font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .stage-spec-chip dd {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.38;
@@ -1486,7 +1537,7 @@ a {
   text-underline-offset: 4px;
 }
 
-/* Strict 12-column Architectural Photo Spread (8+4 over 4+4+4) — Zero cutoffs, zero white cards */
+/* Strict 12-column Architectural Photo Spread (4+4+4 plant lines over 6+6 team panoramas) — Zero cutoffs, zero white cards */
 .factory-spread {
   row-gap: 32px;
 }
@@ -1516,23 +1567,24 @@ a {
   gap: 12px;
 }
 
-.f-span-8 { grid-column: 1 / 9; }
-.f-span-4r { grid-column: 9 / 13; }
 .f-span-4a { grid-column: 1 / 5; }
 .f-span-4b { grid-column: 5 / 9; }
 .f-span-4c { grid-column: 9 / 13; }
+.f-span-6a { grid-column: 1 / 7; }
+.f-span-6b { grid-column: 7 / 13; }
 
 .f-img-wrap {
   overflow: hidden;
   background: var(--surf-dark);
 }
 
-.f-tall .f-img-wrap {
-  height: clamp(280px, 32vw, 430px);
+.f-mid .f-img-wrap {
+  height: clamp(230px, 23vw, 310px);
 }
 
-.f-mid .f-img-wrap {
-  height: clamp(220px, 22vw, 300px);
+/* People stand at both edges of the group portraits: hold the native ratio, never crop or zoom */
+.f-team .f-img-wrap {
+  aspect-ratio: 1349 / 470;
 }
 
 .f-img-wrap img {
@@ -1545,6 +1597,15 @@ a {
 .f-fig:hover .f-img-wrap img {
   filter: var(--photo-filter-hover);
   transform: scale(1.035);
+}
+
+.f-team .f-img-wrap img {
+  filter: var(--photo-filter-team);
+}
+
+.f-team:hover .f-img-wrap img {
+  filter: saturate(1);
+  transform: none;
 }
 
 .f-fig figcaption {
@@ -1840,12 +1901,8 @@ a {
    BAND 7: PARTNERS — STRICT 12-COLUMN 4x3 ARCHITECTURAL MATRIX (12 x span 3)
    ========================================================================== */
 .partners-band {
-  background: var(--surf-base);
+  background: var(--surf-partner-band);
   padding: clamp(72px, 8vw, 120px) 0;
-}
-
-[data-theme="dark"] .partners-band {
-  background: var(--surf-base);
 }
 
 .partners-band .sec-h2 {
@@ -1874,25 +1931,56 @@ a {
   box-shadow: 0 14px 32px rgba(15, 32, 66, 0.065);
 }
 
+/* Optical logo sizing: --w/--h are the visible box in px, --k scales the whole set on mobile.
+   Square source files with a thin centred wordmark (KRONES, KIRIN) are cropped to the mark. */
 .partner-logo {
-  height: 52px;
+  --k: 1;
+  height: calc(56px * var(--k));
   display: flex;
   align-items: center;
 }
 
 .partner-logo img {
-  max-height: 44px;
-  max-width: 132px;
+  --w: 152;
+  --h: 48;
   width: auto;
+  height: auto;
+  max-width: calc(var(--w) * var(--k) * 1px);
+  max-height: calc(var(--h) * var(--k) * 1px);
   object-fit: contain;
   mix-blend-mode: multiply;
-  filter: grayscale(100%) contrast(1.06);
-  opacity: 0.78;
+  filter: saturate(0.88);
+  opacity: 0.94;
   transition: filter 0.55s var(--ease), opacity 0.4s var(--ease);
 }
 
+.partner-logo img[src$="lego.svg"] { --h: 44; }
+.partner-logo img[src$="nutifood.png"] { --h: 44; }
+.partner-logo img[src$="yakult.png"] { --w: 128; }
+.partner-logo img[src$="swarovski.svg"],
+.partner-logo img[src$="vinamilk.jpg"],
+.partner-logo img[src$="sabeco.jpg"],
+.partner-logo img[src$="kido.jpg"],
+.partner-logo img[src$="thp.jpg"],
+.partner-logo img[src$="sanofi.jpg"] { --h: 56; }
+
+.partner-logo img[src$="krones.png"],
+.partner-logo img[src$="kirin.jpg"],
+.partner-logo img[src$="mettler-toledo.png"] {
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  object-fit: cover;
+}
+.partner-logo img[src$="kirin.jpg"] { --w: 116; --h: 34; }
+.partner-logo img[src$="mettler-toledo.png"] { --w: 136; --h: 56; object-position: center bottom; }
+
+/* Pull marks with built-in side margins back onto the card text edge */
+.partner-logo img[src$="sanofi.jpg"] { margin-left: calc(-20px * var(--k)); }
+.partner-logo img[src$="kido.jpg"] { margin-left: calc(-9px * var(--k)); }
+.partner-logo img[src$="sabeco.jpg"] { margin-left: calc(-6px * var(--k)); }
+
 .partner-card:hover .partner-logo img {
-  filter: grayscale(0%);
+  filter: saturate(1);
   opacity: 1;
 }
 
@@ -2344,7 +2432,7 @@ a {
 }
 
 .drawer-stage.stage-steel {
-  background: radial-gradient(ellipse 76% 66% at 50% 46%, #f4f7fc 0%, #dce4f0 64%, #c7d3e4 100%);
+  background: #e3e7f0;
 }
 
 [data-theme="dark"] .drawer-stage {
@@ -2352,7 +2440,7 @@ a {
 }
 
 [data-theme="dark"] .drawer-stage.stage-steel {
-  background: radial-gradient(ellipse 74% 64% at 50% 46%, #e5ebf4 0%, #c6d0df 66%, #aebac9 100%);
+  background: #e3e7f0;
 }
 .drawer-stage.stage-cover { padding: 0; }
 .drawer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -2655,13 +2743,6 @@ a {
   }
 }
 
-@media (hover: none) {
-  .partner-logo img {
-    filter: grayscale(16%) contrast(1.05);
-    opacity: 0.94;
-  }
-}
-
 @media (max-width: 1080px) {
   .hero-title-col,
   .feat-list-col,
@@ -2748,11 +2829,11 @@ a {
   .cap-model-item {
     min-height: 44px;
   }
-  .f-span-8,
-  .f-span-4r,
   .f-span-4a,
   .f-span-4b,
-  .f-span-4c {
+  .f-span-4c,
+  .f-span-6a,
+  .f-span-6b {
     grid-column: 1 / 13;
   }
   .footer-brand-col {
@@ -3024,17 +3105,15 @@ a {
   .stage-dock-top {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
   .stage-dock-actions {
     gap: 16px;
   }
   .stage-video-link,
   .stage-inspect-link {
-    min-height: 36px;
-    display: inline-flex;
-    align-items: center;
+    height: 40px;
   }
   .stage-dock-desc {
     font-size: 13.5px;
@@ -3107,7 +3186,7 @@ a {
     display: flex;
     overflow-x: auto;
     gap: 12px;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
     padding-bottom: 6px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -3122,6 +3201,11 @@ a {
   }
   .spread-grid .f-img-wrap {
     height: 204px;
+  }
+  /* Team panoramas keep their full width inside the rail and are read by swiping across */
+  .spread-grid .f-team {
+    flex: 0 0 auto;
+    width: calc(204px * 1349 / 470);
   }
   .f-fig figcaption {
     font-size: 13px;
@@ -3201,11 +3285,7 @@ a {
     gap: 10px;
   }
   .partner-logo {
-    height: 32px;
-  }
-  .partner-logo img {
-    max-height: 28px;
-    max-width: 100px;
+    --k: 0.74;
   }
   .partner-name {
     font-size: 12px;

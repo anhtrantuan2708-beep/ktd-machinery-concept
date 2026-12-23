@@ -17,8 +17,8 @@
       "menu.catalogue": "Catalogue 2026",
       "menu.partners": "Đối tác nhà máy",
       "hero.titleLines": [
-        "Chế tạo dây chuyền",
-        "&amp; máy nhà máy."
+        "Hệ thống băng tải",
+        "&amp; máy công nghiệp."
       ],
       "hero.sub": "Tư vấn, thiết kế, gia công CNC và lắp đặt đồng bộ cho nhà máy thực phẩm, đồ uống, mỹ phẩm và dược phẩm từ năm 2005.",
       "hero.p1k": "Thành lập",
@@ -201,7 +201,7 @@
       code: "KTD-01",
       category: "conveyor",
       stage: "cutout",
-      img: "assets/products/opt/p01-curved-chain.webp",
+      img: "assets/products/opt/p01-curved-chain-clean.webp",
       video: null,
       group: { vi: "Băng tải", en: "Conveyors" },
       name: { vi: "Băng tải xích nhựa chạy cong", en: "Curved Plastic Chain Conveyor" },
@@ -277,7 +277,7 @@
       code: "KTD-05",
       category: "vessel",
       stage: "cutout",
-      img: "assets/products/opt/p06-mixer-auto.webp",
+      img: "assets/products/opt/p06-mixer-auto-clean.webp",
       video: "https://www.youtube.com/watch?v=ncVXJVQucGE",
       group: { vi: "Bồn trộn", en: "Mixers" },
       name: { vi: "Thùng trộn bát giác tự động", en: "Octagonal Industrial Powder Mixer" },
@@ -296,7 +296,7 @@
       code: "KTD-06",
       category: "vessel",
       stage: "steel",
-      img: "assets/products/opt/p11-choco-tank.webp",
+      img: "assets/products/opt/p11-choco-tank-clean.webp",
       video: null,
       group: { vi: "Bồn trộn", en: "Mixers" },
       name: { vi: "Bồn khuấy gia nhiệt thực phẩm", en: "Heated Stainless Process Tank" },
@@ -334,7 +334,7 @@
       code: "KTD-08",
       category: "cnc",
       stage: "steel",
-      img: "assets/products/opt/p12-cnc-parts.webp",
+      img: "assets/products/opt/p12-cnc-parts-clean.webp",
       video: null,
       group: { vi: "Linh kiện CNC", en: "CNC Parts" },
       name: { vi: "Chi tiết và linh kiện gia công CNC", en: "Precision CNC Machined Components" },
@@ -355,7 +355,7 @@
     {
       key: "conveyor",
       num: "/01",
-      preview: "assets/products/opt/p01-curved-chain.webp",
+      preview: "assets/products/opt/p01-curved-chain-clean.webp",
       title: { vi: "Băng tải", en: "Conveyors" },
       sub: {
         vi: "Băng tải xích nhựa chạy cong, belt PU in date và lan can chỉnh khổ tự động trên khung inox SUS 304/304L.",
@@ -375,7 +375,7 @@
     {
       key: "vessel",
       num: "/03",
-      preview: "assets/products/opt/p06-mixer-auto.webp",
+      preview: "assets/products/opt/p06-mixer-auto-clean.webp",
       title: { vi: "Bồn trộn", en: "Mixers" },
       sub: {
         vi: "Thùng trộn bát giác SEW Germany và bồn khuấy gia nhiệt vi sinh hàn TIG kèm tủ điều khiển chuẩn CE.",
@@ -407,7 +407,7 @@
     { pages: [17, 18], label: "18–19", title: { vi: "Các loại bộ sao nhựa CNC & sao tự động đổi cỡ chai", en: "Custom CNC Star Wheels & Auto-Size Change" } },
     { pages: [19, 20], label: "20–21", title: { vi: "Trục vít tải định vị chai & bao bì", en: "Precision Bottle & Container Guide Screws" } },
     { pages: [21, 22], label: "22–23", title: { vi: "Chứng nhận SEDEX 2023 & Sản phẩm đăng ký bản quyền", en: "SEDEX Certification 2023 & Copyrighted Star Wheel" } },
-    { pages: [23, 24], label: "24–25", title: { vi: "30 đối tác & nhà máy sản xuất tiêu biểu", en: "30 Manufacturing Plant Partners" } },
+    { pages: [23, 24], label: "24–25", title: { vi: "32 đối tác & nhà máy sản xuất tiêu biểu", en: "32 Manufacturing Plant Partners" } },
     { pages: [25, 26], label: "26–27", title: { vi: "Đội ngũ kỹ sư văn phòng & xưởng lắp ráp", en: "Engineering Office & Assembly Workshop Team" } },
     { pages: [27, 28], label: "28–29", title: { vi: "Xưởng chế tạo & xưởng lắp ráp tại Thủ Đức", en: "Manufacturing & Assembly Facilities in Thu Duc" } },
     { pages: [29], label: "30", title: { vi: "Bìa sau — Thông tin liên hệ Kim Tiến Đức", en: "Back Cover — Contact & Plant Address" } }
@@ -427,15 +427,15 @@
     { name: "VINAMILK", logo: "assets/partners/vinamilk.jpg", scope: { vi: "Sữa & Đồ uống dinh dưỡng", en: "Dairy & Nutritional Beverage" } },
     { name: "SABECO", logo: "assets/partners/sabeco.jpg", scope: { vi: "Bia · Băng tải chai & két", en: "Brewing · Bottle & Crate Conveyors" } },
     { name: "KRONES", logo: "assets/partners/krones.png", scope: { vi: "Hệ thống dây chuyền chiết rót & đóng gói", en: "Bottling & Packaging Line Systems" } },
+    { name: "LEGO", logo: "assets/partners/lego.svg", scope: { vi: "Nhà máy sản xuất công nghiệp tự động hóa", en: "Automated Industrial Manufacturing" } },
+    { name: "SWAROVSKI", logo: "assets/partners/swarovski.svg", scope: { vi: "Chế tác chính xác & Dây chuyền sản xuất", en: "Precision Manufacturing & Production Lines" } },
     { name: "SANOFI", logo: "assets/partners/sanofi.jpg", scope: { vi: "Dược phẩm · Chuẩn inox vi sinh SUS 316L", en: "Pharmaceutical · Sanitary SUS 316L" } },
     { name: "METTLER TOLEDO", logo: "assets/partners/mettler-toledo.png", scope: { vi: "Băng tải trạm X-Ray & cân kiểm tra", en: "Inline X-Ray & Checkweigher Conveyors" } },
     { name: "YAKULT", logo: "assets/partners/yakult.png", scope: { vi: "Dây chuyền sữa uống lên men", en: "Fermented Dairy Bottling" } },
     { name: "THP GROUP", logo: "assets/partners/thp.jpg", scope: { vi: "Sản xuất nước giải khát công suất lớn", en: "High-Speed Beverage Production" } },
-    { name: "LA VIE", logo: "assets/partners/lavie.jpg", scope: { vi: "Đóng chai nước khoáng thiên nhiên", en: "Mineral Water Bottling" } },
     { name: "KIRIN", logo: "assets/partners/kirin.jpg", scope: { vi: "Đồ uống & Đóng gói vô trùng", en: "Beverage & Aseptic Packaging" } },
     { name: "KIDO FOODS", logo: "assets/partners/kido.jpg", scope: { vi: "Thực phẩm chế biến & Đông lạnh", en: "Packaged & Frozen Food Processing" } },
-    { name: "NUTIFOOD", logo: "assets/partners/nutifood.png", scope: { vi: "Thực phẩm dinh dưỡng & Sữa", en: "Nutritional & Dairy Manufacturing" } },
-    { name: "BAT", logo: "assets/partners/bat.jpg", scope: { vi: "Sản xuất công nghiệp tiêu dùng", en: "Industrial FMCG Manufacturing" } }
+    { name: "NUTIFOOD", logo: "assets/partners/nutifood.png", scope: { vi: "Thực phẩm dinh dưỡng & Sữa", en: "Nutritional & Dairy Manufacturing" } }
   ];
 
   const CATEGORY_OPTIONS = {
@@ -477,6 +477,23 @@
     if (el) el.addEventListener(event, handler);
   };
   const stageClass = (kind) => (kind === "steel" ? "is-steel" : kind === "cover" ? "is-cover" : "is-cutout");
+
+  /* Stage optics per product image. fit = image height as % of stage height (compensates for
+     transparent margins); floor = [x offset, y, width] of the contact shadow in
+     stage-height %, plus an optional tilt in degrees for machines standing diagonally. */
+  const STAGE_OPTICS = {
+    "p01-curved-chain-clean": { fit: 98, floor: [-4, 90, 30] },
+    "p02-pu-coding": { fit: 94, floor: [-6, 78, 92, 27] },
+    "p06-mixer-auto-clean": { fit: 110, floor: [-12, 81, 98] },
+    "p07-star-wheels": { fit: 84 },
+    "p11-choco-tank-clean": { fit: 94, floor: [0, 91, 92] },
+    "p12-cnc-parts-clean": { fit: 92 }
+  };
+  const stageOptics = (src) => STAGE_OPTICS[(src || "").split("/").pop().replace(".webp", "")] || {};
+
+  function fitStageImage(el, src) {
+    el.style.setProperty("--fit", `${stageOptics(src).fit || 90}%`);
+  }
 
   let scrubTimeline = null;
   let lenis = null;
@@ -615,7 +632,17 @@
     if (wrap) {
       wrap.classList.remove("stage-cutout", "stage-steel", "stage-cover");
       wrap.classList.add(nextKind === "steel" ? "stage-steel" : nextKind === "cover" ? "stage-cover" : "stage-cutout");
+      const floor = stageOptics(p.img).floor;
+      wrap.classList.toggle("has-floor", Boolean(floor));
+      if (floor) {
+        wrap.style.setProperty("--floor-x", `${floor[0]}cqh`);
+        wrap.style.setProperty("--floor-y", `${floor[1]}%`);
+        wrap.style.setProperty("--floor-w", `${floor[2]}cqh`);
+        wrap.style.setProperty("--floor-r", `${floor[3] || 0}deg`);
+      }
     }
+    if (img) fitStageImage(img, p.img);
+    if (prevImg) fitStageImage(prevImg, prevSrc || p.img);
 
     if (animate && hasGsap() && img && prevImg && prevSrc !== p.img) {
       prevImg.classList.remove("is-cutout", "is-steel", "is-cover");
