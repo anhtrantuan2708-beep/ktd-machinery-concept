@@ -924,10 +924,10 @@ html[lang="vi"] .hero-h1 {
   letter-spacing: -0.026em;
 }
 
-/* Unified Solid Deep-Navy Automation Block at Col 8-12 (0 CSS fills with blends, 0 borders) */
+/* Unified Solid Deep-Navy Metric Block at Col 8-12 (Pure Solid, 0 Borders) */
 .hero-stats-col {
   grid-column: 8 / 13;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   pointer-events: auto;
 }
 
@@ -941,85 +941,12 @@ html[lang="vi"] .hero-h1 {
   background: #132c5c;
 }
 
-/* Precision Solid Conveyor Index Track + Stepped Geneva-Drive Star-Wheel Silhouette */
-.hero-auto-rail {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 30px;
-  padding: 0 18px;
-  background: #091a38;
-  color: var(--brand-sky);
-}
-
-[data-theme="dark"] .hero-auto-rail {
-  background: #0b1b3a;
-}
-
-.hero-starwheel {
-  flex-shrink: 0;
-  color: #ffffff;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-.auto-conveyor-track {
-  position: relative;
-  flex: 1 1 auto;
-  height: 14px;
-  background: #0d2248;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-
-.auto-belt-lane {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: max-content;
-  animation: ktdBeltRun 6.4s linear infinite;
-  will-change: transform;
-}
-
-.belt-carrier {
-  display: block;
-  width: 22px;
-  height: 4px;
-  background: #2f65bd;
-  flex-shrink: 0;
-}
-
-.belt-carrier:nth-child(3n) {
-  background: #92c5fb;
-}
-
-@keyframes ktdBeltRun {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-276px);
-  }
-}
-
-/* Optical inspection sensor gate (solid KTD Red pulse) */
-.auto-sensor-gate {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 26%;
-  width: 3px;
-  background: var(--brand-red);
-  z-index: 2;
-}
-
 .hero-head-metrics {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding: 20px 22px 22px;
+  padding: 22px 26px 24px;
 }
 
 .hero-head-metrics dt {
@@ -1041,10 +968,59 @@ html[lang="vi"] .hero-h1 {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .auto-belt-lane {
-    animation: none;
-  }
+/* ==========================================================================
+   4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE TRANSITION LAYERS
+   ZERO initial CSS transform (prevents GSAP x/xPercent axis collision!)
+   ========================================================================== */
+.ktd-wipe-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.ktd-wipe-layer span,
+.ktd-scene-wipe span {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.ktd-scene-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* KTD Brand Blue-Red Chromatic Sequence: Deep Navy -> Cobalt -> KTD Red -> Cool Steel */
+.ktd-wipe-layer span:nth-child(1),
+.ktd-scene-wipe span:nth-child(1) {
+  background: #0a1b3b;
+}
+
+.ktd-wipe-layer span:nth-child(2),
+.ktd-scene-wipe span:nth-child(2) {
+  background: #163a76;
+}
+
+.ktd-wipe-layer span:nth-child(3),
+.ktd-scene-wipe span:nth-child(3) {
+  background: #c42b2b;
+}
+
+.ktd-wipe-layer span:nth-child(4),
+.ktd-scene-wipe span:nth-child(4) {
+  background: #dbe7f7;
+}
+
+[data-theme="dark"] .ktd-wipe-layer span:nth-child(4),
+[data-theme="dark"] .ktd-scene-wipe span:nth-child(4) {
+  background: #234d94;
 }
 
 .hero-h1 .line-mask:nth-child(2) {
@@ -3484,13 +3460,8 @@ html[lang="vi"] .hero-h1 {
     line-height: 1.1;
     letter-spacing: -0.032em;
   }
-  .hero-auto-rail {
-    height: 26px;
-    padding: 0 14px;
-    gap: 10px;
-  }
   .hero-head-metrics {
-    padding: 13px 14px 14px;
+    padding: 15px 16px 16px;
     gap: 10px;
   }
   .hero-head-metrics dt {

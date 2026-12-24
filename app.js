@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=65`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=66`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -509,6 +509,65 @@
   let flipBookPageW = 0;
   let flipBookPortrait = null;
   let flipResizeTimer = null;
+  const activeWipes = new WeakMap();
+
+  /* ==========================================================================
+     4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE ENGINE (Designer Coffee pattern)
+     Non-overlapping 2-phase timeline, ZERO CSS transform collision, strictly horizontal
+     ========================================================================== */
+  function runShadeWipe(wipeEl, onSwap, direction = "right", speedScale = 1) {
+    if (!wipeEl || !hasGsap()) {
+      if (onSwap) onSwap();
+      return;
+    }
+    const bands = Array.from(wipeEl.children);
+    if (!bands.length) {
+      if (onSwap) onSwap();
+      return;
+    }
+
+    const prev = activeWipes.get(wipeEl);
+    if (prev) prev.kill();
+
+    const s = speedScale || 1;
+    const startVal = direction === "left" ? 102 : -102;
+    const endVal = -startVal;
+
+    gsap.killTweensOf(bands);
+    gsap.set(wipeEl, { visibility: "visible" });
+    gsap.set(bands, { clearProps: "transform" });
+    gsap.set(bands, { x: 0, y: 0, xPercent: startVal, yPercent: 0 });
+
+    const coverDur = 0.34 * s;
+    const coverStagger = 0.045 * s;
+    const fullyCoveredAt = coverDur + coverStagger * (bands.length - 1);
+    const revealStart = fullyCoveredAt + 0.03 * s;
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        gsap.set(wipeEl, { visibility: "hidden" });
+        activeWipes.delete(wipeEl);
+      }
+    });
+
+    tl.to(bands, {
+      xPercent: 0,
+      duration: coverDur,
+      stagger: coverStagger,
+      ease: "power3.inOut"
+    }, 0)
+      .call(() => {
+        if (onSwap) onSwap();
+      }, null, fullyCoveredAt)
+      .to(bands, {
+        xPercent: endVal,
+        duration: 0.36 * s,
+        stagger: { each: 0.045 * s, from: "end" },
+        ease: "power3.inOut"
+      }, revealStart);
+
+    activeWipes.set(wipeEl, tl);
+  }
 
   /* ==========================================================================
      HERO HEADLINE (Clean 2-Line Single-Color SemiBold Swiss Typography)
@@ -558,17 +617,19 @@
         clearTimeout(featHoverTimer);
         if (next === state.featuredIdx) return;
         featHoverTimer = setTimeout(() => {
+          const dir = next >= state.featuredIdx ? "right" : "left";
           state.featuredIdx = next;
-          renderFeaturedStage(true);
-        }, 110);
+          renderFeaturedStage(true, dir);
+        }, 95);
       };
 
       const activateOrInspect = () => {
         clearTimeout(featHoverTimer);
         const next = Number(row.dataset.fidx);
         if (next !== state.featuredIdx) {
+          const dir = next >= state.featuredIdx ? "right" : "left";
           state.featuredIdx = next;
-          renderFeaturedStage(true);
+          renderFeaturedStage(true, dir);
           if (window.innerWidth <= 900) {
             row.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
           }
@@ -591,7 +652,7 @@
     });
   }
 
-  function renderFeaturedStage(animate = false) {
+  function renderFeaturedStage(animate = false, wipeDir = "right") {
     const p = PRODUCTS[state.featuredIdx];
     if (!p) return;
 
@@ -603,9 +664,9 @@
     const img = document.getElementById("stageImg");
     const prevImg = document.getElementById("stageImgPrev");
     const dock = document.getElementById("stageInfoDock");
+    const wipeEl = document.getElementById("stageWipeLayer");
 
     const prevSrc = img ? img.getAttribute("src") : "";
-    const prevKind = state.prevStageKind;
     const nextKind = p.stage;
 
     const applyStageText = () => {
@@ -635,54 +696,48 @@
       }
     };
 
-    if (wrap) {
-      wrap.classList.remove("stage-cutout", "stage-steel", "stage-cover");
-      wrap.classList.add(nextKind === "steel" ? "stage-steel" : nextKind === "cover" ? "stage-cover" : "stage-cutout");
-      const floor = stageOptics(p.img).floor;
-      wrap.classList.toggle("has-floor", Boolean(floor));
-      if (floor) {
-        wrap.style.setProperty("--floor-x", `${floor[0]}cqh`);
-        wrap.style.setProperty("--floor-y", `${floor[1]}%`);
-        wrap.style.setProperty("--floor-w", `${floor[2]}cqh`);
-        wrap.style.setProperty("--floor-r", `${floor[3] || 0}deg`);
+    const applyVisualSwap = () => {
+      if (wrap) {
+        wrap.classList.remove("stage-cutout", "stage-steel", "stage-cover");
+        wrap.classList.add(nextKind === "steel" ? "stage-steel" : nextKind === "cover" ? "stage-cover" : "stage-cutout");
+        const floor = stageOptics(p.img).floor;
+        wrap.classList.toggle("has-floor", Boolean(floor));
+        if (floor) {
+          wrap.style.setProperty("--floor-x", `${floor[0]}cqh`);
+          wrap.style.setProperty("--floor-y", `${floor[1]}%`);
+          wrap.style.setProperty("--floor-w", `${floor[2]}cqh`);
+          wrap.style.setProperty("--floor-r", `${floor[3] || 0}deg`);
+        }
       }
-    }
-    if (img) fitStageImage(img, p.img);
-    if (prevImg) fitStageImage(prevImg, prevSrc || p.img);
-
-    if (animate && hasGsap() && img && prevImg && prevSrc !== p.img) {
-      prevImg.classList.remove("is-cutout", "is-steel", "is-cover");
-      prevImg.classList.add(stageClass(prevKind));
-      prevImg.src = prevSrc;
-
-      img.classList.remove("is-cutout", "is-steel", "is-cover");
-      img.classList.add(stageClass(nextKind));
-      img.src = p.img;
-      img.alt = val(p.name);
-
-      applyStageText();
-
-      gsap.killTweensOf([img, prevImg], "opacity,scale");
-      if (dock) gsap.killTweensOf(dock);
-      gsap.fromTo(prevImg, { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.975, duration: 0.92, ease: "power2.out" });
-      gsap.fromTo(img, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 1.05, ease: "power2.out" });
-      if (dock) {
-        gsap.fromTo(dock, { y: 6, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.72, ease: "power2.out" });
-      }
-    } else {
       if (img) {
+        fitStageImage(img, p.img);
         img.classList.remove("is-cutout", "is-steel", "is-cover");
         img.classList.add(stageClass(nextKind));
         img.src = p.img;
         img.alt = val(p.name);
+        img.style.opacity = "1";
       }
       if (prevImg) {
-        prevImg.classList.remove("is-cutout", "is-steel", "is-cover");
-        prevImg.classList.add(stageClass(nextKind));
-        prevImg.src = p.img;
         prevImg.style.opacity = "0";
       }
       applyStageText();
+    };
+
+    if (animate && hasGsap() && wipeEl && img && prevSrc !== p.img) {
+      runShadeWipe(
+        wipeEl,
+        () => {
+          applyVisualSwap();
+          if (dock) {
+            gsap.killTweensOf(dock);
+            gsap.fromTo(dock, { y: 6, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" });
+          }
+        },
+        wipeDir,
+        0.86
+      );
+    } else {
+      applyVisualSwap();
     }
 
     state.prevStageKind = nextKind;
@@ -1465,8 +1520,17 @@
   }
 
   function toggleTheme() {
-    document.documentElement.dataset.theme = isDarkTheme() ? "light" : "dark";
-    syncThemeUI();
+    const nextDark = !isDarkTheme();
+    const sceneWipeEl = document.getElementById("ktdSceneWipe");
+    runShadeWipe(
+      sceneWipeEl,
+      () => {
+        document.documentElement.dataset.theme = nextDark ? "dark" : "light";
+        syncThemeUI();
+      },
+      nextDark ? "right" : "left",
+      0.8
+    );
   }
 
   function renderLanguage(isInitial = false) {
@@ -1712,15 +1776,29 @@
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
 
+      const sceneWipeEl = document.getElementById("ktdSceneWipe");
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", (e) => {
           const id = anchor.getAttribute("href");
-          if (!id || id === "#") return;
+          if (!id || id === "#" || id === "#main") return;
           const target = document.querySelector(id);
           if (!target) return;
           e.preventDefault();
           const headerH = header ? header.offsetHeight : 72;
-          lenis.scrollTo(target, { offset: id === "#top" ? 0 : -headerH, duration: 1.25 });
+          const targetY = id === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH);
+          const dir = targetY >= window.scrollY ? "right" : "left";
+
+          runShadeWipe(
+            sceneWipeEl,
+            () => {
+              if (lenis) lenis.scrollTo(targetY, { immediate: true });
+              else window.scrollTo(0, targetY);
+              syncHeader(targetY);
+              ScrollTrigger.refresh();
+            },
+            dir,
+            0.9
+          );
         });
       });
     }
@@ -1768,48 +1846,16 @@
       const counterWrap = intro ? intro.querySelector(".intro-counter-wrap") : null;
       const heroLines = Array.from(document.querySelectorAll("#heroTitle .line-inner"));
       const autoBlock = document.getElementById("heroAutoBlock");
-      const droEls = Array.from(document.querySelectorAll("[data-dro-target]"));
       const monoTargets = [
         document.querySelector("#heroMonolith .hero-mono-body"),
         document.querySelector("#heroMonolith .hero-mono-actions")
       ].filter(Boolean);
-
-      const startAutomationMechanics = () => {
-        if (state.reducedMotion) return;
-        // 1. Stepped 60-deg Geneva-drive indexing on the 6-pocket CNC bottle Star Wheel + optical red sensor pulse
-        const wheel = document.getElementById("heroStarwheel");
-        const gate = document.getElementById("autoSensorGate");
-        if (wheel) {
-          gsap.timeline({ repeat: -1, repeatDelay: 1.5, repeatRefresh: true })
-            .to(wheel, { rotation: "+=60", duration: 0.44, ease: "power3.inOut" }, 0)
-            .to(gate, { backgroundColor: "#ff5c5c", duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 0.14);
-        }
-      };
-
-      const runDroRoll = () => {
-        if (state.reducedMotion || !droEls.length) return;
-        droEls.forEach((el) => {
-          const target = Number(el.dataset.droTarget) || 0;
-          const suffix = el.dataset.droSuffix || "";
-          const startVal = target >= 1000 ? 1995 : 0;
-          const obj = { v: startVal };
-          gsap.to(obj, {
-            v: target,
-            duration: 0.85,
-            ease: "expo.out",
-            onUpdate: () => {
-              el.textContent = `${Math.round(obj.v)}${suffix}`;
-            }
-          });
-        });
-      };
 
       if (state.reducedMotion || !intro || !root.classList.contains("is-onboarding")) {
         if (window.__ktdIntroTimer) clearTimeout(window.__ktdIntroTimer);
         root.classList.remove("is-onboarding");
         if (intro) intro.hidden = true;
         if (veil) veil.hidden = true;
-        startAutomationMechanics();
         return;
       }
 
@@ -1829,7 +1875,6 @@
         if (monoTargets.length) gsap.set(monoTargets, { clearProps: "transform,opacity,visibility" });
         if (heroLines.length) gsap.set(heroLines, { clearProps: "transform" });
         if (lenis) lenis.start();
-        startAutomationMechanics();
         ScrollTrigger.refresh();
       };
 
@@ -1968,7 +2013,7 @@
       if (autoBlock) {
         introTl.to(
           autoBlock,
-          { y: 0, autoAlpha: 1, duration: 0.72, ease: "expo.out", onStart: runDroRoll },
+          { y: 0, autoAlpha: 1, duration: 0.72, ease: "expo.out" },
           "lift+=0.34"
         );
       }
@@ -1990,7 +2035,7 @@
         if (veil) exitTl.to(veil, { scaleY: 0, duration: 0.34, ease: "expo.out" }, 0);
         if (header) exitTl.to(header, { yPercent: 0, duration: 0.36, ease: "expo.out" }, 0.04);
         if (heroLines.length) exitTl.to(heroLines, { yPercent: 0, duration: 0.42, stagger: 0.04, ease: "expo.out" }, 0.04);
-        if (autoBlock) exitTl.to(autoBlock, { y: 0, autoAlpha: 1, duration: 0.36, ease: "expo.out", onStart: runDroRoll }, 0.05);
+        if (autoBlock) exitTl.to(autoBlock, { y: 0, autoAlpha: 1, duration: 0.36, ease: "expo.out" }, 0.05);
         if (monoTargets.length) exitTl.to(monoTargets, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.06);
       };
 
