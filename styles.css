@@ -969,13 +969,27 @@ html[lang="vi"] .hero-h1 {
 }
 
 /* ==========================================================================
-   4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE TRANSITION LAYERS
-   ZERO initial CSS transform (prevents GSAP x/xPercent axis collision!)
+   4-BAND HORIZONTAL BLUE-RED SHUTTER TRANSITION LAYERS (Onboarding Blade DNA)
+   4 stacked horizontal slats extending & shortening sequentially via GPU scaleX
    ========================================================================== */
 .ktd-wipe-layer {
   position: absolute;
   inset: 0;
   z-index: 6;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+  contain: strict;
+}
+
+.ktd-scene-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   pointer-events: none;
   overflow: hidden;
   visibility: hidden;
@@ -984,24 +998,15 @@ html[lang="vi"] .hero-h1 {
 
 .ktd-wipe-layer span,
 .ktd-scene-wipe span {
-  position: absolute;
-  inset: 0;
+  display: block;
+  width: 100%;
+  height: calc(100% + 1px);
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-.ktd-scene-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 250;
-  pointer-events: none;
-  overflow: hidden;
-  visibility: hidden;
-  contain: strict;
-}
-
-/* KTD Brand Blue-Red Chromatic Sequence: Deep Navy -> Cobalt -> KTD Red -> Cool Steel */
+/* KTD Brand Blue-Red Shutter Sequence: Deep Navy -> Cobalt -> KTD Red -> Mid Cobalt */
 .ktd-wipe-layer span:nth-child(1),
 .ktd-scene-wipe span:nth-child(1) {
   background: #0a1b3b;
@@ -1019,12 +1024,12 @@ html[lang="vi"] .hero-h1 {
 
 .ktd-wipe-layer span:nth-child(4),
 .ktd-scene-wipe span:nth-child(4) {
-  background: #dbe7f7;
+  background: #2859ab;
 }
 
 [data-theme="dark"] .ktd-wipe-layer span:nth-child(4),
 [data-theme="dark"] .ktd-scene-wipe span:nth-child(4) {
-  background: #234d94;
+  background: #1e4b96;
 }
 
 .hero-h1 .line-mask:nth-child(2) {

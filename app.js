@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=68`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=69`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -513,10 +513,11 @@
   const decodedProductCache = [];
 
   /* ==========================================================================
-     4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE ENGINE (Coalescing 60fps GPU)
-     - Never kills or snaps bands mid-flight on rapid hover!
-     - If called during Phase 1 (covering), swaps target inside the SAME wipe.
-     - If called during Phase 2 (revealing), coalesces to at most 1 follow-up wipe.
+     4-BAND HORIZONTAL BLUE-RED SHUTTER ENGINE (Onboarding Blade Shortening DNA)
+     - 4 parallel horizontal Blue-Red strips extend across (scaleX: 0 -> 1) in
+       sequence, swap content cleanly while covered, then shorten gradually
+       (scaleX: 1 -> 0) layer-by-layer from the far edge using expo.inOut.
+     - Coalescing state machine: never kills or snaps mid-flight on rapid hover.
      ========================================================================== */
   function runShadeWipe(wipeEl, onSwap, direction = "right", speedScale = 1, shouldRunPending = null) {
     if (!wipeEl || !hasGsap()) {
@@ -532,18 +533,18 @@
     const cur = activeWipes.get(wipeEl);
     if (cur) {
       if (!cur.swapped) {
-        // Still covering: seamlessly redirect the live wipe to the latest target (zero snap!)
+        // Still extending: redirect live shutter directly to latest target (zero snap!)
         cur.onSwap = onSwap;
       } else {
-        // Already revealing: coalesce all rapid hovers into 1 clean follow-up wipe
+        // Already shortening out: coalesce rapid hovers into at most 1 follow-up pass
         cur.pending = { onSwap, direction, speedScale, shouldRunPending };
       }
       return;
     }
 
     const s = speedScale || 1;
-    const startVal = direction === "left" ? 102 : -102;
-    const endVal = -startVal;
+    const enterOrigin = direction === "left" ? "right center" : "left center";
+    const exitOrigin = direction === "left" ? "left center" : "right center";
 
     const job = {
       tl: null,
@@ -553,12 +554,22 @@
     };
 
     gsap.set(wipeEl, { visibility: "visible" });
-    gsap.set(bands, { x: 0, y: 0, xPercent: startVal, yPercent: 0, force3D: true });
+    gsap.set(bands, {
+      scaleX: 0,
+      scaleY: 1,
+      x: 0,
+      y: 0,
+      xPercent: 0,
+      yPercent: 0,
+      transformOrigin: enterOrigin,
+      force3D: true
+    });
 
-    const coverDur = 0.36 * s;
-    const coverStagger = 0.052 * s;
-    const fullyCoveredAt = coverDur + coverStagger * (bands.length - 1);
-    const revealStart = fullyCoveredAt + 0.055 * s;
+    const coverDur = 0.38 * s;
+    const staggerStep = 0.056 * s;
+    const fullyCoveredAt = coverDur + staggerStep * (bands.length - 1);
+    const revealStart = fullyCoveredAt + 0.045 * s;
+    const revealDur = 0.54 * s;
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -573,21 +584,23 @@
     });
 
     tl.to(bands, {
-      xPercent: 0,
+      scaleX: 1,
       duration: coverDur,
-      stagger: coverStagger,
+      stagger: staggerStep,
       ease: "power3.inOut",
       force3D: true
     }, 0)
       .call(() => {
         job.swapped = true;
         if (job.onSwap) job.onSwap();
+        // Flip anchor to far edge so each strip shortens gradually in sequence
+        gsap.set(bands, { transformOrigin: exitOrigin });
       }, null, fullyCoveredAt)
       .to(bands, {
-        xPercent: endVal,
-        duration: 0.40 * s,
-        stagger: { each: 0.052 * s, from: "end" },
-        ease: "power3.out",
+        scaleX: 0,
+        duration: revealDur,
+        stagger: staggerStep,
+        ease: "expo.out",
         force3D: true
       }, revealStart);
 
