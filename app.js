@@ -409,7 +409,7 @@
     { pages: [9, 10], label: "10–11", title: { vi: "Máy tự động hóa — Chiết rót, kiểm tra rò rỉ & gầu tải Z", en: "Automatic Machinery — Filling, Leak Test & Z-Bucket" } },
     { pages: [11, 12], label: "12–13", title: { vi: "Máy tự động hóa — Phân loại, trộn liệu & sao tự đổi size", en: "Automatic Machinery — Sorting, Mixing & Auto Star Wheel" } },
     { pages: [13, 14], label: "14–15", title: { vi: "Máy rửa két, gấp thùng carton & linh kiện phụ tùng", en: "Crate Washer, Case Erector & Machinery Parts" } },
-    { pages: [15, 16], label: "16–17", title: { vi: "Linh kiện phụ tùng máy móc & bộ sao máy chiết", en: "Machinery Spare Parts & Star Wheels" } },
+    { pages: [15, 16], label: "16–17", title: { vi: "Linh kiện & phụ tùng cho máy móc", en: "Spare Parts for Machines" } },
     { pages: [17, 18], label: "18–19", title: { vi: "Các loại bộ sao nhựa CNC & sao tự động đổi cỡ chai", en: "Custom CNC Star Wheels & Auto-Size Change" } },
     { pages: [19, 20], label: "20–21", title: { vi: "Trục vít tải định vị chai & bao bì", en: "Precision Bottle & Container Guide Screws" } },
     { pages: [21, 22], label: "22–23", title: { vi: "Chứng nhận SEDEX 2023 & Sản phẩm đăng ký bản quyền", en: "SEDEX Certification 2023 & Copyrighted Star Wheel" } },
@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=58`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
