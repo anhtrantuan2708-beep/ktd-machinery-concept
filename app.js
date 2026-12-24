@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=59`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=62`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -1568,42 +1568,20 @@
 
     const heroBand = document.getElementById("top");
     const heroImg = document.getElementById("heroImg");
-    const heroSheen = document.getElementById("heroLightSheen");
-    const heroMonoInner = document.getElementById("heroMonolithInner");
     if (heroBand && heroImg) {
-      const qx = gsap.quickTo(heroImg, "x", { duration: 0.9, ease: "power3.out" });
-      const qy = gsap.quickTo(heroImg, "y", { duration: 0.9, ease: "power3.out" });
-      const sx = heroSheen ? gsap.quickTo(heroSheen, "x", { duration: 1.0, ease: "power3.out" }) : null;
-      const sy = heroSheen ? gsap.quickTo(heroSheen, "y", { duration: 1.0, ease: "power3.out" }) : null;
-      const mx = heroMonoInner ? gsap.quickTo(heroMonoInner, "x", { duration: 0.78, ease: "power3.out" }) : null;
-      const my = heroMonoInner ? gsap.quickTo(heroMonoInner, "y", { duration: 0.78, ease: "power3.out" }) : null;
+      const qx = gsap.quickTo(heroImg, "x", { duration: 0.85, ease: "power3.out" });
+      const qy = gsap.quickTo(heroImg, "y", { duration: 0.85, ease: "power3.out" });
       heroBand.addEventListener("pointermove", (e) => {
         const rect = heroBand.getBoundingClientRect();
         if (rect.bottom < 0) return;
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        qx(nx * -12);
-        qy(ny * -8);
-        if (sx && sy) {
-          sx(nx * 14);
-          sy(ny * 8);
-        }
-        if (mx && my) {
-          mx(nx * 7);
-          my(ny * 4);
-        }
+        qx(nx * -9);
+        qy(ny * -6);
       }, { passive: true });
       heroBand.addEventListener("pointerleave", () => {
         qx(0);
         qy(0);
-        if (sx && sy) {
-          sx(0);
-          sy(0);
-        }
-        if (mx && my) {
-          mx(0);
-          my(0);
-        }
       });
     }
 
@@ -1756,7 +1734,7 @@
       const cs = getComputedStyle(wrap);
       const side = Math.max(0, Math.round(wrap.getBoundingClientRect().left + parseFloat(cs.paddingLeft)));
       const top = Math.round(head.offsetHeight + 22);
-      const bot = 44;
+      const bot = 28;
       sticky.style.setProperty("--ap-top", `${top}px`);
       sticky.style.setProperty("--ap-side", `${side}px`);
       sticky.style.setProperty("--ap-bot", `${bot}px`);
@@ -1789,7 +1767,6 @@
       const introLines = intro ? Array.from(intro.querySelectorAll(".intro-line-inner")) : [];
       const counterWrap = intro ? intro.querySelector(".intro-counter-wrap") : null;
       const heroLines = Array.from(document.querySelectorAll("#heroTitle .line-inner"));
-      const heroStats = Array.from(document.querySelectorAll(".hero-stat-tile"));
       const monoTargets = [
         document.querySelector("#heroMonolith .hero-mono-body"),
         document.querySelector("#heroMonolith .hero-mono-actions")
@@ -1816,7 +1793,6 @@
         if (veil) veil.hidden = true;
         if (header) gsap.set(header, { clearProps: "transform" });
         if (monoTargets.length) gsap.set(monoTargets, { clearProps: "transform,opacity,visibility" });
-        if (heroStats.length) gsap.set(heroStats, { clearProps: "transform,opacity,visibility" });
         if (heroLines.length) gsap.set(heroLines, { clearProps: "transform" });
         if (lenis) lenis.start();
         ScrollTrigger.refresh();
@@ -1825,7 +1801,6 @@
       // Pre-stage Hero non-ScrollTrigger targets behind the Cobalt shutter
       if (header) gsap.set(header, { yPercent: -105 });
       if (heroLines.length) gsap.set(heroLines, { yPercent: 118 });
-      if (heroStats.length) gsap.set(heroStats, { y: 18, autoAlpha: 0 });
       if (monoTargets.length) gsap.set(monoTargets, { y: 18, autoAlpha: 0 });
       if (veil) gsap.set(veil, { scaleY: 1, transformOrigin: "top center" });
 
@@ -1954,13 +1929,6 @@
           "lift+=0.30"
         );
       }
-      if (heroStats.length) {
-        introTl.to(
-          heroStats,
-          { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.055, ease: "expo.out" },
-          "lift+=0.34"
-        );
-      }
       if (monoTargets.length) {
         introTl.to(
           monoTargets,
@@ -1979,7 +1947,6 @@
         if (veil) exitTl.to(veil, { scaleY: 0, duration: 0.34, ease: "expo.out" }, 0);
         if (header) exitTl.to(header, { yPercent: 0, duration: 0.36, ease: "expo.out" }, 0.04);
         if (heroLines.length) exitTl.to(heroLines, { yPercent: 0, duration: 0.42, stagger: 0.04, ease: "expo.out" }, 0.04);
-        if (heroStats.length) exitTl.to(heroStats, { y: 0, autoAlpha: 1, duration: 0.36, stagger: 0.03, ease: "expo.out" }, 0.05);
         if (monoTargets.length) exitTl.to(monoTargets, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.06);
       };
 
