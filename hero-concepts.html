@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KTD Machinery — 3 Non-Traditional Hero × Menu Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --container-max: 1440px;
+      --gutter: clamp(20px, 3vw, 48px);
+      --col-gap: 24px;
+      --cobalt: #163a76;
+      --cobalt-deep: #0f2854;
+      --cobalt-hi: #1f4f9e;
+      --sky: #92c5fb;
+      --red: #c42b2b;
+      --surf: #f4f6fa;
+      --surf-alt: #e8eef6;
+      --surf-card: #ffffff;
+      --ink: #0f1726;
+      --ink-body: #323c4e;
+      --ink-muted: #5d6a80;
+      --ink-blue: #163a76;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    [data-theme="dark"] {
+      --surf: #070b13;
+      --surf-alt: #0e1626;
+      --surf-card: #121d31;
+      --ink: #f4f7fc;
+      --ink-body: #b8c4d9;
+      --ink-muted: #7f8fa9;
+      --ink-blue: #86bffa;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: var(--font);
+      background: var(--surf);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    img { display: block; max-width: 100%; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .g12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+
+    /* Shared Beloved v=59 Cobalt Monolith (100% faithful to user's approved version) */
+    .v59-monolith {
+      background: linear-gradient(162deg, #1a4489 0%, #14366f 56%, #0f2854 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 68px rgba(5, 14, 32, 0.42);
+    }
+
+    .v59-body {
+      padding: clamp(20px, 2vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .v59-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(238, 245, 255, 0.92);
+    }
+
+    .v59-metrics {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 13px 15px;
+      background: rgba(7, 20, 46, 0.44);
+    }
+
+    .v59-metrics dt {
+      margin: 0 0 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+
+    .v59-metrics dd {
+      margin: 0;
+      font-size: clamp(14px, 1.25vw, 17px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .v59-action {
+      height: 50px;
+      padding: 0 clamp(20px, 2vw, 28px);
+      background: #ffffff;
+      color: #0f2854;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.25s var(--ease);
+    }
+
+    .v59-action:hover {
+      background: #e4eefc;
+    }
+
+    /* Concept stage wrapper */
+    .concept {
+      display: none;
+      width: 100%;
+      height: 100svh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .concept.is-active {
+      display: block;
+    }
+
+    /* =====================================================================
+       CONCEPT 01 — FULL-BLEED CINEMA STAGE + DETACHED ARCHITECTURAL DOCK
+       Polestar x Anduril: Zero traditional white navbar, 100svh rotary steel,
+       3 detached floating architectural blocks + balanced lower H1 vs Monolith
+       ===================================================================== */
+    .c1-stage {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      background: #060d1b;
+    }
+
+    .c1-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+      filter: saturate(0.32) contrast(1.16) brightness(0.76);
+      transform: scale(1.03);
+    }
+
+    .c1-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 64% 62% at 54% 40%, rgba(18, 52, 114, 0.14) 0%, rgba(5, 12, 26, 0.72) 100%),
+        linear-gradient(180deg, rgba(6, 14, 30, 0.7) 0%, rgba(6, 14, 30, 0.12) 34%, rgba(6, 14, 30, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    .c1-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(128deg, rgba(146, 197, 251, 0.18) 0%, rgba(146, 197, 251, 0) 42%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .c1-shell {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 24px;
+      padding-bottom: 72px;
+    }
+
+    /* Detached Floating Command Header (NOT a full-width strip!) */
+    .c1-header {
+      align-items: stretch;
+    }
+
+    .c1-brand-slab {
+      grid-column: 1 / 4;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      height: 52px;
+      padding: 0 18px 0 12px;
+      background: #ffffff;
+      color: #0f2854;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+    }
+
+    .c1-brand-slab img { height: 28px; width: auto; }
+    .c1-brand-slab span { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+
+    .c1-nav-dock {
+      grid-column: 4 / 9;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      height: 52px;
+      padding: 6px;
+      gap: 4px;
+      background: rgba(8, 18, 38, 0.68);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .c1-nav-dock a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(240, 246, 255, 0.86);
+      transition: background 0.24s var(--ease), color 0.24s var(--ease);
+      white-space: nowrap;
+    }
+
+    .c1-nav-dock a .idx {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--sky);
+      opacity: 0.8;
+    }
+
+    .c1-nav-dock a:hover,
+    .c1-nav-dock a.is-on {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .c1-right-dock {
+      grid-column: 9 / 13;
+      justify-self: end;
+      display: inline-flex;
+      align-items: stretch;
+      gap: 8px;
+      height: 52px;
+    }
+
+    .c1-util {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(8, 18, 38, 0.68);
+      backdrop-filter: blur(22px);
+      padding: 6px;
+      gap: 4px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .c1-lang {
+      height: 40px;
+      padding: 0 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(240, 246, 255, 0.68);
+    }
+
+    .c1-lang.is-on {
+      background: #ffffff;
+      color: #0f2854;
+    }
+
+    .c1-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 22px;
+      background: #1a4791;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 18px 42px rgba(5, 16, 40, 0.44), inset 0 2px 0 var(--red);
+      transition: background 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .c1-cta:hover { background: #2258b0; }
+
+    .c1-bottom {
+      align-items: end;
+    }
+
+    .c1-copy {
+      grid-column: 1 / 8;
+    }
+
+    .c1-h1 {
+      margin: 0;
+      font-size: clamp(44px, 5.4vw, 84px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.036em;
+      color: #ffffff;
+      text-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    .c1-h1 span {
+      display: block;
+      color: var(--sky);
+    }
+
+    .c1-mono-wrap {
+      grid-column: 9 / 13;
+    }
+
+    /* =====================================================================
+       CONCEPT 02 — ARCHITECTURAL NAVIGATION MATRIX IN COL 8-12
+       Leica x Swiss Studio: NO traditional top horizontal navbar!
+       The Menu itself becomes a sculpted 3D Cobalt/Navy Navigation Block
+       sitting in Col 8-12 right beside the H1, bridging down into the photo!
+       ===================================================================== */
+    .c2-stage {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      background: linear-gradient(180deg, #f9fafc 0%, #eef3fa 56%, #dde6f3 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    [data-theme="dark"] .c2-stage {
+      background: radial-gradient(ellipse 80% 56% at 62% 20%, #132341 0%, #070b13 78%);
+    }
+
+    .c2-top-band {
+      position: relative;
+      z-index: 4;
+      padding-top: 24px;
+      padding-bottom: 22px;
+      flex-shrink: 0;
+    }
+
+    .c2-grid {
+      align-items: stretch;
+    }
+
+    .c2-left {
+      grid-column: 1 / 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .c2-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      align-self: start;
+    }
+
+    [data-theme="dark"] .c2-brand-mark {
+      background: #ffffff;
+      padding: 4px 6px;
+    }
+
+    .c2-brand img { height: 32px; width: auto; }
+    .c2-brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-blue);
+    }
+
+    .c2-h1 {
+      margin: 0;
+      font-size: clamp(40px, 5vw, 76px);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.036em;
+      color: var(--ink);
+    }
+
+    .c2-h1 span {
+      display: block;
+      color: var(--ink-blue);
+    }
+
+    /* Sculpted 3D Architectural Command Block occupying Col 8-12! */
+    .c2-nav-block {
+      grid-column: 8 / 13;
+      background: linear-gradient(156deg, #122d5c 0%, #0c1f42 62%, #08152e 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        0 26px 54px rgba(9, 24, 54, 0.24),
+        0 8px 18px rgba(9, 24, 54, 0.14),
+        inset 0 3px 0 var(--red);
+    }
+
+    .c2-util-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      background: rgba(5, 13, 30, 0.42);
+    }
+
+    .c2-util-left {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 10px;
+      gap: 4px;
+    }
+
+    .c2-util-btn {
+      height: 30px;
+      padding: 0 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(236, 244, 255, 0.65);
+    }
+
+    .c2-util-btn.is-on {
+      background: #ffffff;
+      color: #0f2854;
+    }
+
+    .c2-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 20px;
+      background: #1d4d9c;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.25s var(--ease);
+    }
+
+    .c2-cta:hover { background: #2660bf; }
+
+    .c2-menu-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 12px;
+    }
+
+    .c2-menu-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 66px;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.26s var(--ease), transform 0.26s var(--ease);
+    }
+
+    .c2-menu-cell:hover {
+      background: #ffffff;
+      color: #0f2854;
+      transform: translateY(-2px);
+    }
+
+    .c2-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--sky);
+    }
+
+    .c2-menu-cell:hover .c2-cell-top {
+      color: var(--cobalt);
+    }
+
+    .c2-cell-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .c2-visual-band {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding-bottom: 66px;
+    }
+
+    .c2-visual-wrap {
+      height: 100%;
+    }
+
+    .c2-media-box {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: #0a1426;
+      box-shadow: 0 32px 64px rgba(8, 22, 48, 0.26);
+    }
+
+    .c2-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: saturate(0.36) contrast(1.16) brightness(0.92);
+    }
+
+    .c2-media-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(24deg, rgba(6, 16, 36, 0.72) 0%, rgba(10, 26, 56, 0.22) 50%, rgba(10, 26, 56, 0.08) 100%);
+    }
+
+    .c2-mono-pos {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: min(33.333%, 440px);
+      z-index: 3;
+    }
+
+    /* =====================================================================
+       CONCEPT 03 — ASYMMETRIC FULL-HEIGHT SPLIT ARCHITECTURAL STAGE
+       Bystronic x Palantir: Vertical Command Spine (Col 1-5) locked flush
+       against Full-Height 100svh Steel Cinema Viewport (Col 6-12)
+       ===================================================================== */
+    .c3-stage {
+      width: 100%;
+      height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(420px, 42%) 1fr;
+      background: var(--surf);
+    }
+
+    .c3-spine {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px clamp(26px, 3.2vw, 48px) 72px;
+      background: linear-gradient(180deg, #fafbfd 0%, #edf2f9 100%);
+      box-shadow: 24px 0 64px rgba(8, 22, 48, 0.18);
+    }
+
+    [data-theme="dark"] .c3-spine {
+      background: linear-gradient(180deg, #0b1220 0%, #070b14 100%);
+      box-shadow: 28px 0 72px rgba(0, 0, 0, 0.65);
+    }
+
+    .c3-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .c3-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    [data-theme="dark"] .c3-brand-mark {
+      background: #ffffff;
+      padding: 3px 5px;
+    }
+
+    .c3-brand img { height: 28px; width: auto; }
+    .c3-brand span { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-blue); }
+
+    .c3-lang-box {
+      display: inline-flex;
+      background: var(--surf-alt);
+      padding: 3px;
+    }
+
+    .c3-lang-box button {
+      height: 28px;
+      padding: 0 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .c3-lang-box button.is-on {
+      background: var(--surf-card);
+      color: var(--ink-blue);
+    }
+
+    .c3-mid {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 3.4svh, 38px);
+    }
+
+    .c3-h1 {
+      margin: 0;
+      font-size: clamp(36px, 3.7vw, 58px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.034em;
+      color: var(--ink);
+    }
+
+    .c3-h1 span {
+      display: block;
+      color: var(--ink-blue);
+    }
+
+    .c3-vnav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c3-vnav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 46px;
+      padding: 0 16px;
+      background: var(--surf-card);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(13, 32, 68, 0.04);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), padding-left 0.25s var(--ease);
+    }
+
+    .c3-vnav a .v-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 12px;
+    }
+
+    .c3-vnav a:hover {
+      background: var(--cobalt);
+      color: #ffffff;
+      padding-left: 22px;
+    }
+
+    .c3-vnav a:hover .v-idx { color: var(--sky); }
+
+    .c3-cta-full {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      padding: 0 22px;
+      background: var(--cobalt);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: inset 4px 0 0 var(--red);
+      transition: background 0.25s var(--ease);
+    }
+
+    .c3-cta-full:hover { background: var(--cobalt-deep); }
+
+    .c3-cinema {
+      position: relative;
+      height: 100svh;
+      overflow: hidden;
+      background: #070f20;
+    }
+
+    .c3-cinema img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: saturate(0.36) contrast(1.16) brightness(0.9);
+    }
+
+    .c3-cinema-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(24deg, rgba(6, 16, 36, 0.72) 0%, rgba(10, 25, 56, 0.24) 48%, rgba(10, 25, 56, 0.08) 100%);
+    }
+
+    .c3-mono-pos {
+      position: absolute;
+      right: clamp(20px, 2.8vw, 40px);
+      bottom: 72px;
+      width: min(410px, calc(100% - 48px));
+      z-index: 3;
+    }
+
+    /* =====================================================================
+       BOTTOM FLOATING CONCEPT SWITCHER BAR (Review Controls Only)
+       ===================================================================== */
+    .switcher {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(8, 16, 34, 0.92);
+      backdrop-filter: blur(18px);
+      color: #ffffff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .sw-btn {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(235, 243, 255, 0.76);
+      white-space: nowrap;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .sw-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .sw-btn.is-on { background: #1d4f9e; color: #ffffff; }
+
+    .sw-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-inline: 4px;
+    }
+
+    .sw-theme {
+      height: 36px;
+      padding: 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sky);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sw-theme:hover { background: #ffffff; color: #0f2854; }
+  </style>
+</head>
+<body>
+
+  <!-- CONCEPT 01: Full-Bleed Cinema + Detached Floating Architectural Command Dock -->
+  <section class="concept is-active" id="concept1" aria-label="Concept 01">
+    <div class="c1-stage">
+      <img class="c1-photo" src="assets/hero/opt/hero-rotary-filler.webp" alt="Stainless rotary bottling machinery">
+      <div class="c1-scrim"></div>
+      <div class="c1-sheen"></div>
+      <div class="wrap c1-shell">
+        <header class="g12 c1-header">
+          <a href="#concept1" class="c1-brand-slab">
+            <img src="assets/brand/logo-ktd.png" alt="Kim Tien Duc">
+            <span>KIM TIẾN ĐỨC</span>
+          </a>
+          <nav class="c1-nav-dock" aria-label="Primary">
+            <a href="#featured" class="is-on"><span class="idx">01</span>Equipment</a>
+            <a href="#capabilities"><span class="idx">02</span>Capabilities</a>
+            <a href="#catalogue"><span class="idx">03</span>Catalogue</a>
+            <a href="#partners"><span class="idx">04</span>Partners</a>
+          </nav>
+          <div class="c1-right-dock">
+            <div class="c1-util">
+              <button type="button" class="c1-lang is-on">EN</button>
+              <button type="button" class="c1-lang">VI</button>
+            </div>
+            <button type="button" class="c1-cta">Request Quote <span aria-hidden="true">→</span></button>
+          </div>
+        </header>
+
+        <div class="g12 c1-bottom">
+          <div class="c1-copy">
+            <h1 class="c1-h1">Industrial conveyors<span>&amp; plant machinery.</span></h1>
+          </div>
+          <div class="c1-mono-wrap">
+            <div class="v59-monolith">
+              <div class="v59-body">
+                <p class="v59-sub">End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.</p>
+                <dl class="v59-metrics">
+                  <div><dt>Established</dt><dd class="tabular">2005</dd></div>
+                  <div><dt>Plant Partners</dt><dd class="tabular">30+</dd></div>
+                  <div><dt>Steel Grade</dt><dd>SUS 316L</dd></div>
+                </dl>
+              </div>
+              <a href="#featured" class="v59-action"><span>Explore 8 Featured Systems</span><span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 02: Architectural Navigation Matrix Replacing the Col 8-12 Void -->
+  <section class="concept" id="concept2" aria-label="Concept 02">
+    <div class="c2-stage">
+      <div class="c2-top-band">
+        <div class="wrap">
+          <div class="g12 c2-grid">
+            <div class="c2-left">
+              <a href="#concept2" class="c2-brand">
+                <span class="c2-brand-mark"><img src="assets/brand/logo-ktd.png" alt="Kim Tien Duc"></span>
+                <span class="c2-brand-name">KIM TIẾN ĐỨC</span>
+              </a>
+              <h1 class="c2-h1">Industrial conveyors<span>&amp; plant machinery.</span></h1>
+            </div>
+
+            <aside class="c2-nav-block" aria-label="Architectural Navigation">
+              <div class="c2-util-bar">
+                <div class="c2-util-left">
+                  <button type="button" class="c2-util-btn is-on">EN</button>
+                  <button type="button" class="c2-util-btn">VI</button>
+                </div>
+                <button type="button" class="c2-cta">Request Quote <span aria-hidden="true">→</span></button>
+              </div>
+              <nav class="c2-menu-matrix" aria-label="Sections">
+                <a href="#featured" class="c2-menu-cell">
+                  <span class="c2-cell-top"><span>01</span><span>↗</span></span>
+                  <span class="c2-cell-name">Equipment</span>
+                </a>
+                <a href="#capabilities" class="c2-menu-cell">
+                  <span class="c2-cell-top"><span>02</span><span>↗</span></span>
+                  <span class="c2-cell-name">Capabilities</span>
+                </a>
+                <a href="#catalogue" class="c2-menu-cell">
+                  <span class="c2-cell-top"><span>03</span><span>↗</span></span>
+                  <span class="c2-cell-name">Catalogue 2026</span>
+                </a>
+                <a href="#partners" class="c2-menu-cell">
+                  <span class="c2-cell-top"><span>04</span><span>↗</span></span>
+                  <span class="c2-cell-name">Plant Partners</span>
+                </a>
+              </nav>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="c2-visual-band">
+        <div class="wrap c2-visual-wrap">
+          <div class="c2-media-box">
+            <img src="assets/hero/opt/hero-rotary-filler.webp" alt="Stainless rotary bottling machinery">
+            <div class="c2-media-scrim"></div>
+            <div class="c2-mono-pos">
+              <div class="v59-monolith">
+                <div class="v59-body">
+                  <p class="v59-sub">End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.</p>
+                  <dl class="v59-metrics">
+                    <div><dt>Established</dt><dd class="tabular">2005</dd></div>
+                    <div><dt>Plant Partners</dt><dd class="tabular">30+</dd></div>
+                    <div><dt>Steel Grade</dt><dd>SUS 316L</dd></div>
+                  </dl>
+                </div>
+                <a href="#featured" class="v59-action"><span>Explore 8 Featured Systems</span><span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT 03: Full-Height Split Architectural Stage (Left Spine | Right 100svh Steel) -->
+  <section class="concept" id="concept3" aria-label="Concept 03">
+    <div class="c3-stage">
+      <aside class="c3-spine">
+        <div class="c3-top">
+          <a href="#concept3" class="c3-brand">
+            <span class="c3-brand-mark"><img src="assets/brand/logo-ktd.png" alt="Kim Tien Duc"></span>
+            <span>KIM TIẾN ĐỨC</span>
+          </a>
+          <div class="c3-lang-box">
+            <button type="button" class="is-on">EN</button>
+            <button type="button">VI</button>
+          </div>
+        </div>
+
+        <div class="c3-mid">
+          <h1 class="c3-h1">Industrial conveyors<span>&amp; plant machinery.</span></h1>
+          <nav class="c3-vnav" aria-label="Primary">
+            <a href="#featured"><span><span class="v-idx">01</span>Equipment</span><span aria-hidden="true">→</span></a>
+            <a href="#capabilities"><span><span class="v-idx">02</span>Capabilities</span><span aria-hidden="true">→</span></a>
+            <a href="#catalogue"><span><span class="v-idx">03</span>Catalogue 2026</span><span aria-hidden="true">→</span></a>
+            <a href="#partners"><span><span class="v-idx">04</span>Plant Partners</span><span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+
+        <button type="button" class="c3-cta-full">
+          <span>Request Quote</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </aside>
+
+      <div class="c3-cinema">
+        <img src="assets/hero/opt/hero-rotary-filler.webp" alt="Stainless rotary bottling machinery">
+        <div class="c3-cinema-scrim"></div>
+        <div class="c3-mono-pos">
+          <div class="v59-monolith">
+            <div class="v59-body">
+              <p class="v59-sub">End-to-end consultation, CAD design, CNC fabrication, and turnkey commissioning for food, beverage, cosmetics, and pharmaceutical plants since 2005.</p>
+              <dl class="v59-metrics">
+                <div><dt>Established</dt><dd class="tabular">2005</dd></div>
+                <div><dt>Plant Partners</dt><dd class="tabular">30+</dd></div>
+                <div><dt>Steel Grade</dt><dd>SUS 316L</dd></div>
+              </dl>
+            </div>
+            <a href="#featured" class="v59-action"><span>Explore 8 Featured Systems</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview Switcher -->
+  <div class="switcher" role="toolbar" aria-label="Switch Hero x Menu Concept">
+    <button type="button" class="sw-btn is-on" data-pick="1">01 · Full-Bleed Cinema + Floating Dock</button>
+    <button type="button" class="sw-btn" data-pick="2">02 · Col 8–12 Navigation Matrix</button>
+    <button type="button" class="sw-btn" data-pick="3">03 · Full-Height Vertical Spine</button>
+    <span class="sw-sep" aria-hidden="true"></span>
+    <button type="button" class="sw-theme" id="swTheme">DARK</button>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-pick]");
+    const sections = [1, 2, 3].map((n) => document.getElementById("concept" + n));
+    function selectConcept(n) {
+      buttons.forEach((b) => b.classList.toggle("is-on", b.dataset.pick === String(n)));
+      sections.forEach((s, idx) => s.classList.toggle("is-active", idx + 1 === Number(n)));
+    }
+    buttons.forEach((b) => b.addEventListener("click", () => selectConcept(b.dataset.pick)));
+
+    const hashPick = new URLSearchParams(location.search).get("c");
+    if (hashPick && ["1", "2", "3"].includes(hashPick)) selectConcept(hashPick);
+
+    const themeBtn = document.getElementById("swTheme");
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "LIGHT" : "DARK";
+    });
+  </script>
+</body>
+</html>
