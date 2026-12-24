@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=67`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=68`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -555,10 +555,10 @@
     gsap.set(wipeEl, { visibility: "visible" });
     gsap.set(bands, { x: 0, y: 0, xPercent: startVal, yPercent: 0, force3D: true });
 
-    const coverDur = 0.25 * s;
-    const coverStagger = 0.036 * s;
+    const coverDur = 0.36 * s;
+    const coverStagger = 0.052 * s;
     const fullyCoveredAt = coverDur + coverStagger * (bands.length - 1);
-    const revealStart = fullyCoveredAt + 0.048 * s;
+    const revealStart = fullyCoveredAt + 0.055 * s;
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -585,8 +585,8 @@
       }, null, fullyCoveredAt)
       .to(bands, {
         xPercent: endVal,
-        duration: 0.28 * s,
-        stagger: { each: 0.036 * s, from: "end" },
+        duration: 0.40 * s,
+        stagger: { each: 0.052 * s, from: "end" },
         ease: "power3.out",
         force3D: true
       }, revealStart);
@@ -773,7 +773,7 @@
           }
         },
         wipeDir,
-        0.92,
+        0.95,
         () => state.renderedFeaturedIdx !== state.featuredIdx
       );
     } else {
@@ -1567,7 +1567,7 @@
         syncThemeUI();
       },
       nextDark ? "right" : "left",
-      0.8
+      0.92
     );
   }
 
@@ -1839,7 +1839,7 @@
               ScrollTrigger.refresh();
             },
             dir,
-            0.9
+            1.0
           );
         });
       });
