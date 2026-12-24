@@ -895,23 +895,156 @@ html.is-onboarding .hero-intro-veil {
 .hero-head-layer {
   position: relative;
   z-index: 3;
-  padding-top: calc(72px + clamp(20px, 2.5vw, 38px));
+  padding-top: calc(72px + clamp(18px, 2.2vw, 34px));
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-.hero-title-col {
-  grid-column: 1 / 13;
+.hero-head-grid {
+  align-items: end;
+  row-gap: 18px;
 }
 
-/* Monumental dual-line Swiss hierarchy: Line 1 primary ink, Line 2 Brand Cobalt */
+.hero-title-col {
+  grid-column: 1 / 8;
+}
+
+/* Heavy ExtraBold Industrial Display Typography (CNC Precision & Factory Authority) */
 .hero-h1 {
   margin: 0;
-  font-size: clamp(40px, 5.4vw, 82px);
-  font-weight: 600;
-  line-height: 1.09;
-  letter-spacing: -0.034em;
+  font-size: clamp(38px, 4.9vw, 74px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   color: var(--ink-primary);
+}
+
+html[lang="vi"] .hero-h1 {
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+}
+
+/* Unified Solid Deep-Navy Automation Block at Col 8-12 (0 CSS fills with blends, 0 borders) */
+.hero-stats-col {
+  grid-column: 8 / 13;
+  padding-bottom: 10px;
+  pointer-events: auto;
+}
+
+.hero-auto-block {
+  background: #0f2854;
+  color: #ffffff;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .hero-auto-block {
+  background: #132c5c;
+}
+
+/* Precision Solid Conveyor Index Track + Stepped Geneva-Drive Star-Wheel Silhouette */
+.hero-auto-rail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 30px;
+  padding: 0 18px;
+  background: #091a38;
+  color: var(--brand-sky);
+}
+
+[data-theme="dark"] .hero-auto-rail {
+  background: #0b1b3a;
+}
+
+.hero-starwheel {
+  flex-shrink: 0;
+  color: #ffffff;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.auto-conveyor-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 14px;
+  background: #0d2248;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.auto-belt-lane {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  animation: ktdBeltRun 6.4s linear infinite;
+  will-change: transform;
+}
+
+.belt-carrier {
+  display: block;
+  width: 22px;
+  height: 4px;
+  background: #2f65bd;
+  flex-shrink: 0;
+}
+
+.belt-carrier:nth-child(3n) {
+  background: #92c5fb;
+}
+
+@keyframes ktdBeltRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-276px);
+  }
+}
+
+/* Optical inspection sensor gate (solid KTD Red pulse) */
+.auto-sensor-gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 26%;
+  width: 3px;
+  background: var(--brand-red);
+  z-index: 2;
+}
+
+.hero-head-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 22px 22px;
+}
+
+.hero-head-metrics dt {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--brand-sky);
+  white-space: nowrap;
+}
+
+.hero-head-metrics dd {
+  margin: 0;
+  font-size: clamp(20px, 1.85vw, 27px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-belt-lane {
+    animation: none;
+  }
 }
 
 .hero-h1 .line-mask:nth-child(2) {
@@ -1107,9 +1240,9 @@ html.is-onboarding .hero-intro-veil {
   grid-column: 1 / 13;
   margin: 0;
   font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.032em;
   color: var(--ink-primary);
 }
 
@@ -3157,6 +3290,13 @@ html.is-onboarding .hero-intro-veil {
     padding-top: calc(72px + 24px);
     padding-bottom: 18px;
   }
+  .hero-title-col,
+  .hero-stats-col {
+    grid-column: 1 / 13;
+  }
+  .hero-stats-col {
+    padding-bottom: 0;
+  }
   .hero-aperture {
     position: relative;
     inset: auto;
@@ -3336,10 +3476,29 @@ html.is-onboarding .hero-intro-veil {
     padding-top: calc(60px + 16px);
     padding-bottom: 14px;
   }
+  .hero-head-grid {
+    row-gap: 12px;
+  }
   .hero-h1 {
-    font-size: clamp(27px, 7.4vw, 33px);
-    line-height: 1.12;
-    letter-spacing: -0.028em;
+    font-size: clamp(27px, 7.6vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.032em;
+  }
+  .hero-auto-rail {
+    height: 26px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .hero-head-metrics {
+    padding: 13px 14px 14px;
+    gap: 10px;
+  }
+  .hero-head-metrics dt {
+    margin-bottom: 3px;
+    font-size: 10px;
+  }
+  .hero-head-metrics dd {
+    font-size: 16px;
   }
   .hero-aperture {
     height: 204px;

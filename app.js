@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=63`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=64`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -1767,16 +1767,49 @@
       const introLines = intro ? Array.from(intro.querySelectorAll(".intro-line-inner")) : [];
       const counterWrap = intro ? intro.querySelector(".intro-counter-wrap") : null;
       const heroLines = Array.from(document.querySelectorAll("#heroTitle .line-inner"));
+      const autoBlock = document.getElementById("heroAutoBlock");
+      const droEls = Array.from(document.querySelectorAll("[data-dro-target]"));
       const monoTargets = [
         document.querySelector("#heroMonolith .hero-mono-body"),
         document.querySelector("#heroMonolith .hero-mono-actions")
       ].filter(Boolean);
+
+      const startAutomationMechanics = () => {
+        if (state.reducedMotion) return;
+        // 1. Stepped 60-deg Geneva-drive indexing on the 6-pocket CNC bottle Star Wheel + optical red sensor pulse
+        const wheel = document.getElementById("heroStarwheel");
+        const gate = document.getElementById("autoSensorGate");
+        if (wheel) {
+          gsap.timeline({ repeat: -1, repeatDelay: 1.5, repeatRefresh: true })
+            .to(wheel, { rotation: "+=60", duration: 0.44, ease: "power3.inOut" }, 0)
+            .to(gate, { backgroundColor: "#ff5c5c", duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 0.14);
+        }
+      };
+
+      const runDroRoll = () => {
+        if (state.reducedMotion || !droEls.length) return;
+        droEls.forEach((el) => {
+          const target = Number(el.dataset.droTarget) || 0;
+          const suffix = el.dataset.droSuffix || "";
+          const startVal = target >= 1000 ? 1995 : 0;
+          const obj = { v: startVal };
+          gsap.to(obj, {
+            v: target,
+            duration: 0.85,
+            ease: "expo.out",
+            onUpdate: () => {
+              el.textContent = `${Math.round(obj.v)}${suffix}`;
+            }
+          });
+        });
+      };
 
       if (state.reducedMotion || !intro || !root.classList.contains("is-onboarding")) {
         if (window.__ktdIntroTimer) clearTimeout(window.__ktdIntroTimer);
         root.classList.remove("is-onboarding");
         if (intro) intro.hidden = true;
         if (veil) veil.hidden = true;
+        startAutomationMechanics();
         return;
       }
 
@@ -1792,15 +1825,18 @@
         intro.hidden = true;
         if (veil) veil.hidden = true;
         if (header) gsap.set(header, { clearProps: "transform" });
+        if (autoBlock) gsap.set(autoBlock, { clearProps: "transform,opacity,visibility" });
         if (monoTargets.length) gsap.set(monoTargets, { clearProps: "transform,opacity,visibility" });
         if (heroLines.length) gsap.set(heroLines, { clearProps: "transform" });
         if (lenis) lenis.start();
+        startAutomationMechanics();
         ScrollTrigger.refresh();
       };
 
       // Pre-stage Hero non-ScrollTrigger targets behind the Cobalt shutter
       if (header) gsap.set(header, { yPercent: -105 });
       if (heroLines.length) gsap.set(heroLines, { yPercent: 118 });
+      if (autoBlock) gsap.set(autoBlock, { y: 18, autoAlpha: 0 });
       if (monoTargets.length) gsap.set(monoTargets, { y: 18, autoAlpha: 0 });
       if (veil) gsap.set(veil, { scaleY: 1, transformOrigin: "top center" });
 
@@ -1929,6 +1965,13 @@
           "lift+=0.30"
         );
       }
+      if (autoBlock) {
+        introTl.to(
+          autoBlock,
+          { y: 0, autoAlpha: 1, duration: 0.72, ease: "expo.out", onStart: runDroRoll },
+          "lift+=0.34"
+        );
+      }
       if (monoTargets.length) {
         introTl.to(
           monoTargets,
@@ -1947,6 +1990,7 @@
         if (veil) exitTl.to(veil, { scaleY: 0, duration: 0.34, ease: "expo.out" }, 0);
         if (header) exitTl.to(header, { yPercent: 0, duration: 0.36, ease: "expo.out" }, 0.04);
         if (heroLines.length) exitTl.to(heroLines, { yPercent: 0, duration: 0.42, stagger: 0.04, ease: "expo.out" }, 0.04);
+        if (autoBlock) exitTl.to(autoBlock, { y: 0, autoAlpha: 1, duration: 0.36, ease: "expo.out", onStart: runDroRoll }, 0.05);
         if (monoTargets.length) exitTl.to(monoTargets, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.06);
       };
 
