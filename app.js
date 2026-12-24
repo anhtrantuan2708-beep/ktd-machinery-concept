@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=58`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=59`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
