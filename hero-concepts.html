@@ -76,7 +76,7 @@
 
     /* Shared Beloved v=59 Cobalt Monolith (100% faithful to user's approved version) */
     .v59-monolith {
-      background: linear-gradient(162deg, #1a4489 0%, #14366f 56%, #0f2854 100%);
+      background: #163a76;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -179,18 +179,12 @@
     .c1-scrim {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 64% 62% at 54% 40%, rgba(18, 52, 114, 0.14) 0%, rgba(5, 12, 26, 0.72) 100%),
-        linear-gradient(180deg, rgba(6, 14, 30, 0.7) 0%, rgba(6, 14, 30, 0.12) 34%, rgba(6, 14, 30, 0.86) 100%);
+      background: rgba(6, 14, 30, 0.48);
       pointer-events: none;
     }
 
     .c1-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(128deg, rgba(146, 197, 251, 0.18) 0%, rgba(146, 197, 251, 0) 42%);
-      mix-blend-mode: screen;
-      pointer-events: none;
+      display: none;
     }
 
     .c1-shell {
@@ -352,13 +346,13 @@
       position: relative;
       width: 100%;
       height: 100svh;
-      background: linear-gradient(180deg, #f9fafc 0%, #eef3fa 56%, #dde6f3 100%);
+      background: var(--surf);
       display: flex;
       flex-direction: column;
     }
 
     [data-theme="dark"] .c2-stage {
-      background: radial-gradient(ellipse 80% 56% at 62% 20%, #132341 0%, #070b13 78%);
+      background: #070b13;
     }
 
     .c2-top-band {
@@ -418,7 +412,7 @@
     /* Sculpted 3D Architectural Command Block occupying Col 8-12! */
     .c2-nav-block {
       grid-column: 8 / 13;
-      background: linear-gradient(156deg, #122d5c 0%, #0c1f42 62%, #08152e 100%);
+      background: #0e244c;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -543,7 +537,7 @@
     .c2-media-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(24deg, rgba(6, 16, 36, 0.72) 0%, rgba(10, 26, 56, 0.22) 50%, rgba(10, 26, 56, 0.08) 100%);
+      background: rgba(8, 20, 44, 0.32);
     }
 
     .c2-mono-pos {
@@ -574,12 +568,12 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 28px clamp(26px, 3.2vw, 48px) 72px;
-      background: linear-gradient(180deg, #fafbfd 0%, #edf2f9 100%);
+      background: #f4f6fa;
       box-shadow: 24px 0 64px rgba(8, 22, 48, 0.18);
     }
 
     [data-theme="dark"] .c3-spine {
-      background: linear-gradient(180deg, #0b1220 0%, #070b14 100%);
+      background: #0b1220;
       box-shadow: 28px 0 72px rgba(0, 0, 0, 0.65);
     }
 
@@ -713,7 +707,7 @@
     .c3-cinema-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(24deg, rgba(6, 16, 36, 0.72) 0%, rgba(10, 25, 56, 0.24) 48%, rgba(10, 25, 56, 0.08) 100%);
+      background: rgba(8, 20, 44, 0.34);
     }
 
     .c3-mono-pos {

@@ -422,12 +422,7 @@ html.is-onboarding .ktd-intro {
 .intro-window-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    rgba(10, 27, 59, 0.62) 0%,
-    rgba(20, 56, 118, 0.28) 55%,
-    rgba(8, 22, 48, 0.44) 100%
-  );
+  background: rgba(14, 38, 79, 0.36);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -570,7 +565,7 @@ html.is-onboarding .hero-intro-veil {
   right: 0;
   height: 2.5px;
   z-index: 150;
-  background: linear-gradient(90deg, var(--brand-cobalt) 0%, #3576d4 100%);
+  background: var(--brand-cobalt);
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
@@ -578,7 +573,7 @@ html.is-onboarding .hero-intro-veil {
 }
 
 [data-theme="dark"] .scroll-gauge {
-  background: linear-gradient(90deg, #2b6cb0 0%, var(--brand-sky) 100%);
+  background: var(--brand-sky);
 }
 
 .site-header {
@@ -974,12 +969,7 @@ html.is-onboarding .hero-intro-veil {
 .hero-cinema-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    22deg,
-    rgba(8, 20, 44, 0.72) 0%,
-    rgba(11, 27, 58, 0.36) 44%,
-    rgba(11, 24, 48, 0.14) 100%
-  );
+  background: rgba(8, 20, 44, 0.34);
   pointer-events: none;
   will-change: opacity;
 }
@@ -1005,7 +995,7 @@ html.is-onboarding .hero-intro-veil {
 
 .hero-monolith {
   grid-column: 9 / 13;
-  background: linear-gradient(162deg, #1a4489 0%, #14366f 56%, #0f2854 100%);
+  background: var(--brand-cobalt);
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -1015,7 +1005,7 @@ html.is-onboarding .hero-intro-veil {
 }
 
 [data-theme="dark"] .hero-monolith {
-  background: linear-gradient(162deg, #1b468c 0%, #133368 58%, #0c2147 100%);
+  background: var(--brand-cobalt-deep);
   box-shadow: 0 28px 68px rgba(0, 0, 0, 0.52);
 }
 
@@ -1257,7 +1247,7 @@ html.is-onboarding .hero-intro-veil {
   width: 100%;
   height: clamp(330px, 44svh, 450px);
   overflow: hidden;
-  background: radial-gradient(ellipse 80% 80% at 50% 44%, #fcfdff 0%, #e7eef8 70%, #d3deee 100%);
+  background: #e7eef8;
   cursor: pointer;
 }
 
@@ -1266,46 +1256,35 @@ html.is-onboarding .hero-intro-veil {
   --stage-wall-low: #ccd6e4;
   --stage-floor: #a9b6c9;
   --stage-floor-front: #c0cbda;
-  background: radial-gradient(ellipse 80% 80% at 50% 44%, #eff3f9 0%, #cfd8e6 70%, #b5c1d3 100%);
+  background: #cfd8e6;
 }
 
-/* Studio sweep: wall falls into a floor plane that the machine stands on */
+/* Solid architectural stage backdrop */
 .stage-visual.has-floor,
 [data-theme="dark"] .stage-visual.has-floor {
-  background: linear-gradient(180deg, var(--stage-wall) 0%, var(--stage-wall-low) 58%, var(--stage-floor) 74%, var(--stage-floor-front) 100%);
+  background: var(--stage-wall-low);
 }
 
-/* Contact shadow, placed under the feet of the active machine (values set in app.js) */
 .stage-visual.has-floor::after {
   content: "";
   position: absolute;
-  left: calc(50% + var(--floor-x));
-  top: var(--floor-y);
-  width: var(--floor-w);
-  height: 13cqh;
-  transform: translate(-50%, -50%) rotate(var(--floor-r, 0deg));
-  background: radial-gradient(ellipse closest-side, rgba(12, 24, 48, 0.5) 0%, rgba(12, 24, 48, 0.24) 48%, rgba(12, 24, 48, 0) 100%);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: var(--stage-floor-front);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Steel photos are opaque with a flat studio grey: the stage takes the same grey so no frame edge
-   shows, and floor plane + contact shadow are multiplied over photo and stage together */
+/* Steel photos are opaque with a flat studio grey: the stage takes the same solid grey */
 .stage-visual.stage-steel,
 [data-theme="dark"] .stage-visual.stage-steel {
   background: #e3e7f0;
 }
 
 .stage-visual.stage-steel.has-floor::after {
-  inset: 0;
-  width: auto;
-  height: auto;
-  transform: none;
-  z-index: 3;
-  mix-blend-mode: multiply;
-  background:
-    radial-gradient(ellipse calc(var(--floor-w) / 2) 5cqh at calc(50% + var(--floor-x)) var(--floor-y), rgba(12, 24, 48, 0.34) 0%, rgba(12, 24, 48, 0) 100%),
-    linear-gradient(180deg, #ffffff 0%, #ffffff 56%, #dde5f0 74%, #f4f7fb 100%);
+  display: none;
 }
 
 .stage-visual.stage-cover {
@@ -1465,7 +1444,7 @@ html.is-onboarding .hero-intro-veil {
    BAND 3: FULL-BLEED PRIMARY BRAND COBALT STATEMENT BAND
    ========================================================================== */
 .statement-band {
-  background: linear-gradient(180deg, var(--surf-statement) 0%, var(--brand-cobalt-deep) 100%);
+  background: var(--surf-statement);
   color: #ffffff;
   padding: clamp(88px, 9.5vw, 148px) 0;
 }
@@ -1554,7 +1533,7 @@ html.is-onboarding .hero-intro-veil {
 
 .cap-pillar.is-open {
   flex: 2.85 1 0;
-  background: linear-gradient(162deg, #1b468d 0%, var(--brand-cobalt) 62%, #102a58 100%);
+  background: var(--brand-cobalt);
 }
 
 /* Atmospheric dark-steel machine silhouette inside collapsed pillars (zero empty black void) */
@@ -1586,12 +1565,7 @@ html.is-onboarding .hero-intro-veil {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    var(--surf-dark-card) 0%,
-    rgba(21, 34, 56, 0.82) 38%,
-    rgba(13, 22, 38, 0.44) 100%
-  );
+  background: rgba(16, 28, 48, 0.68);
 }
 
 .cap-bg-preview.is-cover img {
@@ -1779,7 +1753,7 @@ html.is-onboarding .hero-intro-veil {
 
 .workshop-story {
   grid-column: 8 / 13;
-  background: linear-gradient(164deg, #183f80 0%, var(--surf-workshop-card) 58%, #0f2752 100%);
+  background: var(--surf-workshop-card);
   color: var(--ink-on-dark);
   padding: clamp(32px, 4vw, 52px);
   display: flex;
@@ -1789,7 +1763,7 @@ html.is-onboarding .hero-intro-veil {
 }
 
 [data-theme="dark"] .workshop-story {
-  background: linear-gradient(164deg, #1a4388 0%, var(--surf-workshop-card) 58%, #0c2147 100%);
+  background: var(--surf-workshop-card);
 }
 
 .workshop-title {
@@ -2010,7 +1984,7 @@ html.is-onboarding .hero-intro-veil {
 
 .cat-stage {
   position: relative;
-  background: radial-gradient(ellipse 68% 78% at 50% 50%, #1d4280 0%, #0e2042 70%, #071124 100%);
+  background: var(--surf-cat-stage);
   padding: clamp(26px, 3.2vw, 44px) 68px;
   min-height: 460px;
   display: flex;
@@ -2073,22 +2047,11 @@ html.is-onboarding .hero-intro-veil {
 }
 
 .stf__item.--left::after {
-  background: linear-gradient(
-    270deg,
-    rgba(6, 14, 30, 0.19) 0%,
-    rgba(6, 14, 30, 0.05) 3.5%,
-    rgba(255, 255, 255, 0) 11%
-  );
+  box-shadow: inset -12px 0 18px -10px rgba(6, 14, 30, 0.24);
 }
 
 .stf__item.--right::after {
-  background: linear-gradient(
-    90deg,
-    rgba(6, 14, 30, 0.21) 0%,
-    rgba(255, 255, 255, 0.24) 2%,
-    rgba(6, 14, 30, 0.04) 5.2%,
-    rgba(255, 255, 255, 0) 12%
-  );
+  box-shadow: inset 12px 0 18px -10px rgba(6, 14, 30, 0.24);
 }
 
 .stf__wrapper.--portrait .stf__item.--right::after,
@@ -2325,7 +2288,7 @@ html.is-onboarding .hero-intro-veil {
    BAND 8: ARCHITECTURAL CLOSING BAND (Locked to exact Col 1–7 | Col 8–12 axis)
    ========================================================================== */
 .closing-band {
-  background: linear-gradient(160deg, #14356e 0%, var(--surf-closing) 60%, #0b1e40 100%);
+  background: var(--surf-closing);
   color: var(--ink-on-dark);
   padding: clamp(72px, 8vw, 120px) 0;
 }
@@ -2383,7 +2346,7 @@ html.is-onboarding .hero-intro-veil {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse 76% 74% at 50% 50%, #2453a3 0%, #153670 62%, #0c2147 100%);
+  background: #163a76;
 }
 
 .closing-visual img {
@@ -2740,7 +2703,7 @@ html.is-onboarding .hero-intro-veil {
 
 .drawer-stage {
   height: 260px;
-  background: radial-gradient(ellipse 76% 66% at 50% 46%, #fcfdff 0%, #e7eef8 64%, #d3deee 100%);
+  background: #e7eef8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2752,7 +2715,7 @@ html.is-onboarding .hero-intro-veil {
 }
 
 [data-theme="dark"] .drawer-stage {
-  background: radial-gradient(ellipse 74% 64% at 50% 46%, #eff3f9 0%, #cfd8e6 66%, #b5c1d3 100%);
+  background: #cfd8e6;
 }
 
 [data-theme="dark"] .drawer-stage.stage-steel {
