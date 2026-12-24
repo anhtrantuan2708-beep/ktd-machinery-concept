@@ -1767,6 +1767,7 @@
       const introLines = intro ? Array.from(intro.querySelectorAll(".intro-line-inner")) : [];
       const counterWrap = intro ? intro.querySelector(".intro-counter-wrap") : null;
       const heroLines = Array.from(document.querySelectorAll("#heroTitle .line-inner"));
+      const heroStats = Array.from(document.querySelectorAll(".hero-stat-tile"));
       const monoTargets = [
         document.querySelector("#heroMonolith .hero-mono-body"),
         document.querySelector("#heroMonolith .hero-mono-actions")
@@ -1793,6 +1794,7 @@
         if (veil) veil.hidden = true;
         if (header) gsap.set(header, { clearProps: "transform" });
         if (monoTargets.length) gsap.set(monoTargets, { clearProps: "transform,opacity,visibility" });
+        if (heroStats.length) gsap.set(heroStats, { clearProps: "transform,opacity,visibility" });
         if (heroLines.length) gsap.set(heroLines, { clearProps: "transform" });
         if (lenis) lenis.start();
         ScrollTrigger.refresh();
@@ -1801,6 +1803,7 @@
       // Pre-stage Hero non-ScrollTrigger targets behind the Cobalt shutter
       if (header) gsap.set(header, { yPercent: -105 });
       if (heroLines.length) gsap.set(heroLines, { yPercent: 118 });
+      if (heroStats.length) gsap.set(heroStats, { y: 18, autoAlpha: 0 });
       if (monoTargets.length) gsap.set(monoTargets, { y: 18, autoAlpha: 0 });
       if (veil) gsap.set(veil, { scaleY: 1, transformOrigin: "top center" });
 
@@ -1929,6 +1932,13 @@
           "lift+=0.30"
         );
       }
+      if (heroStats.length) {
+        introTl.to(
+          heroStats,
+          { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.055, ease: "expo.out" },
+          "lift+=0.34"
+        );
+      }
       if (monoTargets.length) {
         introTl.to(
           monoTargets,
@@ -1947,6 +1957,7 @@
         if (veil) exitTl.to(veil, { scaleY: 0, duration: 0.34, ease: "expo.out" }, 0);
         if (header) exitTl.to(header, { yPercent: 0, duration: 0.36, ease: "expo.out" }, 0.04);
         if (heroLines.length) exitTl.to(heroLines, { yPercent: 0, duration: 0.42, stagger: 0.04, ease: "expo.out" }, 0.04);
+        if (heroStats.length) exitTl.to(heroStats, { y: 0, autoAlpha: 1, duration: 0.36, stagger: 0.03, ease: "expo.out" }, 0.05);
         if (monoTargets.length) exitTl.to(monoTargets, { y: 0, autoAlpha: 1, duration: 0.38, ease: "expo.out" }, 0.06);
       };
 

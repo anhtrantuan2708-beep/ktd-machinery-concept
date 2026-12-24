@@ -900,23 +900,72 @@ html.is-onboarding .hero-intro-veil {
 .hero-head-layer {
   position: relative;
   z-index: 3;
-  padding-top: calc(72px + clamp(20px, 2.5vw, 38px));
+  padding-top: calc(72px + clamp(18px, 2.2vw, 34px));
   pointer-events: none;
   will-change: transform, opacity;
 }
 
+.hero-head-grid {
+  align-items: end;
+  row-gap: 18px;
+}
+
 .hero-title-col {
-  grid-column: 1 / 13;
+  grid-column: 1 / 8;
 }
 
 /* Monumental dual-line Swiss hierarchy: Line 1 primary ink, Line 2 Brand Cobalt */
 .hero-h1 {
   margin: 0;
-  font-size: clamp(40px, 5.4vw, 82px);
+  font-size: clamp(38px, 4.7vw, 72px);
   font-weight: 600;
-  line-height: 1.09;
+  line-height: 1.08;
   letter-spacing: -0.034em;
   color: var(--ink-primary);
+}
+
+.hero-stats-col {
+  grid-column: 8 / 13;
+  padding-bottom: 4px;
+  pointer-events: auto;
+}
+
+.hero-head-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-stat-tile {
+  background: var(--surf-alt);
+  padding: clamp(13px, 1.3vw, 18px) clamp(14px, 1.35vw, 19px);
+  box-shadow: inset 0 3px 0 var(--brand-cobalt);
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] .hero-stat-tile {
+  background: var(--surf-card);
+  box-shadow: inset 0 3px 0 var(--brand-sky);
+}
+
+.hero-stat-tile dt {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.hero-stat-tile dd {
+  margin: 0;
+  font-size: clamp(20px, 1.8vw, 27px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink-section-blue);
+  white-space: nowrap;
 }
 
 .hero-h1 .line-mask:nth-child(2) {
@@ -3194,6 +3243,13 @@ html.is-onboarding .hero-intro-veil {
     padding-top: calc(72px + 24px);
     padding-bottom: 18px;
   }
+  .hero-title-col,
+  .hero-stats-col {
+    grid-column: 1 / 13;
+  }
+  .hero-stats-col {
+    padding-bottom: 0;
+  }
   .hero-aperture {
     position: relative;
     inset: auto;
@@ -3373,10 +3429,26 @@ html.is-onboarding .hero-intro-veil {
     padding-top: calc(60px + 16px);
     padding-bottom: 14px;
   }
+  .hero-head-grid {
+    row-gap: 12px;
+  }
   .hero-h1 {
     font-size: clamp(27px, 7.4vw, 33px);
     line-height: 1.12;
     letter-spacing: -0.028em;
+  }
+  .hero-head-metrics {
+    gap: 6px;
+  }
+  .hero-stat-tile {
+    padding: 10px 11px;
+  }
+  .hero-stat-tile dt {
+    margin-bottom: 3px;
+    font-size: 10px;
+  }
+  .hero-stat-tile dd {
+    font-size: 16px;
   }
   .hero-aperture {
     height: 204px;
