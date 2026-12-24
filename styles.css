@@ -979,6 +979,7 @@ html[lang="vi"] .hero-h1 {
   pointer-events: none;
   overflow: hidden;
   visibility: hidden;
+  contain: strict;
 }
 
 .ktd-wipe-layer span,
@@ -986,6 +987,8 @@ html[lang="vi"] .hero-h1 {
   position: absolute;
   inset: 0;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .ktd-scene-wipe {
@@ -995,6 +998,7 @@ html[lang="vi"] .hero-h1 {
   pointer-events: none;
   overflow: hidden;
   visibility: hidden;
+  contain: strict;
 }
 
 /* KTD Brand Blue-Red Chromatic Sequence: Deep Navy -> Cobalt -> KTD Red -> Cool Steel */

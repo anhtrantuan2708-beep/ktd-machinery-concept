@@ -424,7 +424,7 @@
     return {
       idx,
       num: String(idx + 1).padStart(2, "0"),
-      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=66`,
+      img: `assets/catalogue/pages/page-${String(idx + 1).padStart(2, "0")}.webp?v=67`,
       stopIdx: stopIdx >= 0 ? stopIdx : 0
     };
   });
@@ -510,12 +510,15 @@
   let flipBookPortrait = null;
   let flipResizeTimer = null;
   const activeWipes = new WeakMap();
+  const decodedProductCache = [];
 
   /* ==========================================================================
-     4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE ENGINE (Designer Coffee pattern)
-     Non-overlapping 2-phase timeline, ZERO CSS transform collision, strictly horizontal
+     4-BAND HORIZONTAL BLUE-RED CHROMATIC WIPE ENGINE (Coalescing 60fps GPU)
+     - Never kills or snaps bands mid-flight on rapid hover!
+     - If called during Phase 1 (covering), swaps target inside the SAME wipe.
+     - If called during Phase 2 (revealing), coalesces to at most 1 follow-up wipe.
      ========================================================================== */
-  function runShadeWipe(wipeEl, onSwap, direction = "right", speedScale = 1) {
+  function runShadeWipe(wipeEl, onSwap, direction = "right", speedScale = 1, shouldRunPending = null) {
     if (!wipeEl || !hasGsap()) {
       if (onSwap) onSwap();
       return;
@@ -526,27 +529,46 @@
       return;
     }
 
-    const prev = activeWipes.get(wipeEl);
-    if (prev) prev.kill();
+    const cur = activeWipes.get(wipeEl);
+    if (cur) {
+      if (!cur.swapped) {
+        // Still covering: seamlessly redirect the live wipe to the latest target (zero snap!)
+        cur.onSwap = onSwap;
+      } else {
+        // Already revealing: coalesce all rapid hovers into 1 clean follow-up wipe
+        cur.pending = { onSwap, direction, speedScale, shouldRunPending };
+      }
+      return;
+    }
 
     const s = speedScale || 1;
     const startVal = direction === "left" ? 102 : -102;
     const endVal = -startVal;
 
-    gsap.killTweensOf(bands);
-    gsap.set(wipeEl, { visibility: "visible" });
-    gsap.set(bands, { clearProps: "transform" });
-    gsap.set(bands, { x: 0, y: 0, xPercent: startVal, yPercent: 0 });
+    const job = {
+      tl: null,
+      swapped: false,
+      onSwap,
+      pending: null
+    };
 
-    const coverDur = 0.34 * s;
-    const coverStagger = 0.045 * s;
+    gsap.set(wipeEl, { visibility: "visible" });
+    gsap.set(bands, { x: 0, y: 0, xPercent: startVal, yPercent: 0, force3D: true });
+
+    const coverDur = 0.25 * s;
+    const coverStagger = 0.036 * s;
     const fullyCoveredAt = coverDur + coverStagger * (bands.length - 1);
-    const revealStart = fullyCoveredAt + 0.03 * s;
+    const revealStart = fullyCoveredAt + 0.048 * s;
 
     const tl = gsap.timeline({
       onComplete: () => {
-        gsap.set(wipeEl, { visibility: "hidden" });
+        const next = job.pending;
         activeWipes.delete(wipeEl);
+        if (next && (!next.shouldRunPending || next.shouldRunPending())) {
+          runShadeWipe(wipeEl, next.onSwap, next.direction, next.speedScale, next.shouldRunPending);
+          return;
+        }
+        gsap.set(wipeEl, { visibility: "hidden" });
       }
     });
 
@@ -554,19 +576,23 @@
       xPercent: 0,
       duration: coverDur,
       stagger: coverStagger,
-      ease: "power3.inOut"
+      ease: "power3.inOut",
+      force3D: true
     }, 0)
       .call(() => {
-        if (onSwap) onSwap();
+        job.swapped = true;
+        if (job.onSwap) job.onSwap();
       }, null, fullyCoveredAt)
       .to(bands, {
         xPercent: endVal,
-        duration: 0.36 * s,
-        stagger: { each: 0.045 * s, from: "end" },
-        ease: "power3.inOut"
+        duration: 0.28 * s,
+        stagger: { each: 0.036 * s, from: "end" },
+        ease: "power3.out",
+        force3D: true
       }, revealStart);
 
-    activeWipes.set(wipeEl, tl);
+    job.tl = tl;
+    activeWipes.set(wipeEl, job);
   }
 
   /* ==========================================================================
@@ -610,6 +636,10 @@
       </div>
     `).join("");
 
+    list.onpointerleave = () => {
+      clearTimeout(featHoverTimer);
+    };
+
     list.querySelectorAll("[data-fidx]").forEach((row) => {
       const scheduleActivate = () => {
         if (!canHover()) return;
@@ -617,10 +647,11 @@
         clearTimeout(featHoverTimer);
         if (next === state.featuredIdx) return;
         featHoverTimer = setTimeout(() => {
+          if (next === state.featuredIdx) return;
           const dir = next >= state.featuredIdx ? "right" : "left";
           state.featuredIdx = next;
           renderFeaturedStage(true, dir);
-        }, 95);
+        }, 160);
       };
 
       const activateOrInspect = () => {
@@ -696,11 +727,15 @@
       }
     };
 
+    const targetIdx = state.featuredIdx;
     const applyVisualSwap = () => {
+      const currP = PRODUCTS[targetIdx];
+      if (!currP) return;
+      const currKind = currP.stage;
       if (wrap) {
         wrap.classList.remove("stage-cutout", "stage-steel", "stage-cover");
-        wrap.classList.add(nextKind === "steel" ? "stage-steel" : nextKind === "cover" ? "stage-cover" : "stage-cutout");
-        const floor = stageOptics(p.img).floor;
+        wrap.classList.add(currKind === "steel" ? "stage-steel" : currKind === "cover" ? "stage-cover" : "stage-cutout");
+        const floor = stageOptics(currP.img).floor;
         wrap.classList.toggle("has-floor", Boolean(floor));
         if (floor) {
           wrap.style.setProperty("--floor-x", `${floor[0]}cqh`);
@@ -710,37 +745,40 @@
         }
       }
       if (img) {
-        fitStageImage(img, p.img);
+        fitStageImage(img, currP.img);
         img.classList.remove("is-cutout", "is-steel", "is-cover");
-        img.classList.add(stageClass(nextKind));
-        img.src = p.img;
-        img.alt = val(p.name);
+        img.classList.add(stageClass(currKind));
+        img.decoding = "sync";
+        img.src = currP.img;
+        img.alt = val(currP.name);
         img.style.opacity = "1";
       }
       if (prevImg) {
         prevImg.style.opacity = "0";
       }
+      state.renderedFeaturedIdx = targetIdx;
+      state.prevStageKind = currKind;
       applyStageText();
     };
 
-    if (animate && hasGsap() && wipeEl && img && prevSrc !== p.img) {
+    const needsWipe = state.renderedFeaturedIdx !== targetIdx || activeWipes.has(wipeEl);
+    if (animate && hasGsap() && wipeEl && img && needsWipe) {
       runShadeWipe(
         wipeEl,
         () => {
           applyVisualSwap();
           if (dock) {
             gsap.killTweensOf(dock);
-            gsap.fromTo(dock, { y: 6, opacity: 0.65 }, { y: 0, opacity: 1, duration: 0.42, ease: "power2.out" });
+            gsap.fromTo(dock, { y: 5, opacity: 0.72 }, { y: 0, opacity: 1, duration: 0.34, ease: "power2.out" });
           }
         },
         wipeDir,
-        0.86
+        0.92,
+        () => state.renderedFeaturedIdx !== state.featuredIdx
       );
     } else {
       applyVisualSwap();
     }
-
-    state.prevStageKind = nextKind;
   }
 
   /* ==========================================================================
@@ -1674,6 +1712,10 @@
         const pre = new Image();
         pre.decoding = "async";
         pre.src = p.img;
+        decodedProductCache.push(pre);
+        if (typeof pre.decode === "function") {
+          pre.decode().catch(() => {});
+        }
       });
       // Warm-cache remaining 30-page Catalogue pages gently in idle time
       CATALOGUE_PAGES.slice(6).forEach((cp, idx) => {
