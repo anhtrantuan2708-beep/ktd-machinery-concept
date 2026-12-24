@@ -1568,20 +1568,42 @@
 
     const heroBand = document.getElementById("top");
     const heroImg = document.getElementById("heroImg");
+    const heroSheen = document.getElementById("heroLightSheen");
+    const heroMonoInner = document.getElementById("heroMonolithInner");
     if (heroBand && heroImg) {
-      const qx = gsap.quickTo(heroImg, "x", { duration: 0.85, ease: "power3.out" });
-      const qy = gsap.quickTo(heroImg, "y", { duration: 0.85, ease: "power3.out" });
+      const qx = gsap.quickTo(heroImg, "x", { duration: 0.9, ease: "power3.out" });
+      const qy = gsap.quickTo(heroImg, "y", { duration: 0.9, ease: "power3.out" });
+      const sx = heroSheen ? gsap.quickTo(heroSheen, "x", { duration: 1.0, ease: "power3.out" }) : null;
+      const sy = heroSheen ? gsap.quickTo(heroSheen, "y", { duration: 1.0, ease: "power3.out" }) : null;
+      const mx = heroMonoInner ? gsap.quickTo(heroMonoInner, "x", { duration: 0.78, ease: "power3.out" }) : null;
+      const my = heroMonoInner ? gsap.quickTo(heroMonoInner, "y", { duration: 0.78, ease: "power3.out" }) : null;
       heroBand.addEventListener("pointermove", (e) => {
         const rect = heroBand.getBoundingClientRect();
         if (rect.bottom < 0) return;
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        qx(nx * -9);
-        qy(ny * -6);
+        qx(nx * -12);
+        qy(ny * -8);
+        if (sx && sy) {
+          sx(nx * 14);
+          sy(ny * 8);
+        }
+        if (mx && my) {
+          mx(nx * 7);
+          my(ny * 4);
+        }
       }, { passive: true });
       heroBand.addEventListener("pointerleave", () => {
         qx(0);
         qy(0);
+        if (sx && sy) {
+          sx(0);
+          sy(0);
+        }
+        if (mx && my) {
+          mx(0);
+          my(0);
+        }
       });
     }
 
@@ -1734,7 +1756,7 @@
       const cs = getComputedStyle(wrap);
       const side = Math.max(0, Math.round(wrap.getBoundingClientRect().left + parseFloat(cs.paddingLeft)));
       const top = Math.round(head.offsetHeight + 22);
-      const bot = 28;
+      const bot = 44;
       sticky.style.setProperty("--ap-top", `${top}px`);
       sticky.style.setProperty("--ap-side", `${side}px`);
       sticky.style.setProperty("--ap-bot", `${bot}px`);
