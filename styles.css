@@ -909,19 +909,19 @@ html.is-onboarding .hero-intro-veil {
   grid-column: 1 / 8;
 }
 
-/* Heavy ExtraBold Industrial Display Typography (CNC Precision & Factory Authority) */
+/* Balanced Bold Industrial Display Typography (Strong CNC Authority without Heavy Bloating) */
 .hero-h1 {
   margin: 0;
   font-size: clamp(38px, 4.9vw, 74px);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.032em;
   color: var(--ink-primary);
 }
 
 html[lang="vi"] .hero-h1 {
-  line-height: 1.1;
-  letter-spacing: -0.032em;
+  line-height: 1.11;
+  letter-spacing: -0.026em;
 }
 
 /* Unified Solid Deep-Navy Automation Block at Col 8-12 (0 CSS fills with blends, 0 borders) */
@@ -1240,9 +1240,9 @@ html[lang="vi"] .hero-h1 {
   grid-column: 1 / 13;
   margin: 0;
   font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.028em;
   color: var(--ink-primary);
 }
 
