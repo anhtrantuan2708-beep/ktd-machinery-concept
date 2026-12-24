@@ -1006,7 +1006,7 @@ html[lang="vi"] .hero-h1 {
   -webkit-backface-visibility: hidden;
 }
 
-/* KTD Brand Blue-Red Shutter Sequence: Deep Navy -> Cobalt -> KTD Red -> Mid Cobalt */
+/* KTD Monochromatic Cobalt Tonal Sequence: 4 stepped shades of primary brand blue */
 .ktd-wipe-layer span:nth-child(1),
 .ktd-scene-wipe span:nth-child(1) {
   background: #0a1b3b;
@@ -1014,22 +1014,37 @@ html[lang="vi"] .hero-h1 {
 
 .ktd-wipe-layer span:nth-child(2),
 .ktd-scene-wipe span:nth-child(2) {
-  background: #163a76;
+  background: #112c5c;
 }
 
 .ktd-wipe-layer span:nth-child(3),
 .ktd-scene-wipe span:nth-child(3) {
-  background: #c42b2b;
+  background: #163a76;
 }
 
 .ktd-wipe-layer span:nth-child(4),
 .ktd-scene-wipe span:nth-child(4) {
-  background: #2859ab;
+  background: #2352a0;
+}
+
+[data-theme="dark"] .ktd-wipe-layer span:nth-child(1),
+[data-theme="dark"] .ktd-scene-wipe span:nth-child(1) {
+  background: #07142b;
+}
+
+[data-theme="dark"] .ktd-wipe-layer span:nth-child(2),
+[data-theme="dark"] .ktd-scene-wipe span:nth-child(2) {
+  background: #0c2147;
+}
+
+[data-theme="dark"] .ktd-wipe-layer span:nth-child(3),
+[data-theme="dark"] .ktd-scene-wipe span:nth-child(3) {
+  background: #132f63;
 }
 
 [data-theme="dark"] .ktd-wipe-layer span:nth-child(4),
 [data-theme="dark"] .ktd-scene-wipe span:nth-child(4) {
-  background: #1e4b96;
+  background: #1d448a;
 }
 
 .hero-h1 .line-mask:nth-child(2) {
